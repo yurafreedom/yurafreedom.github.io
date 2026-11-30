@@ -254,7 +254,7 @@
     "category": "web",
     "featured": false,
     "year": "2026",
-    "stage": "Service website · verification needed",
+    "stage": "Service website · live",
     "tone": "blue",
     "glyph": "DOC / OPS",
     "summary": "Dedicated international-facing landing experience for AI document automation services and a separate technical offering.",
@@ -264,15 +264,18 @@
       "Organized technical benefits and consultation pathways.",
       "Separated service presentation from the private customer implementation."
     ],
-    "outcome": "An existing web property and separate source repository; deployment origin needs reconciliation.",
+    "outcome": "Live at sachenkolabs.tech/ocr-pipelines/: a static landing built with Vite from plain HTML, CSS and JavaScript and hosted on GitHub Pages. Its audit form posts to a Cloudflare Worker that delivers enquiries to Telegram.",
     "stack": [
-      "TypeScript",
       "Vite",
-      "Cloudflare Pages",
-      "Web UX"
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "GitHub Pages",
+      "Cloudflare Workers",
+      "Telegram"
     ],
     "repos": [
-      "ai-ocr-sysytems-site"
+      "ocr-pipelines"
     ],
     "links": [
       {
@@ -286,7 +289,6 @@
         "kind": "proof"
       }
     ],
-    "privacy": "Do not imply the domain and repo are the same deployment until verified.",
     "gallery": [
       "Offer architecture",
       "UX narrative",
