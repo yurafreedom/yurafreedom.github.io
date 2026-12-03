@@ -31,26 +31,27 @@ html[lang="uk"] [data-english-content-notice] { display: none !important; }
 .eng-meta .field a { color: var(--lime); text-decoration: underline; }
 .eng-meta .wide { grid-column: span 2; }
 
-/* diagrams: drawn at 760 units, never shown below 874 px wide, so 11.5-unit labels stay at 13 px or more */
+/* diagrams: drawn at 859.13 units (760 x 13/11.5), never shown below 874 px wide, so every label renders at 13 px or more
+   and its computed font-size is at least 13 px too. Strokes and dashes carry the same 13/11.5 factor; markers follow stroke width. */
 .eng-fig { margin: 34px 0; display: grid; gap: 12px; }
 .eng-fig .dg-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); background: #0e0d14; border-radius: 17px; padding: 18px; }
 .eng-fig svg { display: block; width: 100%; min-width: 874px; max-width: 1040px; margin-inline: auto; height: auto; }
 .eng-fig figcaption { font-size: 15px; color: #c6c1cc; max-width: 850px; }
 .dg text { font-family: 'Space Grotesk', system-ui, sans-serif; }
-.dg .box { fill: #15131c; stroke: #5a5060; stroke-width: 1.25; }
-.dg .grp { fill: none; stroke: #5a5060; stroke-width: 1.25; }
-.dg .acc { fill: rgba(217, 255, 41, 0.07); stroke: var(--lime); stroke-width: 2; }
-.dg .acc-dash { fill: rgba(217, 255, 41, 0.07); stroke: var(--lime); stroke-width: 2; stroke-dasharray: 6 4; }
-.dg .band { fill: #1a1720; stroke: #5a5060; stroke-width: 1.25; }
-.dg .ln { fill: none; stroke: #7b7180; stroke-width: 1.25; }
-.dg .ln-acc { fill: none; stroke: var(--lime); stroke-width: 1.5; stroke-dasharray: 4 3; }
-.dg .ln-acc-solid { fill: none; stroke: var(--lime); stroke-width: 2; }
+.dg .box { fill: #15131c; stroke: #5a5060; stroke-width: 1.413; }
+.dg .grp { fill: none; stroke: #5a5060; stroke-width: 1.413; }
+.dg .acc { fill: rgba(217, 255, 41, 0.07); stroke: var(--lime); stroke-width: 2.261; }
+.dg .acc-dash { fill: rgba(217, 255, 41, 0.07); stroke: var(--lime); stroke-width: 2.261; stroke-dasharray: 6.783 4.522; }
+.dg .band { fill: #1a1720; stroke: #5a5060; stroke-width: 1.413; }
+.dg .ln { fill: none; stroke: #7b7180; stroke-width: 1.413; }
+.dg .ln-acc { fill: none; stroke: var(--lime); stroke-width: 1.696; stroke-dasharray: 4.522 3.391; }
+.dg .ln-acc-solid { fill: none; stroke: var(--lime); stroke-width: 2.261; }
 .dg .mk { fill: #7b7180; }
 .dg .mk-acc { fill: var(--lime); }
-.dg .t { fill: var(--paper); font-size: 13px; font-weight: 600; }
-.dg .b { fill: #c6c1cc; font-size: 11.5px; }
-.dg .q { fill: var(--muted); font-size: 11.5px; }
-.dg .c { fill: #c6c1cc; font-size: 12px; }
+.dg .t { fill: var(--paper); font-size: 14.7px; font-weight: 600; }
+.dg .b { fill: #c6c1cc; font-size: 13px; }
+.dg .q { fill: var(--muted); font-size: 13px; }
+.dg .c { fill: #c6c1cc; font-size: 13.6px; }
 
 .eng-sub { margin-top: 44px; }
 .eng-sub h3 { font: 720 22px/1.08 var(--display); letter-spacing: -0.045em; margin: 0 0 14px; }
@@ -79,6 +80,49 @@ html[lang="uk"] [data-english-content-notice] { display: none !important; }
 .eng-steps .timeline h3 { font: 720 20px/1.15 var(--display); letter-spacing: -0.04em; margin: 0 0 8px; }
 .eng-steps .timeline p { margin: 0; }
 .eng-steps .timeline .small { margin-top: 8px; font-family: var(--mono); }
+
+/* RU / UK: var(--display) is Oswald there (css/cyrillic-detail.css). Each Oswald element gets px steps that keep its
+   cap height at 92-112% of the same EN element (Oswald cap 0.81 em, Syne 0.640-0.647 em; e2e allows 90-115%), with
+   steps only at the detail.css breakpoints of the EN size, and line-height 1.25 (floor 1.232). EN sizes are unchanged.
+   Headings and bilingual numbers exist once per language, so English text on RU stays in the EN stack and size. */
+.mast h1:lang(ru), .mast h1:lang(uk) { font-size: 18px; line-height: 1.25; letter-spacing: 0; }
+.section .eng-hpair h2:lang(ru), .section .eng-hpair h2:lang(uk) { font-size: 14px; line-height: 1.25; letter-spacing: 0; }
+.tile h3:lang(ru), .tile h3:lang(uk) { font-size: 14px; line-height: 1.25; letter-spacing: 0; }
+.eng-stat .num:lang(ru), .eng-stat .num:lang(uk) { font-size: 20px; line-height: 1.25; letter-spacing: 0; }
+.eng-sub h3:lang(ru), .eng-sub h3:lang(uk) { font-size: 18px; line-height: 1.25; letter-spacing: 0; }
+.eng-steps .timeline h3:lang(ru), .eng-steps .timeline h3:lang(uk) { font-size: 16px; line-height: 1.25; letter-spacing: 0; }
+/* RU shows the EN text; inside RU-language labels and buttons it renders in the body font (cyrillic-detail.css
+   :lang(ru) > [lang="en"]), whose floor is 13 px, so those labels are 13 px on RU. EN and UK keep 12 px. */
+:is(.btn, b, .eng-files-label):lang(ru) > .l-en[lang="en"] { font-size: 13px; }
+@media (min-width: 372px) {
+  .mast h1:lang(ru), .mast h1:lang(uk) { font-size: 22px; }
+  .tile h3:lang(ru), .tile h3:lang(uk) { font-size: 17px; }
+}
+@media (min-width: 384px) { .section .eng-hpair h2:lang(ru), .section .eng-hpair h2:lang(uk) { font-size: 19px; } }
+@media (min-width: 436px) { .mast h1:lang(ru), .mast h1:lang(uk) { font-size: 26px; } }
+@media (min-width: 472px) { .section .eng-hpair h2:lang(ru), .section .eng-hpair h2:lang(uk) { font-size: 24px; } }
+@media (min-width: 524px) { .mast h1:lang(ru), .mast h1:lang(uk) { font-size: 34px; } }
+@media (min-width: 644px) { .mast h1:lang(ru), .mast h1:lang(uk) { font-size: 41px; } }
+@media (min-width: 768px) { .section .eng-hpair h2:lang(ru), .section .eng-hpair h2:lang(uk) { font-size: 30px; } }
+@media (min-width: 784px) { .mast h1:lang(ru), .mast h1:lang(uk) { font-size: 52px; } }
+@media (min-width: 992px) { .mast h1:lang(ru), .mast h1:lang(uk) { font-size: 62px; } }
+@media (min-width: 1008px) { .section .eng-hpair h2:lang(ru), .section .eng-hpair h2:lang(uk) { font-size: 37px; } }
+@media (min-width: 1140px) { .tile h3:lang(ru), .tile h3:lang(uk) { font-size: 20px; } }
+@media (min-width: 1228px) { .section .eng-hpair h2:lang(ru), .section .eng-hpair h2:lang(uk) { font-size: 46px; } }
+@media (min-width: 1524px) { .section .eng-hpair h2:lang(ru), .section .eng-hpair h2:lang(uk) { font-size: 51px; } }
+
+/* decision grids: two columns wherever detail.css would show two or three (rule 3b: three ~290 px columns break the
+   EN titles one word per line); each grid holds three cards, so the third spans both columns and leaves no hole. */
+@media (min-width: 851px) {
+  .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid3 > :nth-child(3) { grid-column: 1 / -1; }
+}
+
+/* 400-411 px: detail.css raises .tile h3 to 22 px at 400, and "execution boundary" (333 px) needs 15 px side padding
+   to share a line instead of leaving two one-word lines (rule 3b). */
+@media (min-width: 400px) and (max-width: 411px) {
+  .grid3 > .tile { padding-left: 15px; padding-right: 15px; }
+}
 
 @media (max-width: 1060px) {
   .eng-stats, .eng-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
