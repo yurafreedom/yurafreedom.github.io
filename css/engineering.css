@@ -27,14 +27,15 @@
 }
 
 /* One source serves every locale: <html lang> (set per route by the build) picks the text.
-   UK shows .uk; RU shows .ru where a block has one (.en.has-ru), English elsewhere; every other locale shows .en. */
+   UK shows .uk, RU shows .ru, every other locale shows .en. */
 html:not([lang="uk"]) .uk,
 html:not([lang="ru"]) .ru,
 html[lang="uk"] .en,
-html[lang="ru"] .en.has-ru { display: none !important; }
-/* The page is written in EN and UK, so the "narratives are in English" notice is only for the other locales. */
+html[lang="ru"] .en { display: none !important; }
+/* The page is written in EN, UK and RU, so the "narratives are in English" notice is only for the other locales. */
 html[lang="en"] [data-english-content-notice],
-html[lang="uk"] [data-english-content-notice] { display: none !important; }
+html[lang="uk"] [data-english-content-notice],
+html[lang="ru"] [data-english-content-notice] { display: none !important; }
 
 * { box-sizing: border-box; }
 body {
@@ -102,8 +103,9 @@ p { margin: 0; }
 .lang { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px; }
 .lang a { font: 500 13px var(--font-mono); color: var(--muted); text-decoration: none; border-radius: 999px; padding: 4px 10px; }
 .lang a:hover, .lang a:focus-visible { color: var(--ink); }
-html:not([lang="uk"]) .lang a[data-lang-link="en"],
-html[lang="uk"] .lang a[data-lang-link="uk"] { background: var(--ink); color: var(--bg); }
+html:not([lang="uk"]):not([lang="ru"]) .lang a[data-lang-link="en"],
+html[lang="uk"] .lang a[data-lang-link="uk"],
+html[lang="ru"] .lang a[data-lang-link="ru"] { background: var(--ink); color: var(--bg); }
 
 /* hero */
 .hero { display: grid; gap: 22px; padding-block: 56px 40px; }
