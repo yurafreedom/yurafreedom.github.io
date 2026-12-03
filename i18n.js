@@ -28,8 +28,9 @@
    document.querySelectorAll('select[data-language-switch]').forEach(node=>{node.value=lang;node.setAttribute('aria-label',t('ui.language'))});
    const message=document.querySelector('[data-english-content-notice]');if(message){message.hidden=lang==='en';message.textContent=t('ui.moreEnglish');message.lang=lang}
    if(push){const next=changeUrl(code)+location.search+location.hash;if(next!==location.pathname+location.search+location.hash)history.pushState({locale:code},'',next);}
-   // All internal root-relative routes preserve current case and anchors when language changes.
-   for(const a of document.querySelectorAll('a[href]')){
+   // All internal root-relative routes preserve current case and anchors when language changes;
+   // a link that names its target language (hreflang: the EN/UK/RU switch of engineering.html and postmortem.html) keeps it.
+   for(const a of document.querySelectorAll('a[href]:not([hreflang])')){
      const raw=a.getAttribute('href');if(!raw||raw.startsWith('#')||raw.startsWith('mailto:')||raw.startsWith('tel:')||raw.startsWith('http')||raw.startsWith('data:'))continue;
      if(raw.startsWith(base+'/')&&!raw.startsWith('//'))a.href=raw.replace(new RegExp('^'+base+'/(?:en|ru|uk|es|pl|de|fr|ar)/'),base+'/'+lang+'/');
    }
