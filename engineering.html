@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#09090d" name="theme-color"/>
-<meta content="Engineering case studies: a FastAPI service with a native macOS port, an LLM fact-extraction pipeline, a local-first voice assistant, a pharmacology model with tested module boundaries and an audit of a fixed-price commercial project." name="description"/>
+<meta name="description" content="Engineering case studies: a FastAPI service with a native macOS port, an LLM fact-extraction pipeline, a local-first voice assistant, a pharmacology model with tested module boundaries and an audit of a fixed-price commercial project."/>
 <title>Engineering Case Studies — Yurii Sachenko</title>
 <link href="assets/mark.svg" rel="icon" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -414,6 +414,7 @@
 <div class="field"><span><span class="l-en" lang="en">CODE</span><span class="l-uk" lang="uk">КОД</span></span><strong><span class="l-en" lang="en">Under NDA</span><span class="l-uk" lang="uk">Під NDA</span></strong></div>
 </div>
 <p><span class="l-en" lang="en">In production, FastAPI, PostgreSQL with pgvector and Redis ran on a Linux VPS as three systemd services; Docker Compose served the local environment. Redis held session tokens with instant revocation, persisted user-flow state, rate limits and a pipeline lock.</span><span class="l-uk" lang="uk">У продакшені FastAPI, PostgreSQL з pgvector і Redis працювали на Linux VPS як три сервіси systemd, а Docker Compose слугував локальним середовищем. Redis тримав токени сесій з миттєвим відкликанням, стан користувацьких сценаріїв, ліміти запитів і блокування конвеєра.</span></p>
+<div class="actions"><a class="btn secondary" href="postmortem.html"><span class="l-en has-ru" lang="en">READ THE FULL AUDIT ↗</span><span class="l-uk" lang="uk">ЧИТАТИ ПОВНИЙ АУДИТ ↗</span><span class="l-ru" lang="ru">ЧИТАТЬ ПОЛНЫЙ АУДИТ ↗</span></a></div>
 <p class="eng-files-label"><span class="l-en" lang="en">WHERE THE 128 DAYS WENT</span><span class="l-uk" lang="uk">КУДИ ПІШЛИ 128 ДНІВ</span></p>
 <div class="eng-bar" role="img" aria-label="In-scope development 44.9 days, rework 24.8, scope change 21.8, non-working 22.1, negotiation 8.0, blocked 3.7, waiting 2.7">
 <span class="c-dev" style="width:35.08%"></span><span class="c-rework" style="width:19.38%"></span><span class="c-scope" style="width:17.03%"></span><span class="c-off" style="width:17.27%"></span><span class="c-neg" style="width:6.25%"></span><span class="c-block" style="width:2.89%"></span><span class="c-wait" style="width:2.11%"></span>

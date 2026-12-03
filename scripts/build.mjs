@@ -101,7 +101,7 @@ fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
 for(const target of ['assets','css'])fs.cpSync(path.join(root,target),path.join(out,target),{recursive:true});
 for(const f of ['detail.css','script.js','gallery.js','ad-video.js','locales-data.js','i18n.js','contacts.js'])fs.copyFileSync(path.join(root,f),path.join(out,f));
 write(path.join(out,'site.config.js'),`window.PORTFOLIO_CONFIG=${JSON.stringify({SITE_ORIGIN:cfg.origin,BASE_PATH:cfg.base,CALENDLY_URL:verifiedCalendar,TELEGRAM_URL:'https://t.me/yurii_sachenko',EMAIL:'yura@sachenkolabs.tech'})};`);
-const caseFiles=['engineering.html','ai-visual-production.html','allegro-case.html','hughlings-gnb.html','sitebrain-case.html','synology-service.html','learning.html','privacy.html'];
+const caseFiles=['engineering.html','postmortem.html','ai-visual-production.html','allegro-case.html','hughlings-gnb.html','sitebrain-case.html','synology-service.html','learning.html','privacy.html'];
 const siteIndex=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const indexable=[];const detailsIndexable=[];
 for(const lang of locales){

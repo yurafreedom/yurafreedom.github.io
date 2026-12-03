@@ -1248,9 +1248,9 @@
     "repos": [],
     "links": [
       {
-        "label": "Freelancehunt case",
-        "url": "https://freelancehunt.com/showcase/work/confidential-python-saas-reliability/2087336.html",
-        "kind": "proof"
+        "label": "Full project audit",
+        "url": "postmortem.html",
+        "kind": "case"
       }
     ],
     "privacy": "Strictly anonymized NDA-safe description.",

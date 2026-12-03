@@ -5,6 +5,8 @@
 
 html:not([lang="uk"]) .l-uk { display: none !important; }
 html[lang="uk"] .l-en { display: none !important; }
+html:not([lang="ru"]) .l-ru { display: none !important; }
+html[lang="ru"] .l-en.has-ru { display: none !important; }
 /* This page is written in EN and UK, so the "narratives are in English" notice is only for the other locales. */
 html[lang="en"] [data-english-content-notice],
 html[lang="uk"] [data-english-content-notice] { display: none !important; }

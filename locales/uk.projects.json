@@ -1,1 +1,11 @@
-{}
+{
+  "confidential-saas": {
+    "links": [
+      {
+        "label": "Повний аудит проєкту",
+        "url": "postmortem.html",
+        "kind": "case"
+      }
+    ]
+  }
+}
