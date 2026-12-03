@@ -43,7 +43,7 @@ function linkedPage(src,lang){
    if(raw==='projects-data.js')return `${attr}="${cfg.base}/${lang}/projects-data.js"`;
    if(raw.endsWith('.html'))return `${attr}="${cfg.base}/${lang}/${raw}"`;
    return `${attr}="${cfg.base}/${raw}"`;
- }).replace(/\bsrcset="([^"]+)"/g,(_m,v)=>`srcset="${v.split(',').map(part=>{const entry=part.trim();return entry.startsWith('assets/')?cfg.base+'/'+entry:entry}).join(', ')}"`).replace(/\bdata-pdf="(assets\/[^\"]+)"/g,(_,f)=>`data-pdf="${cfg.base}/${f}"`);
+ }).replace(/\bsrcset="([^"]+)"/g,(_m,v)=>`srcset="${v.split(',').map(part=>{const entry=part.trim();return entry.startsWith('assets/')?cfg.base+'/'+entry:entry}).join(', ')}"`).replace(/\b(data-pdf|data-lb-video|data-lb-poster)="(assets\/[^\"]+)"/g,(_,a,f)=>`${a}="${cfg.base}/${f}"`);
 }
 function localizeTagged(src,lang){
  const v=dicts[lang];
@@ -99,9 +99,9 @@ const detailTemplate=(p,lang)=>{
 // Copy only allowlisted site assets. Do NOT package source plans, IDs, CVs or handoff PDF.
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
 for(const target of ['assets','css'])fs.cpSync(path.join(root,target),path.join(out,target),{recursive:true});
-for(const f of ['detail.css','script.js','gallery.js','ad-video.js','locales-data.js','i18n.js','contacts.js'])fs.copyFileSync(path.join(root,f),path.join(out,f));
+for(const f of ['detail.css','script.js','gallery.js','ad-video.js','lightbox.js','locales-data.js','i18n.js','contacts.js'])fs.copyFileSync(path.join(root,f),path.join(out,f));
 write(path.join(out,'site.config.js'),`window.PORTFOLIO_CONFIG=${JSON.stringify({SITE_ORIGIN:cfg.origin,BASE_PATH:cfg.base,CALENDLY_URL:verifiedCalendar,TELEGRAM_URL:'https://t.me/yurii_sachenko',EMAIL:'yura@sachenkolabs.tech'})};`);
-const caseFiles=['engineering.html','postmortem.html','ai-visual-production.html','allegro-case.html','hughlings-gnb.html','sitebrain-case.html','synology-service.html','learning.html','privacy.html'];
+const caseFiles=['engineering.html','postmortem.html','ai-visual-production.html','allegro-case.html','hughlings-gnb.html','oksana-launch.html','sitebrain-case.html','synology-service.html','learning.html','privacy.html'];
 const siteIndex=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const indexable=[];const detailsIndexable=[];
 for(const lang of locales){
