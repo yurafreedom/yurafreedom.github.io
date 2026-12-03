@@ -1,63 +1,30 @@
-/* Article page (postmortem.html): one article in EN, UK and RU.
-   Each language is a whole <article lang="…">, so headings never mix languages. <html lang> picks the visible one:
-   UK and RU show their own text, every other locale shows EN. Fonts follow each article's own lang (cyrillic-detail.css).
-   Uses the detail.css tokens. Sizes are px only; floors: body 15 px, small 13 px, labels 12 px. */
+/* Audit article (postmortem.html): EN, UK and RU on the engineering page's design system (css/engineering.css).
+   Each language is one whole <article lang>, so headings never mix languages; <html lang> picks the article,
+   and every other locale shows EN. Same owner-approved exception as engineering.css (own fonts and type scale).
+   Sizes are px; floors: body 15 px, small 13 px, labels 12 px. */
 
 html:not([lang="uk"]) .l-uk,
 html:not([lang="ru"]) .l-ru,
 html[lang="uk"] .l-en,
 html[lang="ru"] .l-en { display: none !important; }
-/* EN, UK and RU have the full text, so the "narratives are in English" notice is only for the other locales. */
-html[lang="en"] [data-english-content-notice],
-html[lang="uk"] [data-english-content-notice],
+/* RU has the full text too, so its notice is hidden as well (EN and UK are hidden by engineering.css) */
 html[lang="ru"] [data-english-content-notice] { display: none !important; }
 
-/* keeps a hyphenated compound in a title on one line (the title rules fail a word split across lines) */
-.nw { white-space: nowrap; }
+/* three-language switch: on /ru/ the RU link is the current one */
+html[lang="ru"] .lang a[data-lang-link="en"] { background: none; color: var(--muted); }
+html[lang="ru"] .lang a[data-lang-link="ru"] { background: var(--ink); color: var(--bg); }
 
-/* RU / UK title in Oswald: sentence case needs line-height >= 1.232; the title stays >= 1.25 x the RU/UK section h2. */
-.mast h1:lang(ru), .mast h1:lang(uk) { font-weight: 500; letter-spacing: 0; font-size: 30px; line-height: 37px; }
-@media (min-width: 600px) { .mast h1:lang(ru), .mast h1:lang(uk) { font-size: 34px; line-height: 42px; } }
-@media (min-width: 768px) { .mast h1:lang(ru), .mast h1:lang(uk) { font-size: 38px; line-height: 47px; } }
-@media (min-width: 851px) { .mast h1:lang(ru), .mast h1:lang(uk) { font-size: 42px; line-height: 52px; } }
-@media (min-width: 1064px) { .mast h1:lang(ru), .mast h1:lang(uk) { font-size: 52px; line-height: 65px; } }
-@media (min-width: 1329px) { .mast h1:lang(ru), .mast h1:lang(uk) { font-size: 64px; line-height: 80px; } }
+.pm-sec { gap: 18px; }
+.prose strong, .pm-list strong { color: var(--ink); font-weight: 500; }
+code { font: 14px var(--font-mono); color: var(--ink); background: var(--chip); border-radius: 6px; padding: 1px 6px; }
+.pm-list { margin: 0; padding-left: 22px; display: grid; gap: 10px; max-width: 68ch; font-family: var(--font-text); font-size: 17px; line-height: 1.65; color: var(--ink-2); }
+.pm-list li { padding-left: 4px; }
+.pm-list li::marker { color: var(--accent); }
+.pm-sec .stats { grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); }
+.pm-practices { max-width: 860px; }
+.pm-practices dd { font-family: var(--font-text); font-size: 16px; line-height: 1.6; }
+.pm-horizons .subhead { margin-top: 4px; }
 
-.pm-meta { display: grid; gap: 6px; margin: 28px 0 0; max-width: 850px; }
-.pm-meta span { color: var(--pink); font: 12px var(--mono); letter-spacing: 0.1em; }
-.pm-meta p { margin: 0; font-size: 15px; line-height: 1.6; color: #c8c4cd; overflow-wrap: anywhere; }
-
-/* text column */
-.pm-body > p, .pm-body > ol, .pm-body > ul { max-width: 780px; }
-.pm-body > p { margin: 0 0 18px; }
-.pm-body ol, .pm-body ul { margin: 6px 0 24px; padding-left: 24px; display: grid; gap: 14px; }
-.pm-body li { color: #c6c1cc; line-height: 1.6; padding-left: 4px; }
-.pm-body li::marker { color: var(--lime); }
-.pm-body strong { color: var(--paper); font-weight: 600; }
-.pm-body code { font-size: 15px; color: var(--paper); background: #1a1720; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
-
-/* tables */
-.pm-table-wrap { max-width: 880px; margin: 28px 0 32px; border: 1px solid var(--line); border-radius: 14px; background: #111018; overflow: hidden; }
-.pm-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
-.pm-table th { text-align: left; vertical-align: bottom; font: 12px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pink); padding: 14px 18px; border-bottom: 1px solid var(--line); }
-.pm-table td { padding: 12px 18px; color: #d9d4de; border-top: 1px solid #2a2630; vertical-align: top; overflow-wrap: anywhere; }
-.pm-table tbody tr:first-child td { border-top: 0; }
-.pm-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-
-/* charts: drawn at 1600 px; on narrow screens they scroll sideways instead of shrinking past legibility */
-.pm-fig { margin: 34px 0 38px; }
-.pm-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 14px; background: #fcfcfa; }
-.pm-fig img { width: 100%; min-width: 720px; height: auto; }
-.pm-fig figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: #b6aebb; }
-
-.pm-source { margin-top: 34px !important; max-width: 780px; }
-
-@media (max-width: 600px) {
-  .pm-table th, .pm-table td { padding: 10px 12px; }
-  /* three-column text table: one card per row */
-  .pm-table.stack thead { display: none; }
-  .pm-table.stack tr { display: block; padding: 8px 0; border-top: 1px solid #2a2630; }
-  .pm-table.stack tbody tr:first-child { border-top: 0; }
-  .pm-table.stack td { display: block; border: 0; padding: 6px 14px; }
-  .pm-table.stack td::before { content: attr(data-label); display: block; margin-bottom: 4px; font: 12px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pink); }
-}
+/* charts: drawn at 1600 px on their own light background; on narrow screens they scroll sideways instead of shrinking */
+.pm-fig .dg-wrap { background: #fcfcfa; padding: 0; }
+.pm-fig img { display: block; width: 100%; min-width: 720px; height: auto; }

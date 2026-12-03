@@ -2,467 +2,671 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <meta content="#09090d" name="theme-color"/>
-<meta name="description" content="Engineering case studies: a FastAPI service with a native macOS port, an LLM fact-extraction pipeline, a local-first voice assistant, a pharmacology model with tested module boundaries and an audit of a fixed-price commercial project."/>
+<meta name="description" content="Engineering case studies by Yurii Sachenko: a FastAPI service with a native macOS port, an LLM fact-extraction pipeline, a local-first voice assistant, a pharmacology model with tested module boundaries, and an audit of a fixed-price commercial project."/>
 <title>Engineering Case Studies — Yurii Sachenko</title>
 <link href="assets/mark.svg" rel="icon" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Syne:wght@500;600;700;800&amp;family=Golos+Text:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Oswald:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="detail.css" rel="stylesheet"/>
-<link href="css/cyrillic-detail.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Literata:opsz,wght@7..72,400;7..72,500&amp;display=swap" rel="stylesheet"/>
 <link href="css/engineering.css" rel="stylesheet"/>
 <script defer="" src="site.config.js"></script>
 <script defer="" src="locales-data.js"></script>
 <script defer="" src="i18n.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#eng-main" lang="en">Skip to case studies</a>
-<header class="top">
-<a class="brand" href="index.html" lang="en">YURII<span>.</span> / PORTFOLIO</a>
-<nav lang="en"><a href="index.html#work">← ALL WORK</a><a href="#work">CASES</a><a href="#contact">CONTACT ↗</a></nav>
-<select aria-label="Website language" class="language-switch" data-language-switch="">
-<option value="en">EN</option>
-<option value="ru">RU</option>
-<option value="uk">UK</option>
-<option value="es">ES</option>
-<option value="pl">PL</option>
-<option value="de">DE</option>
-<option value="fr">FR</option>
-<option value="ar">العربية</option>
-</select>
+<a class="skip-link" href="#top"><span class="en">Skip to content</span><span class="uk" lang="uk">Перейти до змісту</span></a>
+<header class="topbar">
+  <div class="frame">
+    <a class="brand" href="index.html">Yurii Sachenko <span class="mono"><span class="en">engineering</span><span class="uk" lang="uk">інженерія</span></span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work"><span class="en">Work</span><span class="uk" lang="uk">Роботи</span></a>
+      <a href="#method"><span class="en">How I work</span><span class="uk" lang="uk">Як я працюю</span></a>
+      <a href="#contact"><span class="en">Contact</span><span class="uk" lang="uk">Контакти</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <a href="/en/engineering.html" hreflang="en" lang="en" data-lang-link="en">EN</a>
+      <a href="/uk/engineering.html" hreflang="uk" lang="uk" data-lang-link="uk">UK</a>
+    </div>
+  </div>
 </header>
-<main id="eng-main">
+
+<main class="frame" id="top">
 <p class="translation-notice" data-english-content-notice="" hidden="">Project narratives currently available in English.</p>
 
-<section class="mast">
-<div class="shell">
-<div class="eyebrow"><span class="l-en" lang="en">[ ENGINEERING / CASE STUDIES / 2026 ]</span><span class="l-uk" lang="uk">[ ІНЖЕНЕРІЯ / КЕЙСИ / 2026 ]</span></div>
-<h1 class="l-en" lang="en">BACKEND AND<br/><em>AI SYSTEMS.</em></h1><h1 class="l-uk" lang="uk">БЕКЕНД І<br/><em>AI-СИСТЕМИ.</em></h1>
-<p class="lede"><span class="l-en" lang="en">I design backend and AI systems and build them with coding agents: Python and TypeScript services, LLM pipelines with measured quality, and local-first inference on Apple Silicon. I write the specs, the acceptance criteria and the tests; agents (Claude Code, Codex) write most of the code; I review it, measure it and keep a log of every decision.</span><span class="l-uk" lang="uk">Проєктую бекенд і AI-системи та будую їх разом з агентами, що пишуть код: сервіси на Python і TypeScript, LLM-конвеєри з виміряною якістю та локальний inference на Apple Silicon. Я пишу специфікації, критерії приймання й тести; більшу частину коду пишуть агенти (Claude Code, Codex); я перевіряю його, вимірюю і записую кожне рішення в журнал.</span></p>
-<div class="chips"><span lang="en">PYTHON · FASTAPI</span><span lang="en">LLM PIPELINES</span><span lang="en">LOCAL INFERENCE</span><span><span class="l-en" lang="en">KYIV · UTC+2 · REMOTE</span><span class="l-uk" lang="uk">КИЇВ · UTC+2 · ВІДДАЛЕНО</span></span></div>
-<div class="actions"><a class="btn primary" href="#work"><span class="l-en" lang="en">SEE THE CASES ↗</span><span class="l-uk" lang="uk">ДИВИТИСЯ КЕЙСИ ↗</span></a><a class="btn secondary" href="#contact"><span class="l-en" lang="en">CONTACT</span><span class="l-uk" lang="uk">КОНТАКТИ</span></a></div>
-<p class="eng-note"><span class="l-en" lang="en">Most repositories are private. On a call I can share my screen and walk through any of them.</span><span class="l-uk" lang="uk">Більшість репозиторіїв приватні. На дзвінку покажу екран і пройдуся по будь-якому з них.</span></p>
-</div>
+<section class="hero" aria-labelledby="hero-title">
+  <p class="kicker"><span class="en">Python backend · AI systems · Kyiv, UTC+2 · remote</span><span class="uk" lang="uk">Python-бекенд · AI-системи · Київ, UTC+2 · віддалено</span></p>
+  <h1 id="hero-title"><span class="en">I design backend and AI systems and build them with coding agents.</span><span class="uk" lang="uk">Проєктую бекенд і <span class="nw">AI-системи</span> та будую їх разом з агентами, що пишуть код.</span></h1>
+  <p class="prose"><span class="en">Python and TypeScript services, LLM pipelines with measured quality, and local-first inference on Apple Silicon. I write the specs, the acceptance criteria and the tests; agents (Claude Code, Codex) write most of the code; I review it, measure it and keep a log of every decision.</span><span class="uk" lang="uk">Сервіси на Python і TypeScript, LLM-конвеєри з виміряною якістю та локальний inference на Apple Silicon. Я пишу специфікації, критерії приймання й тести; більшу частину коду пишуть агенти (Claude Code, Codex); я перевіряю його, вимірюю і записую кожне рішення в журнал.</span></p>
+  <div class="actions">
+    <a class="btn primary" href="#work"><span class="en">See the work</span><span class="uk" lang="uk">Дивитися роботи</span></a>
+    <a class="btn" href="#contact"><span class="en">Contact</span><span class="uk" lang="uk">Зв’язатися</span></a>
+  </div>
+  <p class="note"><span class="en">Most repositories are private. On a call I can share my screen and walk through any of them.</span><span class="uk" lang="uk">Більшість репозиторіїв приватні. На дзвінку покажу екран і пройдуся по будь-якому з них.</span></p>
+  <div class="stats">
+    <div class="stat">
+      <span class="num"><span class="en">37k + 24k</span><span class="uk" lang="uk">37 тис. + 24 тис.</span></span>
+      <span class="lbl"><span class="en">lines of Python and of tests in one FastAPI service</span><span class="uk" lang="uk">рядків Python і тестів в одному сервісі на FastAPI</span></span>
+      <span class="src">COPISLICE · apps/api</span>
+    </div>
+    <div class="stat">
+      <span class="num"><span class="en">2,075 → $0.47</span><span class="uk" lang="uk">2 075 → 0,47 $</span></span>
+      <span class="lbl"><span class="en">news articles turned into sourced facts in one batch run</span><span class="uk" lang="uk">новинних статей, перетворених на факти з джерелами за один пакетний прогін</span></span>
+      <span class="src">SafetyMap · MONTH_REPORT.md</span>
+    </div>
+    <div class="stat">
+      <span class="num"><span class="en">RTF 0.11–0.19</span><span class="uk" lang="uk">RTF 0,11–0,19</span></span>
+      <span class="lbl"><span class="en">local speech recognition on an 8 GB M1 (whisper.cpp, Metal)</span><span class="uk" lang="uk">локальне розпізнавання мовлення на M1 з 8 ГБ (whisper.cpp, Metal)</span></span>
+      <span class="src">IRIS · stt-benchmark.md</span>
+    </div>
+    <div class="stat">
+      <span class="num">15</span>
+      <span class="lbl"><span class="en">Swift packages whose boundaries a script checks on every commit</span><span class="uk" lang="uk">Swift-пакетів, межі яких скрипт перевіряє на кожному коміті</span></span>
+      <span class="src">COPISLICE macOS · check-boundaries.sh</span>
+    </div>
+  </div>
 </section>
 
-<section class="section shell" aria-labelledby="glance-title">
-<div class="section-head" lang="en">[ 01 / AT A GLANCE ]</div>
-<div class="eng-hpair" id="glance-title"><h2 class="l-en" lang="en">Measured, not claimed.</h2><h2 class="l-uk" lang="uk">Виміряно, а не заявлено.</h2></div>
-<div class="eng-stats">
-<div class="eng-stat"><span class="num l-en" lang="en">37k + 24k</span><span class="num l-uk" lang="uk">37 тис. + 24 тис.</span><span class="lbl"><span class="l-en" lang="en">lines of Python and of tests in one FastAPI service</span><span class="l-uk" lang="uk">рядків Python і тестів в одному сервісі на FastAPI</span></span><span class="src" lang="en">COPISLICE · apps/api</span></div>
-<div class="eng-stat"><span class="num l-en" lang="en">2,075 → $0.47</span><span class="num l-uk" lang="uk">2 075 → 0,47 $</span><span class="lbl"><span class="l-en" lang="en">news articles turned into sourced facts in one batch run</span><span class="l-uk" lang="uk">новинних статей, перетворених на факти з джерелами за один пакетний прогін</span></span><span class="src" lang="en">SafetyMap · MONTH_REPORT.md</span></div>
-<div class="eng-stat"><span class="num l-en" lang="en">RTF 0.11–0.19</span><span class="num l-uk" lang="uk">RTF 0,11–0,19</span><span class="lbl"><span class="l-en" lang="en">local speech recognition on an 8 GB M1 (whisper.cpp, Metal)</span><span class="l-uk" lang="uk">локальне розпізнавання мовлення на M1 з 8 ГБ (whisper.cpp, Metal)</span></span><span class="src" lang="en">IRIS · stt-benchmark.md</span></div>
-<div class="eng-stat"><span class="num">15</span><span class="lbl"><span class="l-en" lang="en">Swift packages whose boundaries a script checks on every commit</span><span class="l-uk" lang="uk">Swift-пакетів, межі яких скрипт перевіряє на кожному коміті</span></span><span class="src" lang="en">COPISLICE macOS · check-boundaries.sh</span></div>
-</div>
+<section class="block" id="work" aria-labelledby="work-title">
+  <h2 id="work-title"><span class="en">Selected work</span><span class="uk" lang="uk">Вибрані роботи</span></h2>
+  <div class="index">
+    <a class="card" href="#copislice">
+      <span class="name">COPISLICE</span>
+      <span class="what"><span class="en">Personal evidence ledger: a FastAPI and PostgreSQL service, a React client and a native macOS port.</span><span class="uk" lang="uk">Особистий реєстр фактів: сервіс на FastAPI і PostgreSQL, клієнт на React і нативний порт для macOS.</span></span>
+      <span class="pill"><span class="en">Private · walkthrough on a call</span><span class="uk" lang="uk">Приватний · покажу на дзвінку</span></span>
+    </a>
+    <a class="card" href="#safetymap">
+      <span class="name">SafetyMap</span>
+      <span class="what"><span class="en">LLM pipeline that turns local news into sourced incident facts, with prompt versions, costs and manual review.</span><span class="uk" lang="uk">LLM-конвеєр, що перетворює місцеві новини на факти з джерелами: версії промптів, витрати й ручна перевірка.</span></span>
+      <span class="pill"><span class="en">Private</span><span class="uk" lang="uk">Приватний</span></span>
+    </a>
+    <a class="card" href="#iris">
+      <span class="name">IRIS</span>
+      <span class="what"><span class="en">Local-first voice assistant: recognition, synthesis and memory on an 8 GB M1, cloud models as workers.</span><span class="uk" lang="uk">Локальний голосовий асистент: розпізнавання, синтез і пам’ять на M1 з 8 ГБ, хмарні моделі як виконавці.</span></span>
+      <span class="pill"><span class="en">Private · in progress</span><span class="uk" lang="uk">Приватний · у розробці</span></span>
+    </a>
+    <a class="card" href="#cortexmd">
+      <span class="name">CortexMD</span>
+      <span class="what"><span class="en">Pharmacology research tool in Next.js, with module boundaries enforced by architecture tests.</span><span class="uk" lang="uk">Дослідницький інструмент з фармакології на Next.js, межі модулів якого тримають архітектурні тести.</span></span>
+      <span class="pill public"><span class="en">Public repo</span><span class="uk" lang="uk">Публічний репозиторій</span></span>
+    </a>
+    <a class="card" href="#nda">
+      <span class="name"><span class="en">Commercial SaaS</span><span class="uk" lang="uk">Комерційний SaaS</span></span>
+      <span class="what"><span class="en">A fixed-price build for a client, and the audit of my own delivery that changed how I work.</span><span class="uk" lang="uk">Проєкт для клієнта за фіксовану ціну і аудит власної роботи, після якого я змінив підхід.</span></span>
+      <span class="pill"><span class="en">NDA · anonymized</span><span class="uk" lang="uk">NDA · знеособлено</span></span>
+    </a>
+  </div>
 </section>
 
-<section class="section shell" id="work" aria-labelledby="work-title">
-<div class="section-head" lang="en">[ 02 / SELECTED WORK ]</div>
-<div class="eng-hpair" id="work-title"><h2 class="l-en" lang="en">Four projects with code, one under NDA.</h2><h2 class="l-uk" lang="uk">Чотири проєкти з кодом і один під NDA.</h2></div>
-<div class="eng-index">
-<a class="tile" href="#copislice"><b><span class="l-en" lang="en">PRIVATE · WALKTHROUGH ON A CALL</span><span class="l-uk" lang="uk">ПРИВАТНИЙ · ПОКАЖУ НА ДЗВІНКУ</span></b><h3>COPISLICE</h3><p><span class="l-en" lang="en">Personal evidence ledger: a FastAPI and PostgreSQL service, a React client and a native macOS port.</span><span class="l-uk" lang="uk">Особистий реєстр фактів: сервіс на FastAPI і PostgreSQL, клієнт на React і нативний порт для macOS.</span></p></a>
-<a class="tile" href="#safetymap"><b><span class="l-en" lang="en">PRIVATE</span><span class="l-uk" lang="uk">ПРИВАТНИЙ</span></b><h3>SafetyMap</h3><p><span class="l-en" lang="en">LLM pipeline that turns local news into sourced incident facts, with prompt versions, costs and manual review.</span><span class="l-uk" lang="uk">LLM-конвеєр, що перетворює місцеві новини на факти з джерелами: версії промптів, витрати й ручна перевірка.</span></p></a>
-<a class="tile" href="#iris"><b><span class="l-en" lang="en">PRIVATE · IN PROGRESS</span><span class="l-uk" lang="uk">ПРИВАТНИЙ · У РОЗРОБЦІ</span></b><h3>IRIS</h3><p><span class="l-en" lang="en">Local-first voice assistant: recognition, synthesis and memory on an 8 GB M1, cloud models as workers.</span><span class="l-uk" lang="uk">Локальний голосовий асистент: розпізнавання, синтез і пам’ять на M1 з 8 ГБ, хмарні моделі як виконавці.</span></p></a>
-<a class="tile" href="#cortexmd"><b><span class="l-en" lang="en">PUBLIC REPO</span><span class="l-uk" lang="uk">ПУБЛІЧНИЙ РЕПОЗИТОРІЙ</span></b><h3>CortexMD</h3><p><span class="l-en" lang="en">Pharmacology research tool in Next.js, with module boundaries enforced by architecture tests.</span><span class="l-uk" lang="uk">Дослідницький інструмент з фармакології на Next.js, межі модулів якого тримають архітектурні тести.</span></p></a>
-<a class="tile" href="#nda"><b><span class="l-en" lang="en">NDA · ANONYMIZED</span><span class="l-uk" lang="uk">NDA · ЗНЕОСОБЛЕНО</span></b><h3 class="l-en" lang="en">Commercial SaaS</h3><h3 class="l-uk" lang="uk">Комерційний SaaS</h3><p><span class="l-en" lang="en">A fixed-price build for a client, and the audit of my own delivery that changed how I work.</span><span class="l-uk" lang="uk">Проєкт для клієнта за фіксовану ціну і аудит власної роботи, після якого я змінив підхід.</span></p></a>
-</div>
+<!-- COPISLICE -->
+<section class="case" id="copislice" aria-labelledby="copislice-title">
+  <div class="case-head">
+    <p class="kicker"><span class="en">Backend · web · native macOS</span><span class="uk" lang="uk">Бекенд · веб · нативний macOS</span></p>
+    <h2 id="copislice-title">COPISLICE</h2>
+    <p class="prose"><span class="en">A personal evidence ledger: tasks, calendar, finances, documents and a versioned history of what I measured, expected and decided. It shows comparisons and never computes a single “life score”.</span><span class="uk" lang="uk">Особистий реєстр фактів: задачі, календар, фінанси, документи та історія версій того, що я виміряв, очікував і вирішив. Він показує порівняння і ніколи не рахує єдиний «бал життя».</span></p>
+  </div>
+  <dl class="meta">
+    <dt><span class="en">Role</span><span class="uk" lang="uk">Роль</span></dt><dd><span class="en">Solo: architecture, specs, review</span><span class="uk" lang="uk">Сам: архітектура, специфікації, рев’ю</span></dd>
+    <dt><span class="en">Period</span><span class="uk" lang="uk">Період</span></dt><dd><span class="en">June–November 2026</span><span class="uk" lang="uk">червень–листопад 2026</span></dd>
+    <dt><span class="en">Stack</span><span class="uk" lang="uk">Стек</span></dt><dd>Python · FastAPI · SQLAlchemy 2 · Pydantic 2 · Alembic · PostgreSQL · React · TypeScript · Swift 6.2 · SwiftUI · SwiftData</dd>
+    <dt><span class="en">Code</span><span class="uk" lang="uk">Код</span></dt><dd><span class="en">Private, walkthrough on a call</span><span class="uk" lang="uk">Приватний, покажу на дзвінку</span></dd>
+  </dl>
+  <div class="stats">
+    <div class="stat"><span class="num">23</span><span class="lbl"><span class="en">API routers</span><span class="uk" lang="uk">роутери API</span></span></div>
+    <div class="stat"><span class="num">14</span><span class="lbl"><span class="en">Alembic migrations</span><span class="uk" lang="uk">міграцій Alembic</span></span></div>
+    <div class="stat"><span class="num">79</span><span class="lbl"><span class="en">pytest files, 24k lines of tests</span><span class="uk" lang="uk">файлів pytest, 24 тис. рядків тестів</span></span></div>
+    <div class="stat"><span class="num">216</span><span class="lbl"><span class="en">commits to the web app and API</span><span class="uk" lang="uk">комітів у веб-застосунок і API</span></span></div>
+  </div>
+  <figure>
+    <div class="dg-wrap">
+      <svg class="dg" viewBox="0 0 859.13 443.13" role="img" aria-label="COPISLICE architecture: an offline-first web client, one FastAPI service and PostgreSQL">
+        <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs>
+        <rect class="box" x="9.04" y="9.04" width="841.04" height="63.3" rx="9.04"/>
+        <text class="t" x="27.13" y="36.17">Web client · React + TypeScript</text>
+        <text class="b" x="27.13" y="56.52">data kept in the browser; writes go through a queue: offline, retrying, blocked by auth</text>
+        <path class="ln" d="M429.57 72.35V108.52" marker-end="url(#m1)"/>
+        <text class="q" x="443.13" y="94.96">HTTPS · JSON</text>
+        <rect class="grp" x="9.04" y="108.52" width="841.04" height="235.13" rx="9.04"/>
+        <text class="t" x="27.13" y="135.65">FastAPI service · 23 routers · 37k lines of code, 24k of tests</text>
+        <rect class="box" x="27.13" y="153.74" width="388.87" height="76.87" rx="9.04"/>
+        <text class="t" x="45.22" y="180.87">Middleware</text>
+        <text class="b" x="45.22" y="201.22">body-size limit, trusted hosts,</text>
+        <text class="b" x="45.22" y="219.3">private caching, request lifecycle</text>
+        <rect class="box" x="443.13" y="153.74" width="388.87" height="76.87" rx="9.04"/>
+        <text class="t" x="461.22" y="180.87">Routers and services</text>
+        <text class="b" x="461.22" y="201.22">tasks, finance, documents, health,</text>
+        <text class="b" x="461.22" y="219.3">analytics, export, retention, security</text>
+        <rect class="box" x="27.13" y="248.7" width="388.87" height="76.87" rx="9.04"/>
+        <text class="t" x="45.22" y="275.83">Analytics</text>
+        <text class="b" x="45.22" y="296.17">as-of slices, data coverage, deltas,</text>
+        <text class="b" x="45.22" y="314.26">signal rules; no single life score</text>
+        <rect class="box" x="443.13" y="248.7" width="388.87" height="76.87" rx="9.04"/>
+        <text class="t" x="461.22" y="275.83">Document encryption</text>
+        <text class="b" x="461.22" y="296.17">AES-256-GCM, one key per document,</text>
+        <text class="b" x="461.22" y="314.26">wrapped by a versioned key from a keyring</text>
+        <path class="ln" d="M429.57 343.65V379.83" marker-end="url(#m1)"/>
+        <text class="q" x="443.13" y="366.26">SQLAlchemy 2 · Pydantic 2</text>
+        <rect class="box" x="9.04" y="379.83" width="841.04" height="54.26" rx="9.04"/>
+        <text class="t" x="27.13" y="402.43">PostgreSQL · 14 Alembic migrations</text>
+        <text class="b" x="27.13" y="422.78">versioned expectations, forecasts and metric policies; deletion and retention with receipts</text>
+      </svg>
+    </div>
+    <figcaption><span class="en">One FastAPI service behind an offline-first web client. History is stored as versions instead of being overwritten.</span><span class="uk" lang="uk">Один сервіс на FastAPI за клієнтом, що працює без мережі. Історія зберігається версіями, а не перезаписується.</span></figcaption>
+  </figure>
+  <p class="subhead"><span class="en">Three decisions and their cost</span><span class="uk" lang="uk">Три рішення і їхня ціна</span></p>
+  <div class="decisions">
+    <div class="decision">
+      <h4><span class="en">History instead of overwrite</span><span class="uk" lang="uk">Історія замість перезапису</span></h4>
+      <p><span class="en">Expectations, forecasts and metric policies are stored as versions, so “what did I expect on 1 September” is an as-of query, not a memory. Cost: more rows and harder queries, and deletion became an explicit action with a receipt.</span><span class="uk" lang="uk">Очікування, прогнози й правила метрик зберігаються версіями, тож «що я очікував 1 вересня» — це запит на дату, а не спогад. Ціна: більше рядків і складніші запити, а видалення стало окремою дією з квитанцією.</span></p>
+    </div>
+    <div class="decision">
+      <h4><span class="en">Envelope encryption for documents</span><span class="uk" lang="uk">Конвертне шифрування документів</span></h4>
+      <p><span class="en">Each document gets its own AES-256-GCM key, wrapped by a versioned key from a keyring. Associated data binds the ciphertext to its account, object and version, so a row moved elsewhere fails to decrypt. Rotation re-wraps 60-byte keys and never touches document ciphertext.</span><span class="uk" lang="uk">Кожен документ має власний ключ AES-256-GCM, обгорнутий версійним ключем зі сховища ключів. Пов’язані дані прив’язують шифротекст до акаунта, об’єкта й версії, тож перенесений рядок не розшифрується. Ротація перешифровує лише 60-байтні ключі й не чіпає самі документи.</span></p>
+    </div>
+    <div class="decision">
+      <h4><span class="en">Writes that survive no network</span><span class="uk" lang="uk">Записи, що переживають відсутність мережі</span></h4>
+      <p><span class="en">The web client queues every write with explicit phases: offline, retrying, blocked by auth, writes disabled. Nothing is lost when the network drops. Cost: synchronisation is the most complex part of the client.</span><span class="uk" lang="uk">Веб-клієнт ставить кожен запис у чергу з явними фазами: офлайн, повтор, блок авторизації, запис вимкнено. Коли мережа зникає, нічого не губиться. Ціна: синхронізація — найскладніша частина клієнта.</span></p>
+    </div>
+  </div>
+  <div class="sub">
+    <h3><span class="en">The same domain, native on macOS</span><span class="uk" lang="uk">Той самий домен, нативно на macOS</span></h3>
+    <p class="prose"><span class="en">A native port in 15 Swift packages: about 47k lines of code and 12k lines of tests in 65 files. The web app, the API and their tests serve as the executable specification. Features never import each other; everything connects through Core, and a script stops the commit if a module imports what it shouldn’t.</span><span class="uk" lang="uk">Нативний порт у 15 Swift-пакетах: близько 47 тис. рядків коду і 12 тис. рядків тестів у 65 файлах. Веб-застосунок, API та їхні тести слугують виконуваною специфікацією. Фічі не імпортують одна одну, усе з’єднується через Core, а скрипт зупиняє коміт, якщо модуль імпортує зайве.</span></p>
+    <figure>
+      <div class="dg-wrap">
+        <svg class="dg" viewBox="0 0 859.13 470.26" role="img" aria-label="Swift package boundaries: features see only Core and DesignSystem; adapters plug into Core">
+          <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs>
+          <path class="ln" d="M284.87 72.35V108.52" marker-end="url(#m2)"/>
+          <path class="ln" d="M714.43 72.35V108.52" marker-end="url(#m2)"/>
+          <path class="ln" d="M140.17 284.87V321.04" marker-end="url(#m2)"/>
+          <path class="ln" d="M429.57 284.87V321.04" marker-end="url(#m2)"/>
+          <path class="ln" d="M714.43 284.87V321.04" marker-end="url(#m2)"/>
+          <rect class="box" x="9.04" y="9.04" width="841.04" height="63.3" rx="9.04"/>
+          <text class="t" x="27.13" y="36.17">App · CompositionRoot</text>
+          <text class="b" x="27.13" y="56.52">assembles the features and injects Persistence and Platform through Core protocols</text>
+          <rect class="grp" x="9.04" y="108.52" width="551.65" height="176.35" rx="9.04"/>
+          <text class="t" x="27.13" y="135.65">11 feature packages · see only Core and DesignSystem</text>
+          <g class="chips">
+            <rect class="box" x="27.13" y="149.22" width="122.09" height="31.65" rx="6.78"/><text class="c" x="88.17" y="169.57" text-anchor="middle">Tasks</text>
+            <rect class="box" x="158.26" y="149.22" width="122.09" height="31.65" rx="6.78"/><text class="c" x="219.3" y="169.57" text-anchor="middle">Calendar</text>
+            <rect class="box" x="289.39" y="149.22" width="122.09" height="31.65" rx="6.78"/><text class="c" x="350.43" y="169.57" text-anchor="middle">Finance</text>
+            <rect class="box" x="420.52" y="149.22" width="122.09" height="31.65" rx="6.78"/><text class="c" x="481.57" y="169.57" text-anchor="middle">Health</text>
+            <rect class="box" x="27.13" y="189.91" width="122.09" height="31.65" rx="6.78"/><text class="c" x="88.17" y="210.26" text-anchor="middle">Medications</text>
+            <rect class="box" x="158.26" y="189.91" width="122.09" height="31.65" rx="6.78"/><text class="c" x="219.3" y="210.26" text-anchor="middle">Notes</text>
+            <rect class="box" x="289.39" y="189.91" width="122.09" height="31.65" rx="6.78"/><text class="c" x="350.43" y="210.26" text-anchor="middle">Projects</text>
+            <rect class="box" x="420.52" y="189.91" width="122.09" height="31.65" rx="6.78"/><text class="c" x="481.57" y="210.26" text-anchor="middle">Review</text>
+            <rect class="box" x="27.13" y="230.61" width="122.09" height="31.65" rx="6.78"/><text class="c" x="88.17" y="250.96" text-anchor="middle">Settings</text>
+            <rect class="box" x="158.26" y="230.61" width="122.09" height="31.65" rx="6.78"/><text class="c" x="219.3" y="250.96" text-anchor="middle">Profile</text>
+            <rect class="box" x="289.39" y="230.61" width="122.09" height="31.65" rx="6.78"/><text class="c" x="350.43" y="250.96" text-anchor="middle">Updates</text>
+          </g>
+          <rect class="grp" x="578.78" y="108.52" width="271.3" height="176.35" rx="9.04"/>
+          <text class="t" x="596.87" y="135.65">Adapters</text>
+          <rect class="box" x="596.87" y="149.22" width="235.13" height="54.26" rx="9.04"/>
+          <text class="t" x="614.96" y="171.83">Persistence</text>
+          <text class="b" x="614.96" y="192.17">SwiftData → Core</text>
+          <rect class="box" x="596.87" y="212.52" width="235.13" height="54.26" rx="9.04"/>
+          <text class="t" x="614.96" y="235.13">Platform</text>
+          <text class="b" x="614.96" y="255.48">system APIs → Core</text>
+          <rect class="box" x="9.04" y="321.04" width="262.26" height="76.87" rx="9.04"/>
+          <text class="t" x="27.13" y="348.17">DesignSystem</text>
+          <text class="b" x="27.13" y="368.52">theme, components, fonts;</text>
+          <text class="b" x="27.13" y="386.61">imports none of our modules</text>
+          <rect class="acc" x="289.39" y="321.04" width="560.7" height="76.87" rx="9.04"/>
+          <text class="t" x="307.48" y="348.17">Core · 17k lines</text>
+          <text class="b" x="307.48" y="368.52">domain rules and storage protocols;</text>
+          <text class="b" x="307.48" y="386.61">imports no SwiftUI, no SwiftData and no other module of the app</text>
+          <rect class="band" x="9.04" y="416" width="841.04" height="40.7" rx="9.04"/>
+          <text class="b" x="429.57" y="442" text-anchor="middle">check-boundaries.sh runs in pre-commit and in Apple CI on macOS 27: a wrong import fails the check</text>
+        </svg>
+      </div>
+      <figcaption><span class="en">An arrow is an allowed import. Any other import fails the pre-commit hook and CI.</span><span class="uk" lang="uk">Стрілка — дозволений імпорт. Будь-який інший імпорт зупиняє pre-commit і CI.</span></figcaption>
+    </figure>
+  </div>
+  <div class="sub">
+    <p class="subhead"><span class="en">What I would open on a call</span><span class="uk" lang="uk">Що відкрию на дзвінку</span></p>
+    <ul class="files">
+      <li>apps/api/app/crypto/envelope.py</li>
+      <li>apps/api/app/analytics/asof.py</li>
+      <li>apps/web/src/repositories/analyticsSyncCoordinator.ts</li>
+      <li>apps/apple/scripts/check-boundaries.sh</li>
+    </ul>
+  </div>
 </section>
 
-<section class="section shell" id="copislice" aria-labelledby="copislice-title">
-<div class="section-head" lang="en">[ 03 / COPISLICE ]</div>
-<div class="eng-hpair" id="copislice-title"><h2 class="l-en" lang="en">A FastAPI service, a web client and a native macOS port.</h2><h2 class="l-uk" lang="uk">Сервіс на FastAPI, веб-клієнт і нативний порт для macOS.</h2></div>
-<p><span class="l-en" lang="en">COPISLICE is a personal evidence ledger: tasks, calendar, finances, documents and a versioned history of what I measured, expected and decided. It shows comparisons and never computes a single “life score”.</span><span class="l-uk" lang="uk">COPISLICE — особистий реєстр фактів: задачі, календар, фінанси, документи та історія версій того, що я виміряв, очікував і вирішив. Він показує порівняння і ніколи не рахує єдиний «бал життя».</span></p>
-<div class="eng-meta">
-<div class="field"><span><span class="l-en" lang="en">ROLE</span><span class="l-uk" lang="uk">РОЛЬ</span></span><strong><span class="l-en" lang="en">Solo: architecture, specs, review</span><span class="l-uk" lang="uk">Сам: архітектура, специфікації, рев’ю</span></strong></div>
-<div class="field"><span><span class="l-en" lang="en">PERIOD</span><span class="l-uk" lang="uk">ПЕРІОД</span></span><strong><span class="l-en" lang="en">June–November 2026</span><span class="l-uk" lang="uk">червень–листопад 2026</span></strong></div>
-<div class="field wide"><span><span class="l-en" lang="en">STACK</span><span class="l-uk" lang="uk">СТЕК</span></span><strong lang="en">Python · FastAPI · SQLAlchemy 2 · Pydantic 2 · Alembic · PostgreSQL · React · TypeScript · Swift 6.2 · SwiftUI · SwiftData</strong></div>
-<div class="field"><span><span class="l-en" lang="en">CODE</span><span class="l-uk" lang="uk">КОД</span></span><strong><span class="l-en" lang="en">Private, walkthrough on a call</span><span class="l-uk" lang="uk">Приватний, покажу на дзвінку</span></strong></div>
-</div>
-<div class="eng-stats">
-<div class="eng-stat"><span class="num">23</span><span class="lbl"><span class="l-en" lang="en">API routers</span><span class="l-uk" lang="uk">роутери API</span></span></div>
-<div class="eng-stat"><span class="num">14</span><span class="lbl"><span class="l-en" lang="en">Alembic migrations</span><span class="l-uk" lang="uk">міграцій Alembic</span></span></div>
-<div class="eng-stat"><span class="num">79</span><span class="lbl"><span class="l-en" lang="en">pytest files, 24k lines of tests</span><span class="l-uk" lang="uk">файлів pytest, 24 тис. рядків тестів</span></span></div>
-<div class="eng-stat"><span class="num">216</span><span class="lbl"><span class="l-en" lang="en">commits to the web app and API</span><span class="l-uk" lang="uk">комітів у веб-застосунок і API</span></span></div>
-</div>
-<figure class="eng-fig">
-<div class="dg-wrap">
-<svg class="dg" lang="en" viewBox="0 0 859.13 443.13" role="img" aria-label="COPISLICE architecture: an offline-first web client, one FastAPI service and PostgreSQL">
-<defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="9.043" y="9.043" width="841.043" height="63.304" rx="9.043"/>
-<text class="t" x="27.13" y="36.174">Web client · React + TypeScript</text>
-<text class="b" x="27.13" y="56.522">data kept in the browser; writes go through a queue: offline, retrying, blocked by auth</text>
-<path class="ln" d="M429.565 72.348V108.522" marker-end="url(#m1)"/>
-<text class="q" x="443.13" y="94.957">HTTPS · JSON</text>
-<rect class="grp" x="9.043" y="108.522" width="841.043" height="235.13" rx="9.043"/>
-<text class="t" x="27.13" y="135.652">FastAPI service · 23 routers · 37k lines of code, 24k of tests</text>
-<rect class="box" x="27.13" y="153.739" width="388.87" height="76.87" rx="9.043"/>
-<text class="t" x="45.217" y="180.87">Middleware</text>
-<text class="b" x="45.217" y="201.217">body-size limit, trusted hosts,</text>
-<text class="b" x="45.217" y="219.304">private caching, request lifecycle</text>
-<rect class="box" x="443.13" y="153.739" width="388.87" height="76.87" rx="9.043"/>
-<text class="t" x="461.217" y="180.87">Routers and services</text>
-<text class="b" x="461.217" y="201.217">tasks, finance, documents, health,</text>
-<text class="b" x="461.217" y="219.304">analytics, export, retention, security</text>
-<rect class="box" x="27.13" y="248.696" width="388.87" height="76.87" rx="9.043"/>
-<text class="t" x="45.217" y="275.826">Analytics</text>
-<text class="b" x="45.217" y="296.174">as-of slices, data coverage, deltas,</text>
-<text class="b" x="45.217" y="314.261">signal rules; no single life score</text>
-<rect class="box" x="443.13" y="248.696" width="388.87" height="76.87" rx="9.043"/>
-<text class="t" x="461.217" y="275.826">Document encryption</text>
-<text class="b" x="461.217" y="296.174">AES-256-GCM, one key per document,</text>
-<text class="b" x="461.217" y="314.261">wrapped by a versioned key from a keyring</text>
-<path class="ln" d="M429.565 343.652V379.826" marker-end="url(#m1)"/>
-<text class="q" x="443.13" y="366.261">SQLAlchemy 2 · Pydantic 2</text>
-<rect class="box" x="9.043" y="379.826" width="841.043" height="54.261" rx="9.043"/>
-<text class="t" x="27.13" y="402.435">PostgreSQL · 14 Alembic migrations</text>
-<text class="b" x="27.13" y="422.783">versioned expectations, forecasts and metric policies; deletion and retention with receipts</text>
-</svg>
-</div>
-<figcaption><span class="l-en" lang="en">One FastAPI service behind an offline-first web client. History is stored as versions instead of being overwritten.</span><span class="l-uk" lang="uk">Один сервіс на FastAPI за клієнтом, що працює без мережі. Історія зберігається версіями, а не перезаписується.</span></figcaption>
-</figure>
-<div class="grid3">
-<div class="tile"><b><span class="l-en" lang="en">DECISION</span><span class="l-uk" lang="uk">РІШЕННЯ</span></b><h3 class="l-en" lang="en">History instead of overwrite</h3><h3 class="l-uk" lang="uk">Історія замість перезапису</h3><p><span class="l-en" lang="en">Expectations, forecasts and metric policies are stored as versions, so “what did I expect on 1 September” is an as-of query, not a memory. Cost: more rows and harder queries, and deletion became an explicit action with a receipt.</span><span class="l-uk" lang="uk">Очікування, прогнози й правила метрик зберігаються версіями, тож «що я очікував 1 вересня» — це запит на дату, а не спогад. Ціна: більше рядків і складніші запити, а видалення стало окремою дією з квитанцією.</span></p></div>
-<div class="tile"><b><span class="l-en" lang="en">DECISION</span><span class="l-uk" lang="uk">РІШЕННЯ</span></b><h3 class="l-en" lang="en">Envelope encryption for documents</h3><h3 class="l-uk" lang="uk">Конвертне шифрування документів</h3><p><span class="l-en" lang="en">Each document gets its own AES-256-GCM key, wrapped by a versioned key from a keyring. Associated data binds the ciphertext to its account, object and version, so a row moved elsewhere fails to decrypt. Rotation re-wraps 60-byte keys and never touches document ciphertext.</span><span class="l-uk" lang="uk">Кожен документ має власний ключ AES-256-GCM, обгорнутий версійним ключем зі сховища ключів. Пов’язані дані прив’язують шифротекст до акаунта, об’єкта й версії, тож перенесений рядок не розшифрується. Ротація перешифровує лише 60-байтні ключі й не чіпає самі документи.</span></p></div>
-<div class="tile"><b><span class="l-en" lang="en">DECISION</span><span class="l-uk" lang="uk">РІШЕННЯ</span></b><h3 class="l-en" lang="en">Writes that survive no network</h3><h3 class="l-uk" lang="uk">Записи, що переживають відсутність мережі</h3><p><span class="l-en" lang="en">The web client queues every write with explicit phases: offline, retrying, blocked by auth, writes disabled. Nothing is lost when the network drops. Cost: synchronisation is the most complex part of the client.</span><span class="l-uk" lang="uk">Веб-клієнт ставить кожен запис у чергу з явними фазами: офлайн, повтор, блок авторизації, запис вимкнено. Коли мережа зникає, нічого не губиться. Ціна: синхронізація — найскладніша частина клієнта.</span></p></div>
-</div>
-<div class="eng-sub">
-<h3 class="l-en" lang="en">The same domain, native on macOS</h3><h3 class="l-uk" lang="uk">Той самий домен, нативно на macOS</h3>
-<p><span class="l-en" lang="en">A native port in 15 Swift packages: about 47k lines of code and 12k lines of tests in 65 files. The web app, the API and their tests serve as the executable specification. Features never import each other; everything connects through Core, and a script stops the commit if a module imports what it shouldn’t.</span><span class="l-uk" lang="uk">Нативний порт у 15 Swift-пакетах: близько 47 тис. рядків коду і 12 тис. рядків тестів у 65 файлах. Веб-застосунок, API та їхні тести слугують виконуваною специфікацією. Фічі не імпортують одна одну, усе з’єднується через Core, а скрипт зупиняє коміт, якщо модуль імпортує зайве.</span></p>
-<figure class="eng-fig">
-<div class="dg-wrap">
-<svg class="dg" lang="en" viewBox="0 0 859.13 470.261" role="img" aria-label="Swift package boundaries: features see only Core and DesignSystem; adapters plug into Core">
-<defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs>
-<path class="ln" d="M284.87 72.348V108.522" marker-end="url(#m2)"/>
-<path class="ln" d="M714.435 72.348V108.522" marker-end="url(#m2)"/>
-<path class="ln" d="M140.174 284.87V321.043" marker-end="url(#m2)"/>
-<path class="ln" d="M429.565 284.87V321.043" marker-end="url(#m2)"/>
-<path class="ln" d="M714.435 284.87V321.043" marker-end="url(#m2)"/>
-<rect class="box" x="9.043" y="9.043" width="841.043" height="63.304" rx="9.043"/>
-<text class="t" x="27.13" y="36.174">App · CompositionRoot</text>
-<text class="b" x="27.13" y="56.522">assembles the features and injects Persistence and Platform through Core protocols</text>
-<rect class="grp" x="9.043" y="108.522" width="551.652" height="176.348" rx="9.043"/>
-<text class="t" x="27.13" y="135.652">11 feature packages · see only Core and DesignSystem</text>
-<rect class="box" x="27.13" y="149.217" width="122.087" height="31.652" rx="6.783"/><text class="c" x="88.174" y="169.565" text-anchor="middle">Tasks</text>
-<rect class="box" x="158.261" y="149.217" width="122.087" height="31.652" rx="6.783"/><text class="c" x="219.304" y="169.565" text-anchor="middle">Calendar</text>
-<rect class="box" x="289.391" y="149.217" width="122.087" height="31.652" rx="6.783"/><text class="c" x="350.435" y="169.565" text-anchor="middle">Finance</text>
-<rect class="box" x="420.522" y="149.217" width="122.087" height="31.652" rx="6.783"/><text class="c" x="481.565" y="169.565" text-anchor="middle">Health</text>
-<rect class="box" x="27.13" y="189.913" width="122.087" height="31.652" rx="6.783"/><text class="c" x="88.174" y="210.261" text-anchor="middle">Medications</text>
-<rect class="box" x="158.261" y="189.913" width="122.087" height="31.652" rx="6.783"/><text class="c" x="219.304" y="210.261" text-anchor="middle">Notes</text>
-<rect class="box" x="289.391" y="189.913" width="122.087" height="31.652" rx="6.783"/><text class="c" x="350.435" y="210.261" text-anchor="middle">Projects</text>
-<rect class="box" x="420.522" y="189.913" width="122.087" height="31.652" rx="6.783"/><text class="c" x="481.565" y="210.261" text-anchor="middle">Review</text>
-<rect class="box" x="27.13" y="230.609" width="122.087" height="31.652" rx="6.783"/><text class="c" x="88.174" y="250.957" text-anchor="middle">Settings</text>
-<rect class="box" x="158.261" y="230.609" width="122.087" height="31.652" rx="6.783"/><text class="c" x="219.304" y="250.957" text-anchor="middle">Profile</text>
-<rect class="box" x="289.391" y="230.609" width="122.087" height="31.652" rx="6.783"/><text class="c" x="350.435" y="250.957" text-anchor="middle">Updates</text>
-<rect class="grp" x="578.783" y="108.522" width="271.304" height="176.348" rx="9.043"/>
-<text class="t" x="596.87" y="135.652">Adapters</text>
-<rect class="box" x="596.87" y="149.217" width="235.13" height="54.261" rx="9.043"/>
-<text class="t" x="614.957" y="171.826">Persistence</text>
-<text class="b" x="614.957" y="192.174">SwiftData → Core</text>
-<rect class="box" x="596.87" y="212.522" width="235.13" height="54.261" rx="9.043"/>
-<text class="t" x="614.957" y="235.13">Platform</text>
-<text class="b" x="614.957" y="255.478">system APIs → Core</text>
-<rect class="box" x="9.043" y="321.043" width="262.261" height="76.87" rx="9.043"/>
-<text class="t" x="27.13" y="348.174">DesignSystem</text>
-<text class="b" x="27.13" y="368.522">theme, components, fonts;</text>
-<text class="b" x="27.13" y="386.609">imports none of our modules</text>
-<rect class="acc" x="289.391" y="321.043" width="560.696" height="76.87" rx="9.043"/>
-<text class="t" x="307.478" y="348.174">Core · 17k lines</text>
-<text class="b" x="307.478" y="368.522">domain rules and storage protocols;</text>
-<text class="b" x="307.478" y="386.609">imports no SwiftUI, no SwiftData and no other module of the app</text>
-<rect class="band" x="9.043" y="416" width="841.043" height="40.696" rx="9.043"/>
-<text class="b" x="429.565" y="442" text-anchor="middle">check-boundaries.sh runs in pre-commit and in Apple CI on macOS 27: a wrong import fails the check</text>
-</svg>
-</div>
-<figcaption><span class="l-en" lang="en">An arrow is an allowed import. Any other import fails the pre-commit hook and CI.</span><span class="l-uk" lang="uk">Стрілка — дозволений імпорт. Будь-який інший імпорт зупиняє pre-commit і CI.</span></figcaption>
-</figure>
-</div>
-<p class="eng-files-label"><span class="l-en" lang="en">WHAT I WOULD OPEN ON A CALL</span><span class="l-uk" lang="uk">ЩО ВІДКРИЮ НА ДЗВІНКУ</span></p>
-<div class="chips eng-files" lang="en"><span>apps/api/app/crypto/envelope.py</span><span>apps/api/app/analytics/asof.py</span><span>apps/web/src/repositories/analyticsSyncCoordinator.ts</span><span>apps/apple/scripts/check-boundaries.sh</span></div>
+<!-- SafetyMap -->
+<section class="case" id="safetymap" aria-labelledby="safetymap-title">
+  <div class="case-head">
+    <p class="kicker"><span class="en">LLM pipeline · Python</span><span class="uk" lang="uk">LLM-конвеєр · Python</span></p>
+    <h2 id="safetymap-title">SafetyMap</h2>
+    <p class="prose"><span class="en">A research prototype that turns local news into map facts. Each fact is one incident with a type, a date, a place and verbatim quotes from every source that reported it. There is no safety score, and a person confirms every fact.</span><span class="uk" lang="uk">Дослідницький прототип, що перетворює місцеві новини на факти на мапі. Кожен факт — одна подія з типом, датою, місцем і дослівними цитатами з усіх джерел, що про неї писали. Рейтингу безпеки немає, кожен факт підтверджує людина.</span></p>
+  </div>
+  <dl class="meta">
+    <dt><span class="en">Role</span><span class="uk" lang="uk">Роль</span></dt><dd><span class="en">Solo</span><span class="uk" lang="uk">Сам</span></dd>
+    <dt><span class="en">Period</span><span class="uk" lang="uk">Період</span></dt><dd><span class="en">October 2026; first city: Warsaw</span><span class="uk" lang="uk">жовтень 2026; перше місто — Варшава</span></dd>
+    <dt><span class="en">Stack</span><span class="uk" lang="uk">Стек</span></dt><dd>Python 3.12 · Anthropic API (Batch) · httpx · trafilatura · rapidfuzz · shapely · SQLite</dd>
+    <dt><span class="en">Code</span><span class="uk" lang="uk">Код</span></dt><dd><span class="en">Private</span><span class="uk" lang="uk">Приватний</span></dd>
+  </dl>
+  <div class="stats">
+    <div class="stat"><span class="num"><span class="en">$0.47</span><span class="uk" lang="uk">0,47 $</span></span><span class="lbl"><span class="en">to extract facts from 2,075 September articles</span><span class="uk" lang="uk">за витяг фактів з 2 075 вересневих статей</span></span></div>
+    <div class="stat"><span class="num">0</span><span class="lbl"><span class="en">invented incidents in about 216 manually checked facts</span><span class="uk" lang="uk">вигаданих подій серед приблизно 216 перевірених вручну фактів</span></span></div>
+    <div class="stat"><span class="num">8–12%</span><span class="lbl"><span class="en">wrong facts on fresh samples of 50, against a target under 5%</span><span class="uk" lang="uk">хибних фактів на свіжих вибірках по 50 за цілі менше 5%</span></span></div>
+    <div class="stat"><span class="num">7</span><span class="lbl"><span class="en">versioned prompt and schema releases</span><span class="uk" lang="uk">версій промпту і схеми</span></span></div>
+  </div>
+  <figure>
+    <div class="dg-wrap">
+      <svg class="dg" viewBox="0 0 859.13 334.61" role="img" aria-label="SafetyMap pipeline: sources, ingest, extraction, rules, verifier, human review, map">
+        <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs>
+        <path class="ln" d="M271.3 49.74H298.43" marker-end="url(#m3)"/>
+        <path class="ln" d="M560.7 49.74H587.83" marker-end="url(#m3)"/>
+        <path class="ln" d="M718.96 90.43V117.57H106.26V144.7" marker-end="url(#m3)"/>
+        <path class="ln" d="M203.48 185.39H221.57" marker-end="url(#m3)"/>
+        <path class="ln" d="M416 185.39H434.09" marker-end="url(#m3)"/>
+        <path class="ln" d="M628.52 185.39H646.61" marker-end="url(#m3)"/>
+        <rect class="box" x="9.04" y="9.04" width="262.26" height="81.39" rx="9.04"/>
+        <text class="t" x="27.13" y="36.17">Sources</text>
+        <text class="b" x="27.13" y="56.52">WordPress REST, RSS,</text>
+        <text class="b" x="27.13" y="74.61">police bulletins</text>
+        <rect class="box" x="298.43" y="9.04" width="262.26" height="81.39" rx="9.04"/>
+        <text class="t" x="316.52" y="36.17">Ingest</text>
+        <text class="b" x="316.52" y="56.52">SQLite and a text cache;</text>
+        <text class="b" x="316.52" y="74.61">nothing is downloaded twice</text>
+        <rect class="box" x="587.83" y="9.04" width="262.26" height="81.39" rx="9.04"/>
+        <text class="t" x="605.91" y="36.17">Extraction by model</text>
+        <text class="b" x="605.91" y="56.52">prompt + schema + model</text>
+        <text class="b" x="605.91" y="74.61">= one version and cache key</text>
+        <rect class="box" x="9.04" y="144.7" width="194.43" height="81.39" rx="9.04"/>
+        <text class="t" x="27.13" y="171.83">Rules</text>
+        <text class="b" x="27.13" y="192.17">district, duplicates,</text>
+        <text class="b" x="27.13" y="210.26">names, verbatim quotes</text>
+        <rect class="box" x="221.57" y="144.7" width="194.43" height="81.39" rx="9.04"/>
+        <text class="t" x="239.65" y="171.83">Verifier model</text>
+        <text class="b" x="239.65" y="192.17">doubtful facts go</text>
+        <text class="b" x="239.65" y="210.26">to the review queue</text>
+        <rect class="acc" x="434.09" y="144.7" width="194.43" height="81.39" rx="9.04"/>
+        <text class="t" x="452.17" y="171.83">Human review</text>
+        <text class="b" x="452.17" y="192.17">decisions go last,</text>
+        <text class="b" x="452.17" y="210.26">never overwritten</text>
+        <rect class="box" x="646.61" y="144.7" width="194.43" height="81.39" rx="9.04"/>
+        <text class="t" x="664.7" y="171.83">Map</text>
+        <text class="b" x="664.7" y="192.17">layers, type filters,</text>
+        <text class="b" x="664.7" y="210.26">district fill</text>
+        <rect class="band" x="9.04" y="253.22" width="841.04" height="63.3" rx="9.04"/>
+        <text class="b" x="429.57" y="279.22" text-anchor="middle">Measured by hand: about 216 confirmed facts in 5 rounds, 0 invented incidents,</text>
+        <text class="b" x="429.57" y="299.57" text-anchor="middle">8–12% errors against a 5% target, so the target is not met yet</text>
+      </svg>
+    </div>
+    <figcaption><span class="en">The model only proposes facts. Rules and a person decide, and human decisions are applied last.</span><span class="uk" lang="uk">Модель лише пропонує факти. Вирішують правила й людина, а рішення людини застосовуються останніми.</span></figcaption>
+  </figure>
+  <p class="subhead"><span class="en">Three decisions and their cost</span><span class="uk" lang="uk">Три рішення і їхня ціна</span></p>
+  <div class="decisions">
+    <div class="decision">
+      <h4><span class="en">A version is prompt + schema + model</span><span class="uk" lang="uk">Версія — це промпт + схема + модель</span></h4>
+      <p><span class="en">The model id is part of the cache key and of the batch custom_id. Every fact traces back to the prompt that produced it, and a rerun never sends the same article twice. Cost: every prompt change is a new release with its own run and its own price.</span><span class="uk" lang="uk">Ідентифікатор моделі входить у ключ кешу та custom_id пакета. Кожен факт простежується до промпту, що його створив, а повторний прогін не надсилає ту саму статтю двічі. Ціна: кожна зміна промпту — новий реліз з власним прогоном і власною ціною.</span></p>
+    </div>
+    <div class="decision">
+      <h4><span class="en">Deterministic rules after the model</span><span class="uk" lang="uk">Детерміновані правила після моделі</span></h4>
+      <p><span class="en">District signals from the text, the geocoder and toponyms, a verbatim-quote check, name redaction and duplicate merging run as code. Doubtful facts go to a verifier and then to a review queue. Cost: about 1,300 lines of rules that need their own tests.</span><span class="uk" lang="uk">Сигнали району з тексту, геокодера й топонімів, перевірка дослівності цитат, приховування імен і злиття дублікатів працюють як код. Сумнівні факти йдуть до верифікатора, а потім у чергу перевірки. Ціна: близько 1 300 рядків правил, яким потрібні власні тести.</span></p>
+    </div>
+    <div class="decision">
+      <h4><span class="en">Sources ranked by confirmed facts per dollar</span><span class="uk" lang="uk">Джерела за підтвердженими фактами на долар</span></h4>
+      <p><span class="en">Each source is measured by unique confirmed facts per dollar of extraction: 1,326 for the best source against 136 for the weakest. Volume is shown only for reference, because the busiest source gave the fewest facts per article.</span><span class="uk" lang="uk">Кожне джерело вимірюється унікальними підтвердженими фактами на долар витрат на витяг: 1 326 у найкращого проти 136 у найслабшого. Обсяг показано лише для довідки, бо джерело з найбільшою кількістю статей дало найменше фактів на статтю.</span></p>
+    </div>
+  </div>
+  <div class="callout">
+    <p class="subhead"><span class="en">What didn’t work</span><span class="uk" lang="uk">Що не вийшло</span></p>
+    <p><span class="en">The under-5% error target was never shown on an independent sample: each fresh sample of 50 found 4 to 6 wrongly confirmed facts. The error classes are logged round by round, for example a geocoder that swapped one settlement for another, and a district inferred by the model that beat a district named in the text.</span><span class="uk" lang="uk">Ціль менше 5% помилок так і не підтвердилася на незалежній вибірці: кожна свіжа вибірка з 50 фактів знаходила від 4 до 6 хибно підтверджених. Класи помилок записані по раундах, наприклад геокодер, що підміняв один населений пункт іншим, і район, виведений моделлю, який переважав район, названий у тексті.</span></p>
+  </div>
+  <div class="sub">
+    <p class="subhead"><span class="en">What I would open on a call</span><span class="uk" lang="uk">Що відкрию на дзвінку</span></p>
+    <ul class="files">
+      <li>src/safetymap/facts.py</li>
+      <li>src/safetymap/verify.py</li>
+      <li>VERSIONS.md</li>
+      <li>docs/ACCEPTANCE.md</li>
+    </ul>
+  </div>
 </section>
 
-<section class="section shell" id="safetymap" aria-labelledby="safetymap-title">
-<div class="section-head" lang="en">[ 04 / SAFETYMAP ]</div>
-<div class="eng-hpair" id="safetymap-title"><h2 class="l-en" lang="en">An LLM pipeline where the model only proposes.</h2><h2 class="l-uk" lang="uk">LLM-конвеєр, у якому модель лише пропонує.</h2></div>
-<p><span class="l-en" lang="en">SafetyMap is a research prototype that turns local news into map facts. Each fact is one incident with a type, a date, a place and verbatim quotes from every source that reported it. There is no safety score, and a person confirms every fact.</span><span class="l-uk" lang="uk">SafetyMap — дослідницький прототип, що перетворює місцеві новини на факти на мапі. Кожен факт — одна подія з типом, датою, місцем і дослівними цитатами з усіх джерел, що про неї писали. Рейтингу безпеки немає, кожен факт підтверджує людина.</span></p>
-<div class="eng-meta">
-<div class="field"><span><span class="l-en" lang="en">ROLE</span><span class="l-uk" lang="uk">РОЛЬ</span></span><strong><span class="l-en" lang="en">Solo</span><span class="l-uk" lang="uk">Сам</span></strong></div>
-<div class="field"><span><span class="l-en" lang="en">PERIOD</span><span class="l-uk" lang="uk">ПЕРІОД</span></span><strong><span class="l-en" lang="en">October 2026; first city: Warsaw</span><span class="l-uk" lang="uk">жовтень 2026; перше місто — Варшава</span></strong></div>
-<div class="field wide"><span><span class="l-en" lang="en">STACK</span><span class="l-uk" lang="uk">СТЕК</span></span><strong lang="en">Python 3.12 · Anthropic API (Batch) · httpx · trafilatura · rapidfuzz · shapely · SQLite</strong></div>
-<div class="field"><span><span class="l-en" lang="en">CODE</span><span class="l-uk" lang="uk">КОД</span></span><strong><span class="l-en" lang="en">Private</span><span class="l-uk" lang="uk">Приватний</span></strong></div>
-</div>
-<div class="eng-stats">
-<div class="eng-stat"><span class="num l-en" lang="en">$0.47</span><span class="num l-uk" lang="uk">0,47 $</span><span class="lbl"><span class="l-en" lang="en">to extract facts from 2,075 September articles</span><span class="l-uk" lang="uk">за витяг фактів з 2 075 вересневих статей</span></span></div>
-<div class="eng-stat"><span class="num">0</span><span class="lbl"><span class="l-en" lang="en">invented incidents in about 216 manually checked facts</span><span class="l-uk" lang="uk">вигаданих подій серед приблизно 216 перевірених вручну фактів</span></span></div>
-<div class="eng-stat"><span class="num">8–12%</span><span class="lbl"><span class="l-en" lang="en">wrong facts on fresh samples of 50, against a target under 5%</span><span class="l-uk" lang="uk">хибних фактів на свіжих вибірках по 50 за цілі менше 5%</span></span></div>
-<div class="eng-stat"><span class="num">7</span><span class="lbl"><span class="l-en" lang="en">versioned prompt and schema releases</span><span class="l-uk" lang="uk">версій промпту і схеми</span></span></div>
-</div>
-<figure class="eng-fig">
-<div class="dg-wrap">
-<svg class="dg" lang="en" viewBox="0 0 859.13 352.696" role="img" aria-label="SafetyMap pipeline: sources, ingest, extraction, rules, verifier, human review, map">
-<defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs>
-<path class="ln" d="M271.304 49.739H298.435" marker-end="url(#m3)"/>
-<path class="ln" d="M560.696 49.739H587.826" marker-end="url(#m3)"/>
-<path class="ln" d="M718.957 90.435V117.565H106.261V144.696" marker-end="url(#m3)"/>
-<path class="ln" d="M203.478 194.435H221.565" marker-end="url(#m3)"/>
-<path class="ln" d="M416 194.435H434.087" marker-end="url(#m3)"/>
-<path class="ln" d="M628.522 194.435H646.609" marker-end="url(#m3)"/>
-<rect class="box" x="9.043" y="9.043" width="262.261" height="81.391" rx="9.043"/>
-<text class="t" x="27.13" y="36.174">Sources</text>
-<text class="b" x="27.13" y="56.522">WordPress REST, RSS,</text>
-<text class="b" x="27.13" y="74.609">police bulletins</text>
-<rect class="box" x="298.435" y="9.043" width="262.261" height="81.391" rx="9.043"/>
-<text class="t" x="316.522" y="36.174">Ingest</text>
-<text class="b" x="316.522" y="56.522">SQLite and a text cache;</text>
-<text class="b" x="316.522" y="74.609">nothing is downloaded twice</text>
-<rect class="box" x="587.826" y="9.043" width="262.261" height="81.391" rx="9.043"/>
-<text class="t" x="605.913" y="36.174">Extraction by model</text>
-<text class="b" x="605.913" y="56.522">prompt + schema + model</text>
-<text class="b" x="605.913" y="74.609">= one version and cache key</text>
-<rect class="box" x="9.043" y="144.696" width="194.435" height="99.478" rx="9.043"/>
-<text class="t" x="27.13" y="171.826">Rules</text>
-<text class="b" x="27.13" y="192.174">district checks,</text>
-<text class="b" x="27.13" y="210.261">duplicates, names,</text>
-<text class="b" x="27.13" y="228.348">verbatim quotes</text>
-<rect class="box" x="221.565" y="144.696" width="194.435" height="99.478" rx="9.043"/>
-<text class="t" x="239.652" y="171.826">Verifier model</text>
-<text class="b" x="239.652" y="192.174">doubtful facts go</text>
-<text class="b" x="239.652" y="210.261">to the review queue</text>
-<rect class="acc" x="434.087" y="144.696" width="194.435" height="99.478" rx="9.043"/>
-<text class="t" x="452.174" y="171.826">Human review</text>
-<text class="b" x="452.174" y="192.174">decisions go last,</text>
-<text class="b" x="452.174" y="210.261">never overwritten</text>
-<rect class="box" x="646.609" y="144.696" width="194.435" height="99.478" rx="9.043"/>
-<text class="t" x="664.696" y="171.826">Map</text>
-<text class="b" x="664.696" y="192.174">layers and filters,</text>
-<text class="b" x="664.696" y="210.261">district fill</text>
-<rect class="band" x="9.043" y="271.304" width="841.043" height="63.304" rx="9.043"/>
-<text class="b" x="429.565" y="297.304" text-anchor="middle">Measured by hand: about 216 confirmed facts in 5 rounds, 0 invented incidents,</text>
-<text class="b" x="429.565" y="317.652" text-anchor="middle">8–12% errors against a 5% target, so the target is not met yet</text>
-</svg>
-</div>
-<figcaption><span class="l-en" lang="en">The model only proposes facts. Rules and a person decide, and human decisions are applied last.</span><span class="l-uk" lang="uk">Модель лише пропонує факти. Вирішують правила й людина, а рішення людини застосовуються останніми.</span></figcaption>
-</figure>
-<div class="grid3">
-<div class="tile"><b><span class="l-en" lang="en">DECISION</span><span class="l-uk" lang="uk">РІШЕННЯ</span></b><h3 class="l-en" lang="en">A version is prompt + schema + model</h3><h3 class="l-uk" lang="uk">Версія — це промпт + схема + модель</h3><p><span class="l-en" lang="en">The model id is part of the cache key and of the batch custom_id. Every fact traces back to the prompt that produced it, and a rerun never sends the same article twice. Cost: every prompt change is a new release with its own run and its own price.</span><span class="l-uk" lang="uk">Ідентифікатор моделі входить у ключ кешу та custom_id пакета. Кожен факт простежується до промпту, що його створив, а повторний прогін не надсилає ту саму статтю двічі. Ціна: кожна зміна промпту — новий реліз з власним прогоном і власною ціною.</span></p></div>
-<div class="tile"><b><span class="l-en" lang="en">DECISION</span><span class="l-uk" lang="uk">РІШЕННЯ</span></b><h3 class="l-en" lang="en">Deterministic rules after the model</h3><h3 class="l-uk" lang="uk">Детерміновані правила після моделі</h3><p><span class="l-en" lang="en">District signals from the text, the geocoder and toponyms, a verbatim-quote check, name redaction and duplicate merging run as code. Doubtful facts go to a verifier and then to a review queue. Cost: about 1,300 lines of rules that need their own tests.</span><span class="l-uk" lang="uk">Сигнали району з тексту, геокодера й топонімів, перевірка дослівності цитат, приховування імен і злиття дублікатів працюють як код. Сумнівні факти йдуть до верифікатора, а потім у чергу перевірки. Ціна: близько 1 300 рядків правил, яким потрібні власні тести.</span></p></div>
-<div class="tile"><b><span class="l-en" lang="en">DECISION</span><span class="l-uk" lang="uk">РІШЕННЯ</span></b><h3 class="l-en" lang="en">Sources ranked by confirmed facts per dollar</h3><h3 class="l-uk" lang="uk">Джерела за підтвердженими фактами на долар</h3><p><span class="l-en" lang="en">Each source is measured by unique confirmed facts per dollar of extraction: 1,326 for the best source against 136 for the weakest. Volume is shown only for reference, because the busiest source gave the fewest facts per article.</span><span class="l-uk" lang="uk">Кожне джерело вимірюється унікальними підтвердженими фактами на долар витрат на витяг: 1 326 у найкращого проти 136 у найслабшого. Обсяг показано лише для довідки, бо джерело з найбільшою кількістю статей дало найменше фактів на статтю.</span></p></div>
-</div>
-<div class="note"><strong><span class="l-en" lang="en">What didn’t work:</span><span class="l-uk" lang="uk">Що не вийшло:</span></strong> <span class="l-en" lang="en">the under-5% error target was never shown on an independent sample. Each fresh sample of 50 found 4 to 6 wrongly confirmed facts. The error classes are logged round by round, for example a geocoder that swapped one settlement for another, and a district inferred by the model that beat a district named in the text.</span><span class="l-uk" lang="uk">ціль менше 5% помилок так і не підтвердилася на незалежній вибірці. Кожна свіжа вибірка з 50 фактів знаходила від 4 до 6 хибно підтверджених. Класи помилок записані по раундах, наприклад геокодер, що підміняв один населений пункт іншим, і район, виведений моделлю, який переважав район, названий у тексті.</span></div>
-<p class="eng-files-label"><span class="l-en" lang="en">WHAT I WOULD OPEN ON A CALL</span><span class="l-uk" lang="uk">ЩО ВІДКРИЮ НА ДЗВІНКУ</span></p>
-<div class="chips eng-files" lang="en"><span>src/safetymap/facts.py</span><span>src/safetymap/verify.py</span><span>VERSIONS.md</span><span>docs/ACCEPTANCE.md</span></div>
+<!-- IRIS -->
+<section class="case" id="iris" aria-labelledby="iris-title">
+  <div class="case-head">
+    <p class="kicker"><span class="en">Local-first agent · Python</span><span class="uk" lang="uk">Локальний агент · Python</span></p>
+    <h2 id="iris-title">IRIS</h2>
+    <p class="prose"><span class="en">A voice-first assistant in progress. Wake word, voice detection, speech recognition, speech synthesis and memory run on the laptop; cloud models are interchangeable workers behind one interface. Iris owns the conversation, and models never speak to the user directly.</span><span class="uk" lang="uk">Голосовий асистент у розробці. Слово активації, виявлення голосу, розпізнавання і синтез мовлення та пам’ять працюють на ноутбуці; хмарні моделі — змінні виконавці за одним інтерфейсом. Розмову веде Iris, і моделі ніколи не говорять з користувачем напряму.</span></p>
+  </div>
+  <dl class="meta">
+    <dt><span class="en">Role</span><span class="uk" lang="uk">Роль</span></dt><dd><span class="en">Solo</span><span class="uk" lang="uk">Сам</span></dd>
+    <dt><span class="en">Period</span><span class="uk" lang="uk">Період</span></dt><dd><span class="en">September–November 2026, in progress</span><span class="uk" lang="uk">вересень–листопад 2026, триває</span></dd>
+    <dt><span class="en">Stack</span><span class="uk" lang="uk">Стек</span></dt><dd>Python 3.11 · FastAPI · Pydantic · whisper.cpp · ONNX Runtime · Piper · MLX (spike) · SQLite FTS5</dd>
+    <dt><span class="en">Hardware</span><span class="uk" lang="uk">Залізо</span></dt><dd><span class="en">MacBook Air M1, 8 GB</span><span class="uk" lang="uk">MacBook Air M1, 8 ГБ</span></dd>
+    <dt><span class="en">Code</span><span class="uk" lang="uk">Код</span></dt><dd><span class="en">Private</span><span class="uk" lang="uk">Приватний</span></dd>
+  </dl>
+  <div class="stats">
+    <div class="stat"><span class="num"><span class="en">0.11 · 0.15 · 0.19</span><span class="uk" lang="uk">0,11 · 0,15 · 0,19</span></span><span class="lbl"><span class="en">real-time factor of local recognition for English, Ukrainian and Russian (whisper.cpp base on Metal)</span><span class="uk" lang="uk">коефіцієнт реального часу локального розпізнавання для англійської, української та російської (whisper.cpp base на Metal)</span></span></div>
+    <div class="stat"><span class="num"><span class="en">51 MiB</span><span class="uk" lang="uk">51 МіБ</span></span><span class="lbl"><span class="en">daemon peak memory; the wake word idles at 8.5% of one core</span><span class="uk" lang="uk">пікова пам’ять демона; слово активації в простої займає 8,5% одного ядра</span></span></div>
+    <div class="stat"><span class="num"><span class="en">0.54 ms</span><span class="uk" lang="uk">0,54 мс</span></span><span class="lbl"><span class="en">from interruption back to listening, in a controlled test</span><span class="uk" lang="uk">від переривання до повторного слухання в контрольованому тесті</span></span></div>
+    <div class="stat"><span class="num">28 · 6</span><span class="lbl"><span class="en">test files · architecture decision records</span><span class="uk" lang="uk">файлів тестів · записів архітектурних рішень</span></span></div>
+  </div>
+  <figure>
+    <div class="dg-wrap">
+      <svg class="dg" viewBox="0 0 859.13 375.3" role="img" aria-label="IRIS: hearing, memory and speech run on the laptop; cloud models are interchangeable workers">
+        <defs>
+          <marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10z"/></marker>
+          <marker id="m4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk-acc" d="M0 0L10 5L0 10z"/></marker>
+        </defs>
+        <rect class="grp" x="27.13" y="9.04" width="565.22" height="357.22" rx="9.04"/>
+        <text class="t" x="45.22" y="36.17">On the laptop · MacBook Air M1, 8 GB</text>
+        <rect class="grp" x="610.43" y="9.04" width="221.57" height="357.22" rx="9.04"/>
+        <text class="t" x="628.52" y="36.17">In the cloud</text>
+        <path class="ln" d="M208 81.39H228.35" marker-end="url(#m4)"/>
+        <path class="ln" d="M391.13 81.39H411.48" marker-end="url(#m4)"/>
+        <path class="ln" d="M492.87 113.04V149.22" marker-end="url(#m4)"/>
+        <path class="ln" d="M208 189.91H228.35" marker-start="url(#m4)" marker-end="url(#m4)"/>
+        <path class="ln" d="M574.26 189.91H628.52" marker-end="url(#m4)"/>
+        <path class="ln" d="M309.74 230.61V266.78" marker-end="url(#m4)"/>
+        <path class="ln" d="M228.35 307.48H208" marker-end="url(#m4)"/>
+        <path class="ln-acc" d="M492.87 230.61V266.78" marker-end="url(#m4a)"/>
+        <text class="q" x="504.17" y="135.65">text</text>
+        <rect class="box" x="45.22" y="49.74" width="162.78" height="63.3" rx="9.04"/>
+        <text class="t" x="63.3" y="76.87">Wake word</text>
+        <text class="b" x="63.3" y="94.96">openWakeWord</text>
+        <rect class="box" x="228.35" y="49.74" width="162.78" height="63.3" rx="9.04"/>
+        <text class="t" x="246.43" y="76.87">Voice detection</text>
+        <text class="b" x="246.43" y="94.96">Silero VAD, ONNX</text>
+        <rect class="box" x="411.48" y="49.74" width="162.78" height="63.3" rx="9.04"/>
+        <text class="t" x="429.57" y="76.87">Recognition</text>
+        <text class="b" x="429.57" y="94.96">whisper.cpp</text>
+        <rect class="box" x="45.22" y="149.22" width="162.78" height="81.39" rx="9.04"/>
+        <text class="t" x="63.3" y="176.35">Memory</text>
+        <text class="b" x="63.3" y="194.43">SQLite + FTS5:</text>
+        <text class="b" x="63.3" y="212.52">sessions, turns</text>
+        <rect class="box" x="228.35" y="149.22" width="345.91" height="81.39" rx="9.04"/>
+        <text class="t" x="246.43" y="176.35">Core: IrisConversationRuntime</text>
+        <text class="b" x="246.43" y="194.43">state machine and ModelRouter</text>
+        <text class="b" x="246.43" y="212.52">broker with single-use approvals</text>
+        <rect class="box" x="628.52" y="149.22" width="185.39" height="99.48" rx="9.04"/>
+        <text class="t" x="646.61" y="176.35">Workers</text>
+        <text class="b" x="646.61" y="194.43">GPT, Claude, Codex</text>
+        <text class="b" x="646.61" y="212.52">v0.1: a mock,</text>
+        <text class="b" x="646.61" y="230.61">no live run yet</text>
+        <rect class="box" x="45.22" y="266.78" width="162.78" height="81.39" rx="9.04"/>
+        <text class="t" x="63.3" y="293.91">Text to speech</text>
+        <text class="b" x="63.3" y="312">Piper; spike:</text>
+        <text class="b" x="63.3" y="330.09">Qwen3-TTS on MLX</text>
+        <rect class="box" x="228.35" y="266.78" width="162.78" height="81.39" rx="9.04"/>
+        <text class="t" x="246.43" y="293.91">SpeechPlanner</text>
+        <text class="b" x="246.43" y="312">levels 0–4,</text>
+        <text class="b" x="246.43" y="330.09">default 1</text>
+        <rect class="acc-dash" x="411.48" y="266.78" width="162.78" height="81.39" rx="9.04"/>
+        <text class="t" x="429.57" y="293.91">Next step</text>
+        <text class="b" x="429.57" y="312">local LLM:</text>
+        <text class="b" x="429.57" y="330.09">llama.cpp or MLX</text>
+      </svg>
+    </div>
+    <figcaption><span class="en">Everything that hears, remembers and speaks runs on the laptop. Only reasoning goes to the cloud, and in v0.1 a mock stands in for it.</span><span class="uk" lang="uk">Усе, що чує, пам’ятає і говорить, працює на ноутбуці. У хмару йде лише міркування, і у v0.1 його заміняє заглушка.</span></figcaption>
+  </figure>
+  <p class="subhead"><span class="en">Three decisions and their cost</span><span class="uk" lang="uk">Три рішення і їхня ціна</span></p>
+  <div class="decisions">
+    <div class="decision">
+      <h4><span class="en">One deterministic execution boundary</span><span class="uk" lang="uk">Одна детермінована межа виконання</span></h4>
+      <p><span class="en">Every action goes through a broker (ADR 0002). Approvals are single-use, conversation workers expose no tools in v0.1, and raw microphone audio is not stored by default. Cost: each new capability needs its own reviewed permission before an agent can use it.</span><span class="uk" lang="uk">Кожна дія проходить через брокер (ADR 0002). Підтвердження одноразові, розмовні виконавці у v0.1 не мають жодного інструменту, а сирий звук з мікрофона за замовчуванням не зберігається. Ціна: кожна нова можливість потребує власного перевіреного дозволу, перш ніж агент зможе нею скористатися.</span></p>
+    </div>
+    <div class="decision">
+      <h4><span class="en">Speech providers chosen by benchmark</span><span class="uk" lang="uk">Мовні провайдери за бенчмарком</span></h4>
+      <p><span class="en">Each local provider is measured on the target 8 GB machine before it is accepted (ADR 0003). When Metal failed to allocate memory under pressure, the failure was reported instead of hidden, and CPU-only recognition stayed allowed.</span><span class="uk" lang="uk">Кожен локальний провайдер вимірюється на цільовій машині з 8 ГБ, перш ніж його прийнято (ADR 0003). Коли Metal не зміг виділити пам’ять під навантаженням, збій записали, а не сховали, і розпізнавання на CPU лишилося дозволеним.</span></p>
+    </div>
+    <div class="decision">
+      <h4><span class="en">Models are invisible workers</span><span class="uk" lang="uk">Моделі — невидимі виконавці</span></h4>
+      <p><span class="en">Providers return structured findings, and Iris composes the spoken answer (ADR 0006). A speech planner bounds detail at levels 0 to 4 and defaults to 1, so a long model answer never turns into a long monologue.</span><span class="uk" lang="uk">Провайдери повертають структуровані результати, а усну відповідь складає Iris (ADR 0006). Планувальник мовлення обмежує деталізацію рівнями від 0 до 4, за замовчуванням 1, тож довга відповідь моделі не перетворюється на довгий монолог.</span></p>
+    </div>
+  </div>
+  <div class="callout status">
+    <p class="subhead"><span class="en">Status</span><span class="uk" lang="uk">Статус</span></p>
+    <p><span class="en">The prerecorded conversation passes end to end with the real local wake word, voice detection, recognition and synthesis, and a mock in place of the language model. Live-microphone acceptance and real cloud workers are not accepted yet. Next: a small local language model in the router (llama.cpp or MLX), measured the same way as recognition.</span><span class="uk" lang="uk">Заздалегідь записана розмова проходить наскрізь зі справжніми локальними словом активації, виявленням голосу, розпізнаванням і синтезом та із заглушкою замість мовної моделі. Живий мікрофон і справжні хмарні виконавці ще не прийняті. Далі: невелика локальна мовна модель у маршрутизаторі (llama.cpp або MLX) з таким самим заміром, як у розпізнавання.</span></p>
+  </div>
+  <div class="sub">
+    <p class="subhead"><span class="en">What I would open on a call</span><span class="uk" lang="uk">Що відкрию на дзвінку</span></p>
+    <ul class="files">
+      <li>docs/acceptance-status.md</li>
+      <li>docs/stt-benchmark.md</li>
+      <li>docs/decisions/</li>
+      <li>src/jarvis/stt/whisper_cpp.py</li>
+    </ul>
+  </div>
 </section>
 
-<section class="section shell" id="iris" aria-labelledby="iris-title">
-<div class="section-head" lang="en">[ 05 / IRIS ]</div>
-<div class="eng-hpair" id="iris-title"><h2 class="l-en" lang="en">A voice assistant that hears and speaks on an 8 GB laptop.</h2><h2 class="l-uk" lang="uk">Голосовий асистент, що чує і говорить на ноутбуці з 8 ГБ.</h2></div>
-<p><span class="l-en" lang="en">IRIS is a voice-first assistant in progress. Wake word, voice detection, speech recognition, speech synthesis and memory run on the laptop; cloud models are interchangeable workers behind one interface. Iris owns the conversation, and models never speak to the user directly.</span><span class="l-uk" lang="uk">IRIS — голосовий асистент у розробці. Слово активації, виявлення голосу, розпізнавання і синтез мовлення та пам’ять працюють на ноутбуці; хмарні моделі — змінні виконавці за одним інтерфейсом. Розмову веде Iris, і моделі ніколи не говорять з користувачем напряму.</span></p>
-<div class="eng-meta">
-<div class="field"><span><span class="l-en" lang="en">ROLE</span><span class="l-uk" lang="uk">РОЛЬ</span></span><strong><span class="l-en" lang="en">Solo</span><span class="l-uk" lang="uk">Сам</span></strong></div>
-<div class="field"><span><span class="l-en" lang="en">PERIOD</span><span class="l-uk" lang="uk">ПЕРІОД</span></span><strong><span class="l-en" lang="en">September–November 2026, in progress</span><span class="l-uk" lang="uk">вересень–листопад 2026, триває</span></strong></div>
-<div class="field wide"><span><span class="l-en" lang="en">STACK</span><span class="l-uk" lang="uk">СТЕК</span></span><strong lang="en">Python 3.11 · FastAPI · Pydantic · whisper.cpp · ONNX Runtime · Piper · MLX (spike) · SQLite FTS5</strong></div>
-<div class="field"><span><span class="l-en" lang="en">HARDWARE</span><span class="l-uk" lang="uk">ЗАЛІЗО</span></span><strong><span class="l-en" lang="en">MacBook Air M1, 8 GB</span><span class="l-uk" lang="uk">MacBook Air M1, 8 ГБ</span></strong></div>
-<div class="field"><span><span class="l-en" lang="en">CODE</span><span class="l-uk" lang="uk">КОД</span></span><strong><span class="l-en" lang="en">Private</span><span class="l-uk" lang="uk">Приватний</span></strong></div>
-</div>
-<div class="eng-stats">
-<div class="eng-stat"><span class="num l-en" lang="en">0.11 · 0.15 · 0.19</span><span class="num l-uk" lang="uk">0,11 · 0,15 · 0,19</span><span class="lbl"><span class="l-en" lang="en">real-time factor of local recognition for English, Ukrainian and Russian (whisper.cpp base on Metal)</span><span class="l-uk" lang="uk">коефіцієнт реального часу локального розпізнавання для англійської, української та російської (whisper.cpp base на Metal)</span></span></div>
-<div class="eng-stat"><span class="num l-en" lang="en">51 MiB</span><span class="num l-uk" lang="uk">51 МіБ</span><span class="lbl"><span class="l-en" lang="en">daemon peak memory; the wake word idles at 8.5% of one core</span><span class="l-uk" lang="uk">пікова пам’ять демона; слово активації в простої займає 8,5% одного ядра</span></span></div>
-<div class="eng-stat"><span class="num l-en" lang="en">0.54 ms</span><span class="num l-uk" lang="uk">0,54 мс</span><span class="lbl"><span class="l-en" lang="en">from interruption back to listening, in a controlled test</span><span class="l-uk" lang="uk">від переривання до повторного слухання в контрольованому тесті</span></span></div>
-<div class="eng-stat"><span class="num">28 · 6</span><span class="lbl"><span class="l-en" lang="en">test files · architecture decision records</span><span class="l-uk" lang="uk">файлів тестів · записів архітектурних рішень</span></span></div>
-</div>
-<figure class="eng-fig">
-<div class="dg-wrap">
-<svg class="dg" lang="en" viewBox="0 0 859.13 375.304" role="img" aria-label="IRIS: hearing, memory and speech run on the laptop; cloud models are interchangeable workers">
-<defs>
-<marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10z"/></marker>
-<marker id="m4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk-acc" d="M0 0L10 5L0 10z"/></marker>
-</defs>
-<rect class="grp" x="27.13" y="9.043" width="565.217" height="357.217" rx="9.043"/>
-<text class="t" x="45.217" y="36.174">On the laptop · MacBook Air M1, 8 GB</text>
-<rect class="grp" x="610.435" y="9.043" width="221.565" height="357.217" rx="9.043"/>
-<text class="t" x="628.522" y="36.174">In the cloud</text>
-<path class="ln" d="M208 81.391H228.348" marker-end="url(#m4)"/>
-<path class="ln" d="M391.13 81.391H411.478" marker-end="url(#m4)"/>
-<path class="ln" d="M492.87 113.043V149.217" marker-end="url(#m4)"/>
-<path class="ln" d="M208 189.913H228.348" marker-start="url(#m4)" marker-end="url(#m4)"/>
-<path class="ln" d="M574.261 189.913H628.522" marker-end="url(#m4)"/>
-<path class="ln" d="M309.739 230.609V266.783" marker-end="url(#m4)"/>
-<path class="ln" d="M228.348 307.478H208" marker-end="url(#m4)"/>
-<path class="ln-acc" d="M492.87 230.609V266.783" marker-end="url(#m4a)"/>
-<text class="q" x="504.174" y="135.652">text</text>
-<rect class="box" x="45.217" y="49.739" width="162.783" height="63.304" rx="9.043"/>
-<text class="t" x="63.304" y="76.87">Wake word</text>
-<text class="b" x="63.304" y="94.957">openWakeWord</text>
-<rect class="box" x="228.348" y="49.739" width="162.783" height="63.304" rx="9.043"/>
-<text class="t" x="246.435" y="76.87">Voice detection</text>
-<text class="b" x="246.435" y="94.957">Silero VAD, ONNX</text>
-<rect class="box" x="411.478" y="49.739" width="162.783" height="63.304" rx="9.043"/>
-<text class="t" x="429.565" y="76.87">Recognition</text>
-<text class="b" x="429.565" y="94.957">whisper.cpp</text>
-<rect class="box" x="45.217" y="149.217" width="162.783" height="81.391" rx="9.043"/>
-<text class="t" x="63.304" y="176.348">Memory</text>
-<text class="b" x="63.304" y="194.435">SQLite + FTS5:</text>
-<text class="b" x="63.304" y="212.522">sessions, turns</text>
-<rect class="box" x="228.348" y="149.217" width="345.913" height="81.391" rx="9.043"/>
-<text class="t" x="246.435" y="176.348">Core: IrisConversationRuntime</text>
-<text class="b" x="246.435" y="194.435">state machine and ModelRouter</text>
-<text class="b" x="246.435" y="212.522">broker with single-use approvals</text>
-<rect class="box" x="628.522" y="149.217" width="185.391" height="99.478" rx="9.043"/>
-<text class="t" x="646.609" y="176.348">Workers</text>
-<text class="b" x="646.609" y="194.435">GPT, Claude, Codex</text>
-<text class="b" x="646.609" y="212.522">v0.1: a mock,</text>
-<text class="b" x="646.609" y="230.609">no live run yet</text>
-<rect class="box" x="45.217" y="266.783" width="162.783" height="81.391" rx="9.043"/>
-<text class="t" x="63.304" y="293.913">Text to speech</text>
-<text class="b" x="63.304" y="312">Piper; spike:</text>
-<text class="b" x="63.304" y="330.087">Qwen3-TTS on MLX</text>
-<rect class="box" x="228.348" y="266.783" width="162.783" height="81.391" rx="9.043"/>
-<text class="t" x="246.435" y="293.913">SpeechPlanner</text>
-<text class="b" x="246.435" y="312">levels 0–4,</text>
-<text class="b" x="246.435" y="330.087">default 1</text>
-<rect class="acc-dash" x="411.478" y="266.783" width="162.783" height="81.391" rx="9.043"/>
-<text class="t" x="429.565" y="293.913">Next step</text>
-<text class="b" x="429.565" y="312">local LLM:</text>
-<text class="b" x="429.565" y="330.087">llama.cpp or MLX</text>
-</svg>
-</div>
-<figcaption><span class="l-en" lang="en">Everything that hears, remembers and speaks runs on the laptop. Only reasoning goes to the cloud, and in v0.1 a mock stands in for it.</span><span class="l-uk" lang="uk">Усе, що чує, пам’ятає і говорить, працює на ноутбуці. У хмару йде лише міркування, і у v0.1 його заміняє заглушка.</span></figcaption>
-</figure>
-<div class="grid3">
-<div class="tile"><b><span class="l-en" lang="en">DECISION</span><span class="l-uk" lang="uk">РІШЕННЯ</span></b><h3 class="l-en" lang="en">One deterministic execution boundary</h3><h3 class="l-uk" lang="uk">Одна детермінована межа виконання</h3><p><span class="l-en" lang="en">Every action goes through a broker (ADR 0002). Approvals are single-use, conversation workers expose no tools in v0.1, and raw microphone audio is not stored by default. Cost: each new capability needs its own reviewed permission before an agent can use it.</span><span class="l-uk" lang="uk">Кожна дія проходить через брокер (ADR 0002). Підтвердження одноразові, розмовні виконавці у v0.1 не мають жодного інструменту, а сирий звук з мікрофона за замовчуванням не зберігається. Ціна: кожна нова можливість потребує власного перевіреного дозволу, перш ніж агент зможе нею скористатися.</span></p></div>
-<div class="tile"><b><span class="l-en" lang="en">DECISION</span><span class="l-uk" lang="uk">РІШЕННЯ</span></b><h3 class="l-en" lang="en">Speech providers chosen by benchmark</h3><h3 class="l-uk" lang="uk">Мовні провайдери за бенчмарком</h3><p><span class="l-en" lang="en">Each local provider is measured on the target 8 GB machine before it is accepted (ADR 0003). When Metal failed to allocate memory under pressure, the failure was reported instead of hidden, and CPU-only recognition stayed allowed.</span><span class="l-uk" lang="uk">Кожен локальний провайдер вимірюється на цільовій машині з 8 ГБ, перш ніж його прийнято (ADR 0003). Коли Metal не зміг виділити пам’ять під навантаженням, збій записали, а не сховали, і розпізнавання на CPU лишилося дозволеним.</span></p></div>
-<div class="tile"><b><span class="l-en" lang="en">DECISION</span><span class="l-uk" lang="uk">РІШЕННЯ</span></b><h3 class="l-en" lang="en">Models are invisible workers</h3><h3 class="l-uk" lang="uk">Моделі — невидимі виконавці</h3><p><span class="l-en" lang="en">Providers return structured findings, and Iris composes the spoken answer (ADR 0006). A speech planner bounds detail at levels 0 to 4 and defaults to 1, so a long model answer never turns into a long monologue.</span><span class="l-uk" lang="uk">Провайдери повертають структуровані результати, а усну відповідь складає Iris (ADR 0006). Планувальник мовлення обмежує деталізацію рівнями від 0 до 4, за замовчуванням 1, тож довга відповідь моделі не перетворюється на довгий монолог.</span></p></div>
-</div>
-<div class="note"><strong><span class="l-en" lang="en">Status:</span><span class="l-uk" lang="uk">Статус:</span></strong> <span class="l-en" lang="en">the prerecorded conversation passes end to end with the real local wake word, voice detection, recognition and synthesis, and a mock in place of the language model. Live-microphone acceptance and real cloud workers are not accepted yet. Next: a small local language model in the router (llama.cpp or MLX), measured the same way as recognition.</span><span class="l-uk" lang="uk">заздалегідь записана розмова проходить наскрізь зі справжніми локальними словом активації, виявленням голосу, розпізнаванням і синтезом та із заглушкою замість мовної моделі. Живий мікрофон і справжні хмарні виконавці ще не прийняті. Далі: невелика локальна мовна модель у маршрутизаторі (llama.cpp або MLX) з таким самим заміром, як у розпізнавання.</span></div>
-<p class="eng-files-label"><span class="l-en" lang="en">WHAT I WOULD OPEN ON A CALL</span><span class="l-uk" lang="uk">ЩО ВІДКРИЮ НА ДЗВІНКУ</span></p>
-<div class="chips eng-files" lang="en"><span>docs/acceptance-status.md</span><span>docs/stt-benchmark.md</span><span>docs/decisions/</span><span>src/jarvis/stt/whisper_cpp.py</span></div>
+<!-- CortexMD -->
+<section class="case" id="cortexmd" aria-labelledby="cortexmd-title">
+  <div class="case-head">
+    <p class="kicker"><span class="en">Full-stack · TypeScript</span><span class="uk" lang="uk">Full-stack · TypeScript</span></p>
+    <h2 id="cortexmd-title">CortexMD</h2>
+    <p class="prose"><span class="en">A research tool that models drug–receptor relationships with an evidence layer, a chat assistant and a 3D brain view. It is a research instrument, not medical advice.</span><span class="uk" lang="uk">Дослідницький інструмент, що моделює зв’язки ліків і рецепторів із шаром доказів, чат-асистентом і 3D-моделлю мозку. Це інструмент для дослідження, а не медична порада.</span></p>
+  </div>
+  <dl class="meta">
+    <dt><span class="en">Role</span><span class="uk" lang="uk">Роль</span></dt><dd><span class="en">Solo</span><span class="uk" lang="uk">Сам</span></dd>
+    <dt><span class="en">Period</span><span class="uk" lang="uk">Період</span></dt><dd><span class="en">April–September 2026</span><span class="uk" lang="uk">квітень–вересень 2026</span></dd>
+    <dt><span class="en">Stack</span><span class="uk" lang="uk">Стек</span></dt><dd>Next.js · TypeScript · React · Supabase (PostgreSQL) · zod · three.js · Vitest · Playwright</dd>
+    <dt><span class="en">Code</span><span class="uk" lang="uk">Код</span></dt><dd><a href="https://github.com/yurafreedom/CortexMD">github.com/yurafreedom/CortexMD</a></dd>
+  </dl>
+  <div class="stats">
+    <div class="stat"><span class="num">20</span><span class="lbl"><span class="en">API routes, including ChEMBL, PubMed, openFDA and Whoop OAuth</span><span class="uk" lang="uk">API-маршрутів, серед них ChEMBL, PubMed, openFDA і Whoop OAuth</span></span></div>
+    <div class="stat"><span class="num">19</span><span class="lbl"><span class="en">test files: unit, architecture, and end-to-end with accessibility checks</span><span class="uk" lang="uk">файлів тестів: модульні, архітектурні та наскрізні з перевіркою доступності</span></span></div>
+    <div class="stat"><span class="num">6</span><span class="lbl"><span class="en">CI checks: types, coverage, locales, render budget, bundle baseline, Chromium e2e</span><span class="uk" lang="uk">перевірок CI: типи, покриття, локалі, бюджет рендеру, базова збірка, e2e у Chromium</span></span></div>
+    <div class="stat"><span class="num">47</span><span class="lbl"><span class="en">commits</span><span class="uk" lang="uk">комітів</span></span></div>
+  </div>
+  <figure>
+    <div class="dg-wrap">
+      <svg class="dg" viewBox="0 0 859.13 492.87" role="img" aria-label="CortexMD: a new domain module grows beside the current application and reaches it through one adapter">
+        <defs><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk-acc" d="M0 0L10 5L0 10z"/></marker></defs>
+        <rect class="grp" x="27.13" y="9.04" width="370.78" height="393.39" rx="9.04"/>
+        <text class="t" x="45.22" y="36.17">Current application</text>
+        <rect class="box" x="45.22" y="49.74" width="334.61" height="63.3" rx="9.04"/>
+        <text class="t" x="63.3" y="76.87">Interface</text>
+        <text class="b" x="63.3" y="94.96">Next.js App Router, 3D brain on three.js</text>
+        <rect class="box" x="45.22" y="140.17" width="334.61" height="81.39" rx="9.04"/>
+        <text class="t" x="63.3" y="167.3">20 API routes</text>
+        <text class="b" x="63.3" y="185.39">profile, chat on the Anthropic SDK,</text>
+        <text class="b" x="63.3" y="203.48">ChEMBL, PubMed, openFDA, Whoop</text>
+        <rect class="box" x="45.22" y="248.7" width="334.61" height="63.3" rx="9.04"/>
+        <text class="t" x="63.3" y="275.83">Data V1/V2</text>
+        <text class="b" x="63.3" y="293.91">drugs.ts and drugs.v2.ts in src/data</text>
+        <rect class="box" x="45.22" y="330.09" width="334.61" height="54.26" rx="9.04"/>
+        <text class="t" x="63.3" y="352.7">Supabase · PostgreSQL</text>
+        <text class="b" x="63.3" y="373.04">6 migrations: profiles, schemes, history</text>
+        <rect class="acc" x="461.22" y="9.04" width="370.78" height="393.39" rx="9.04" style="fill-opacity:0.5"/>
+        <text class="t" x="479.3" y="36.17">New domain · 19 files</text>
+        <rect class="box" x="479.3" y="49.74" width="334.61" height="63.3" rx="9.04"/>
+        <text class="t" x="497.39" y="76.87">Compatibility adapter</text>
+        <text class="b" x="497.39" y="94.96">the only path to V1; none to V2</text>
+        <rect class="box" x="479.3" y="140.17" width="334.61" height="63.3" rx="9.04"/>
+        <text class="t" x="497.39" y="167.3">Repository</text>
+        <text class="b" x="497.39" y="185.39">public, immutable port</text>
+        <rect class="box" x="479.3" y="230.61" width="334.61" height="63.3" rx="9.04"/>
+        <text class="t" x="497.39" y="257.74">Validation</text>
+        <text class="b" x="497.39" y="275.83">sees only the model and zod</text>
+        <rect class="box" x="479.3" y="321.04" width="334.61" height="63.3" rx="9.04"/>
+        <text class="t" x="497.39" y="348.17">Model</text>
+        <text class="b" x="497.39" y="366.26">no framework, storage or AI client</text>
+        <path class="ln-acc-solid" d="M479.3 81.39H429.57V280.35H379.83" marker-end="url(#m5)"/>
+        <rect class="band" x="27.13" y="420.52" width="804.87" height="63.3" rx="9.04"/>
+        <text class="b" x="429.57" y="446.52" text-anchor="middle">Architecture tests in CI hold these boundaries: exactly 19 files, a model without dependencies,</text>
+        <text class="b" x="429.57" y="466.87" text-anchor="middle">validation only through zod, and no outside consumers until a separate switch-over</text>
+      </svg>
+    </div>
+    <figcaption><span class="en">The new domain grows beside the old code and reaches it through one adapter; tests keep it that way.</span><span class="uk" lang="uk">Новий домен росте поруч зі старим кодом і звертається до нього через один адаптер; тести тримають це правило.</span></figcaption>
+  </figure>
+  <p class="subhead"><span class="en">Three decisions and their cost</span><span class="uk" lang="uk">Три рішення і їхня ціна</span></p>
+  <div class="decisions">
+    <div class="decision">
+      <h4><span class="en">Freeze behaviour before changing it</span><span class="uk" lang="uk">Зафіксувати поведінку до змін</span></h4>
+      <p><span class="en">Characterization tests pin the current output, data shape and critical flows (the “Phase 0 safety net”) before any migration starts. Cost: the tests describe today’s behaviour, including its mistakes, and say nothing about whether it is scientifically right.</span><span class="uk" lang="uk">Характеризаційні тести фіксують поточний вивід, форму даних і критичні сценарії («Phase 0 safety net») ще до початку міграції. Ціна: тести описують нинішню поведінку разом з її помилками і нічого не кажуть про її наукову правильність.</span></p>
+    </div>
+    <div class="decision">
+      <h4><span class="en">Grow the new domain beside the old</span><span class="uk" lang="uk">Новий домен поруч зі старим</span></h4>
+      <p><span class="en">A 19-file pharmacology module reaches legacy data only through one compatibility adapter and has no outside consumers until a separate, checkable switch-over. Cost: two models live side by side for a while.</span><span class="uk" lang="uk">Модуль фармакології з 19 файлів звертається до старих даних лише через один адаптер сумісності й не має зовнішніх споживачів до окремого, перевірюваного перемикання. Ціна: якийсь час дві моделі живуть поруч.</span></p>
+    </div>
+    <div class="decision">
+      <h4><span class="en">Boundaries as tests</span><span class="uk" lang="uk">Межі як тести</span></h4>
+      <p><span class="en">Architecture tests fail the build if the model imports a framework, storage or an AI client, or if validation reaches anything except the model and zod. A boundary written only in a document does not survive agents writing code.</span><span class="uk" lang="uk">Архітектурні тести зупиняють збірку, якщо модель імпортує фреймворк, сховище чи AI-клієнт або якщо валідація звертається до чогось, крім моделі та zod. Межа, записана лише в документі, не витримує агентів, що пишуть код.</span></p>
+    </div>
+  </div>
 </section>
 
-<section class="section shell" id="cortexmd" aria-labelledby="cortexmd-title">
-<div class="section-head" lang="en">[ 06 / CORTEXMD ]</div>
-<div class="eng-hpair" id="cortexmd-title"><h2 class="l-en" lang="en">Module boundaries that agents can’t quietly break.</h2><h2 class="l-uk" lang="uk">Межі модулів, які агенти не можуть тихо порушити.</h2></div>
-<p><span class="l-en" lang="en">CortexMD is a research tool that models drug–receptor relationships with an evidence layer, a chat assistant and a 3D brain view. It is a research instrument, not medical advice.</span><span class="l-uk" lang="uk">CortexMD — дослідницький інструмент, що моделює зв’язки ліків і рецепторів із шаром доказів, чат-асистентом і 3D-моделлю мозку. Це інструмент для дослідження, а не медична порада.</span></p>
-<div class="eng-meta">
-<div class="field"><span><span class="l-en" lang="en">ROLE</span><span class="l-uk" lang="uk">РОЛЬ</span></span><strong><span class="l-en" lang="en">Solo</span><span class="l-uk" lang="uk">Сам</span></strong></div>
-<div class="field"><span><span class="l-en" lang="en">PERIOD</span><span class="l-uk" lang="uk">ПЕРІОД</span></span><strong><span class="l-en" lang="en">April–September 2026</span><span class="l-uk" lang="uk">квітень–вересень 2026</span></strong></div>
-<div class="field wide"><span><span class="l-en" lang="en">STACK</span><span class="l-uk" lang="uk">СТЕК</span></span><strong lang="en">Next.js · TypeScript · React · Supabase (PostgreSQL) · zod · three.js · Vitest · Playwright</strong></div>
-<div class="field"><span><span class="l-en" lang="en">CODE</span><span class="l-uk" lang="uk">КОД</span></span><strong lang="en"><a href="https://github.com/yurafreedom/CortexMD">github.com/yurafreedom/CortexMD</a></strong></div>
-</div>
-<div class="eng-stats">
-<div class="eng-stat"><span class="num">20</span><span class="lbl"><span class="l-en" lang="en">API routes, including ChEMBL, PubMed, openFDA and Whoop OAuth</span><span class="l-uk" lang="uk">API-маршрутів, серед них ChEMBL, PubMed, openFDA і Whoop OAuth</span></span></div>
-<div class="eng-stat"><span class="num">19</span><span class="lbl"><span class="l-en" lang="en">test files: unit, architecture, and end-to-end with accessibility checks</span><span class="l-uk" lang="uk">файлів тестів: модульні, архітектурні та наскрізні з перевіркою доступності</span></span></div>
-<div class="eng-stat"><span class="num">6</span><span class="lbl"><span class="l-en" lang="en">CI checks: types, coverage, locales, render budget, bundle baseline, Chromium e2e</span><span class="l-uk" lang="uk">перевірок CI: типи, покриття, локалі, бюджет рендеру, базова збірка, e2e у Chromium</span></span></div>
-<div class="eng-stat"><span class="num">47</span><span class="lbl"><span class="l-en" lang="en">commits</span><span class="l-uk" lang="uk">комітів</span></span></div>
-</div>
-<figure class="eng-fig">
-<div class="dg-wrap">
-<svg class="dg" lang="en" viewBox="0 0 859.13 492.87" role="img" aria-label="CortexMD: a new domain module grows beside the current application and reaches it through one adapter">
-<defs><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk-acc" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="grp" x="27.13" y="9.043" width="370.783" height="393.391" rx="9.043"/>
-<text class="t" x="45.217" y="36.174">Current application</text>
-<rect class="box" x="45.217" y="49.739" width="334.609" height="63.304" rx="9.043"/>
-<text class="t" x="63.304" y="76.87">Interface</text>
-<text class="b" x="63.304" y="94.957">Next.js App Router, 3D brain on three.js</text>
-<rect class="box" x="45.217" y="140.174" width="334.609" height="81.391" rx="9.043"/>
-<text class="t" x="63.304" y="167.304">20 API routes</text>
-<text class="b" x="63.304" y="185.391">profile, chat on the Anthropic SDK,</text>
-<text class="b" x="63.304" y="203.478">ChEMBL, PubMed, openFDA, Whoop</text>
-<rect class="box" x="45.217" y="248.696" width="334.609" height="63.304" rx="9.043"/>
-<text class="t" x="63.304" y="275.826">Data V1/V2</text>
-<text class="b" x="63.304" y="293.913">drugs.ts and drugs.v2.ts in src/data</text>
-<rect class="box" x="45.217" y="330.087" width="334.609" height="54.261" rx="9.043"/>
-<text class="t" x="63.304" y="352.696">Supabase · PostgreSQL</text>
-<text class="b" x="63.304" y="373.043">6 migrations: profiles, schemes, history</text>
-<rect class="acc" x="461.217" y="9.043" width="370.783" height="393.391" rx="9.043"/>
-<text class="t" x="479.304" y="36.174">New domain · 19 files</text>
-<rect class="box" x="479.304" y="49.739" width="334.609" height="63.304" rx="9.043"/>
-<text class="t" x="497.391" y="76.87">Compatibility adapter</text>
-<text class="b" x="497.391" y="94.957">the only path to V1; none to V2</text>
-<rect class="box" x="479.304" y="140.174" width="334.609" height="63.304" rx="9.043"/>
-<text class="t" x="497.391" y="167.304">Repository</text>
-<text class="b" x="497.391" y="185.391">public, immutable port</text>
-<rect class="box" x="479.304" y="230.609" width="334.609" height="63.304" rx="9.043"/>
-<text class="t" x="497.391" y="257.739">Validation</text>
-<text class="b" x="497.391" y="275.826">sees only the model and zod</text>
-<rect class="box" x="479.304" y="321.043" width="334.609" height="63.304" rx="9.043"/>
-<text class="t" x="497.391" y="348.174">Model</text>
-<text class="b" x="497.391" y="366.261">no framework, storage or AI client</text>
-<path class="ln-acc-solid" d="M479.304 81.391H429.565V280.348H379.826" marker-end="url(#m5)"/>
-<rect class="band" x="27.13" y="420.522" width="804.87" height="63.304" rx="9.043"/>
-<text class="b" x="429.565" y="446.522" text-anchor="middle">Architecture tests in CI hold these boundaries: exactly 19 files, a model without dependencies,</text>
-<text class="b" x="429.565" y="466.87" text-anchor="middle">validation only through zod, and no outside consumers until a separate switch-over</text>
-</svg>
-</div>
-<figcaption><span class="l-en" lang="en">The new domain grows beside the old code and reaches it through one adapter; tests keep it that way.</span><span class="l-uk" lang="uk">Новий домен росте поруч зі старим кодом і звертається до нього через один адаптер; тести тримають це правило.</span></figcaption>
-</figure>
-<div class="grid3">
-<div class="tile"><b><span class="l-en" lang="en">DECISION</span><span class="l-uk" lang="uk">РІШЕННЯ</span></b><h3 class="l-en" lang="en">Freeze behaviour before changing it</h3><h3 class="l-uk" lang="uk">Зафіксувати поведінку до змін</h3><p><span class="l-en" lang="en">Characterization tests pin the current output, data shape and critical flows (the “Phase 0 safety net”) before any migration starts. Cost: the tests describe today’s behaviour, including its mistakes, and say nothing about whether it is scientifically right.</span><span class="l-uk" lang="uk">Характеризаційні тести фіксують поточний вивід, форму даних і критичні сценарії («Phase 0 safety net») ще до початку міграції. Ціна: тести описують нинішню поведінку разом з її помилками і нічого не кажуть про її наукову правильність.</span></p></div>
-<div class="tile"><b><span class="l-en" lang="en">DECISION</span><span class="l-uk" lang="uk">РІШЕННЯ</span></b><h3 class="l-en" lang="en">Grow the new domain beside the old</h3><h3 class="l-uk" lang="uk">Новий домен поруч зі старим</h3><p><span class="l-en" lang="en">A 19-file pharmacology module reaches legacy data only through one compatibility adapter and has no outside consumers until a separate, checkable switch-over. Cost: two models live side by side for a while.</span><span class="l-uk" lang="uk">Модуль фармакології з 19 файлів звертається до старих даних лише через один адаптер сумісності й не має зовнішніх споживачів до окремого, перевірюваного перемикання. Ціна: якийсь час дві моделі живуть поруч.</span></p></div>
-<div class="tile"><b><span class="l-en" lang="en">DECISION</span><span class="l-uk" lang="uk">РІШЕННЯ</span></b><h3 class="l-en" lang="en">Boundaries as tests</h3><h3 class="l-uk" lang="uk">Межі як тести</h3><p><span class="l-en" lang="en">Architecture tests fail the build if the model imports a framework, storage or an AI client, or if validation reaches anything except the model and zod. A boundary written only in a document does not survive agents writing code.</span><span class="l-uk" lang="uk">Архітектурні тести зупиняють збірку, якщо модель імпортує фреймворк, сховище чи AI-клієнт або якщо валідація звертається до чогось, крім моделі та zod. Межа, записана лише в документі, не витримує агентів, що пишуть код.</span></p></div>
-</div>
+<!-- NDA -->
+<section class="case" id="nda" aria-labelledby="nda-title">
+  <div class="case-head">
+    <p class="kicker"><span class="en">Commercial project · under NDA</span><span class="uk" lang="uk">Комерційний проєкт · під NDA</span></p>
+    <h2 id="nda-title"><span class="en">A <span class="nw">fixed-price</span> SaaS, audited from my own work history</span><span class="uk" lang="uk">SaaS за фіксованою ціною: аудит власної роботи</span></h2>
+    <p class="prose"><span class="en">A multi-tenant SaaS with an LLM pipeline, built solo for a fixed price over four milestones. Planned at about five working weeks, it took 128 calendar days and 829 commits and ended with a full handover of code, infrastructure and documentation. The client, the product and the commercial terms stay under NDA; everything below is my own process.</span><span class="uk" lang="uk">Багатокористувацький SaaS з LLM-конвеєром, який я зробив сам за фіксовану ціну в чотири етапи. Запланований приблизно на п’ять робочих тижнів, він зайняв 128 календарних днів і 829 комітів і завершився повною передачею коду, інфраструктури й документації. Клієнт, продукт і комерційні умови лишаються під NDA; нижче — лише мій власний процес.</span></p>
+  </div>
+  <dl class="meta">
+    <dt><span class="en">Role</span><span class="uk" lang="uk">Роль</span></dt><dd><span class="en">Solo</span><span class="uk" lang="uk">Сам</span></dd>
+    <dt><span class="en">Period</span><span class="uk" lang="uk">Період</span></dt><dd><span class="en">April–August 2026</span><span class="uk" lang="uk">квітень–серпень 2026</span></dd>
+    <dt><span class="en">Stack</span><span class="uk" lang="uk">Стек</span></dt><dd>Python&nbsp;3.11 · FastAPI · SQLAlchemy&nbsp;2 (async) · Alembic · PostgreSQL&nbsp;16 · Redis&nbsp;7 · Docker&nbsp;Compose</dd>
+    <dt><span class="en">Code</span><span class="uk" lang="uk">Код</span></dt><dd><span class="en">Under NDA</span><span class="uk" lang="uk">Під NDA</span></dd>
+  </dl>
+  <p class="prose"><span class="en">In production, FastAPI, PostgreSQL with pgvector and Redis ran on a Linux VPS as three systemd services; Docker Compose served the local environment. Redis held session tokens with instant revocation, persisted user-flow state, rate limits and a pipeline lock.</span><span class="uk" lang="uk">У продакшені FastAPI, PostgreSQL з pgvector і Redis працювали на Linux VPS як три сервіси systemd, а Docker Compose слугував локальним середовищем. Redis тримав токени сесій з миттєвим відкликанням, стан користувацьких сценаріїв, ліміти запитів і блокування конвеєра.</span></p>
+  <div class="actions"><a class="btn" href="postmortem.html"><span class="en has-ru">Read the full audit →</span><span class="uk" lang="uk">Читати повний аудит →</span><span class="ru" lang="ru">Читать полный аудит →</span></a></div>
+  <div class="sub" style="padding-top:0">
+    <p class="subhead"><span class="en">Where the 128 days went</span><span class="uk" lang="uk">Куди пішли 128 днів</span></p>
+    <div class="bar" role="img" aria-label="In-scope development 44.9 days, rework 24.8, scope change 21.8, non-working 22.1, negotiation 8.0, blocked 3.7, waiting 2.7">
+      <span class="c-dev" style="width:35.08%"></span>
+      <span class="c-rework" style="width:19.38%"></span>
+      <span class="c-scope" style="width:17.03%"></span>
+      <span class="c-off" style="width:17.27%"></span>
+      <span class="c-neg" style="width:6.25%"></span>
+      <span class="c-block" style="width:2.89%"></span>
+      <span class="c-wait" style="width:2.11%"></span>
+    </div>
+    <ul class="legend">
+      <li><span class="sw c-dev"></span><span><span class="en">In-scope development, with handover</span><span class="uk" lang="uk">Розробка в межах обсягу, з передачею</span></span><span class="v"><span class="en">44.9 d · 35%</span><span class="uk" lang="uk">44,9 дн · 35%</span></span></li>
+      <li><span class="sw c-rework"></span><span><span class="en">Rework after feedback</span><span class="uk" lang="uk">Переробки після відгуків</span></span><span class="v"><span class="en">24.8 d · 19%</span><span class="uk" lang="uk">24,8 дн · 19%</span></span></li>
+      <li><span class="sw c-scope"></span><span><span class="en">Scope change and unpaid extras</span><span class="uk" lang="uk">Зміни обсягу й безкоштовні доробки</span></span><span class="v"><span class="en">21.8 d · 17%</span><span class="uk" lang="uk">21,8 дн · 17%</span></span></li>
+      <li><span class="sw c-off"></span><span><span class="en">Non-working days</span><span class="uk" lang="uk">Неробочі дні</span></span><span class="v"><span class="en">22.1 d · 17%</span><span class="uk" lang="uk">22,1 дн · 17%</span></span></li>
+      <li><span class="sw c-neg"></span><span><span class="en">Pre-contract negotiation</span><span class="uk" lang="uk">Переговори до договору</span></span><span class="v"><span class="en">8.0 d · 6%</span><span class="uk" lang="uk">8,0 дн · 6%</span></span></li>
+      <li><span class="sw c-block"></span><span><span class="en">Blocked by services or AI-tool limits</span><span class="uk" lang="uk">Блокування сервісами чи лімітами AI-інструментів</span></span><span class="v"><span class="en">3.7 d · 3%</span><span class="uk" lang="uk">3,7 дн · 3%</span></span></li>
+      <li><span class="sw c-wait"></span><span><span class="en">Waiting, with work stopped</span><span class="uk" lang="uk">Очікування із зупинкою роботи</span></span><span class="v"><span class="en">2.7 d · 2%</span><span class="uk" lang="uk">2,7 дн · 2%</span></span></li>
+    </ul>
+    <p class="note"><span class="en">Writing code was never the constraint: the median time from plan to commit was 2.8 hours. A typical scope item was reopened on three separate days over 40 calendar days.</span><span class="uk" lang="uk">Код ніколи не був вузьким місцем: медіана від плану до коміту — 2,8 години. Типовий пункт обсягу відкривали знову у три окремі дні протягом 40 календарних днів.</span></p>
+  </div>
+  <div class="decisions">
+    <div class="decision">
+      <h4><span class="en">How I audited it</span><span class="uk" lang="uk">Як я робив аудит</span></h4>
+      <p><span class="en">One timeline of 8,563 events: git history, the project chat, 262 voice notes (237 transcribed locally with whisper.cpp) and 2,271 planning documents. Four agents classified every day against one written rulebook; every claim is labelled FACT or INFERENCE and spot-checked. A second pass read each discovery document by content and overturned one of my own findings: “69% never led to a plan” became 7.5%.</span><span class="uk" lang="uk">Одна хронологія з 8 563 подій: історія git, чат проєкту, 262 голосові повідомлення (237 розшифровано локально через whisper.cpp) і 2 271 плановий документ. Чотири агенти класифікували кожен день за одним письмовим зводом правил; кожне твердження позначене як FACT або INFERENCE і перевірене вибірково. Другий прохід прочитав кожен discovery-документ за змістом і спростував один з моїх власних висновків: «69% не дійшли до плану» перетворилося на 7,5%.</span></p>
+    </div>
+    <div class="decision">
+      <h4><span class="en">What went wrong on my side</span><span class="uk" lang="uk">Що пішло не так з мого боку</span></h4>
+      <p><span class="en">The estimate wasn’t built bottom-up. There was no agreed definition of done: the first written acceptance criteria arrived 48 days after the milestone deadline. My checks proved tests and reports, not the client’s output: the final package showed 23 PASS and 0 FAIL, and the client’s own end-to-end check found a regression the same evening. About 810 commits went straight to main, and a quarter of all commits went to work outside the signed scope.</span><span class="uk" lang="uk">Оцінка не будувалася знизу вгору. Узгодженого визначення готовності не було: перші письмові критерії приймання з’явилися через 48 днів після дедлайну етапу. Мої перевірки доводили тести і звіти, а не результат для клієнта: фінальний пакет показав 23 PASS і 0 FAIL, а власна наскрізна перевірка клієнта того ж вечора знайшла регресію. Близько 810 комітів пішли прямо в main, а чверть усіх комітів — на роботу поза підписаним обсягом.</span></p>
+    </div>
+    <div class="decision">
+      <h4><span class="en">What I do now</span><span class="uk" lang="uk">Що я роблю тепер</span></h4>
+      <p><span class="en">A golden data set and a numbered acceptance list for every milestone. Estimates built bottom-up per item and priced on accepted items per week, not on how fast code can be generated. Accepted milestones frozen with a tag and branch protection. Every change gets an ID, an estimate and a written yes. Before I say “ready”, I run the acceptance list on the client’s real data myself. One date at a time, and a slip is announced before the date.</span><span class="uk" lang="uk">Золотий набір даних і нумерований список приймання для кожного етапу. Оцінка знизу вгору по кожному пункту з ціною від прийнятих пунктів на тиждень, а не від швидкості генерації коду. Прийнятий етап заморожується тегом і захистом гілки. Кожна зміна отримує ID, оцінку і письмове «так». Перш ніж сказати «готово», я сам проганяю список приймання на реальних даних клієнта. Одна дата за раз, а про зсув кажу до неї.</span></p>
+    </div>
+  </div>
 </section>
 
-<section class="section shell" id="nda" aria-labelledby="nda-title">
-<div class="section-head" lang="en">[ 07 / COMMERCIAL PROJECT · NDA ]</div>
-<div class="eng-hpair" id="nda-title"><h2 class="l-en" lang="en">A fixed-price SaaS, audited from my own work history.</h2><h2 class="l-uk" lang="uk">SaaS за фіксованою ціною: аудит власної роботи.</h2></div>
-<p><span class="l-en" lang="en">A multi-tenant SaaS with an LLM pipeline, built solo for a fixed price over four milestones. Planned at about five working weeks, it took 128 calendar days and 829 commits and ended with a full handover of code, infrastructure and documentation. The client, the product and the commercial terms stay under NDA; everything below is my own process.</span><span class="l-uk" lang="uk">Багатокористувацький SaaS з LLM-конвеєром, який я зробив сам за фіксовану ціну в чотири етапи. Запланований приблизно на п’ять робочих тижнів, він зайняв 128 календарних днів і 829 комітів і завершився повною передачею коду, інфраструктури й документації. Клієнт, продукт і комерційні умови лишаються під NDA; нижче — лише мій власний процес.</span></p>
-<div class="eng-meta">
-<div class="field"><span><span class="l-en" lang="en">ROLE</span><span class="l-uk" lang="uk">РОЛЬ</span></span><strong><span class="l-en" lang="en">Solo</span><span class="l-uk" lang="uk">Сам</span></strong></div>
-<div class="field"><span><span class="l-en" lang="en">PERIOD</span><span class="l-uk" lang="uk">ПЕРІОД</span></span><strong><span class="l-en" lang="en">April–August 2026</span><span class="l-uk" lang="uk">квітень–серпень 2026</span></strong></div>
-<div class="field wide"><span><span class="l-en" lang="en">STACK</span><span class="l-uk" lang="uk">СТЕК</span></span><strong lang="en">Python&nbsp;3.11 · FastAPI · SQLAlchemy&nbsp;2 (async) · Alembic · PostgreSQL&nbsp;16 · Redis&nbsp;7 · Docker&nbsp;Compose</strong></div>
-<div class="field"><span><span class="l-en" lang="en">CODE</span><span class="l-uk" lang="uk">КОД</span></span><strong><span class="l-en" lang="en">Under NDA</span><span class="l-uk" lang="uk">Під NDA</span></strong></div>
-</div>
-<p><span class="l-en" lang="en">In production, FastAPI, PostgreSQL with pgvector and Redis ran on a Linux VPS as three systemd services; Docker Compose served the local environment. Redis held session tokens with instant revocation, persisted user-flow state, rate limits and a pipeline lock.</span><span class="l-uk" lang="uk">У продакшені FastAPI, PostgreSQL з pgvector і Redis працювали на Linux VPS як три сервіси systemd, а Docker Compose слугував локальним середовищем. Redis тримав токени сесій з миттєвим відкликанням, стан користувацьких сценаріїв, ліміти запитів і блокування конвеєра.</span></p>
-<div class="actions"><a class="btn secondary" href="postmortem.html"><span class="l-en has-ru" lang="en">READ THE FULL AUDIT ↗</span><span class="l-uk" lang="uk">ЧИТАТИ ПОВНИЙ АУДИТ ↗</span><span class="l-ru" lang="ru">ЧИТАТЬ ПОЛНЫЙ АУДИТ ↗</span></a></div>
-<p class="eng-files-label"><span class="l-en" lang="en">WHERE THE 128 DAYS WENT</span><span class="l-uk" lang="uk">КУДИ ПІШЛИ 128 ДНІВ</span></p>
-<div class="eng-bar" role="img" aria-label="In-scope development 44.9 days, rework 24.8, scope change 21.8, non-working 22.1, negotiation 8.0, blocked 3.7, waiting 2.7">
-<span class="c-dev" style="width:35.08%"></span><span class="c-rework" style="width:19.38%"></span><span class="c-scope" style="width:17.03%"></span><span class="c-off" style="width:17.27%"></span><span class="c-neg" style="width:6.25%"></span><span class="c-block" style="width:2.89%"></span><span class="c-wait" style="width:2.11%"></span>
-</div>
-<ul class="eng-legend">
-<li><span class="sw c-dev"></span><span><span class="l-en" lang="en">In-scope development, with handover</span><span class="l-uk" lang="uk">Розробка в межах обсягу, з передачею</span></span><span class="v"><span class="l-en" lang="en">44.9 d · 35%</span><span class="l-uk" lang="uk">44,9 дн · 35%</span></span></li>
-<li><span class="sw c-rework"></span><span><span class="l-en" lang="en">Rework after feedback</span><span class="l-uk" lang="uk">Переробки після відгуків</span></span><span class="v"><span class="l-en" lang="en">24.8 d · 19%</span><span class="l-uk" lang="uk">24,8 дн · 19%</span></span></li>
-<li><span class="sw c-scope"></span><span><span class="l-en" lang="en">Scope change and unpaid extras</span><span class="l-uk" lang="uk">Зміни обсягу й безкоштовні доробки</span></span><span class="v"><span class="l-en" lang="en">21.8 d · 17%</span><span class="l-uk" lang="uk">21,8 дн · 17%</span></span></li>
-<li><span class="sw c-off"></span><span><span class="l-en" lang="en">Non-working days</span><span class="l-uk" lang="uk">Неробочі дні</span></span><span class="v"><span class="l-en" lang="en">22.1 d · 17%</span><span class="l-uk" lang="uk">22,1 дн · 17%</span></span></li>
-<li><span class="sw c-neg"></span><span><span class="l-en" lang="en">Pre-contract negotiation</span><span class="l-uk" lang="uk">Переговори до договору</span></span><span class="v"><span class="l-en" lang="en">8.0 d · 6%</span><span class="l-uk" lang="uk">8,0 дн · 6%</span></span></li>
-<li><span class="sw c-block"></span><span><span class="l-en" lang="en">Blocked by services or AI-tool limits</span><span class="l-uk" lang="uk">Блокування сервісами чи лімітами AI-інструментів</span></span><span class="v"><span class="l-en" lang="en">3.7 d · 3%</span><span class="l-uk" lang="uk">3,7 дн · 3%</span></span></li>
-<li><span class="sw c-wait"></span><span><span class="l-en" lang="en">Waiting, with work stopped</span><span class="l-uk" lang="uk">Очікування із зупинкою роботи</span></span><span class="v"><span class="l-en" lang="en">2.7 d · 2%</span><span class="l-uk" lang="uk">2,7 дн · 2%</span></span></li>
-</ul>
-<p class="eng-note"><span class="l-en" lang="en">Writing code was never the constraint: the median time from plan to commit was 2.8 hours. A typical scope item was reopened on three separate days over 40 calendar days.</span><span class="l-uk" lang="uk">Код ніколи не був вузьким місцем: медіана від плану до коміту — 2,8 години. Типовий пункт обсягу відкривали знову у три окремі дні протягом 40 календарних днів.</span></p>
-<div class="grid3" style="margin-top:34px">
-<div class="tile"><b><span class="l-en" lang="en">METHOD</span><span class="l-uk" lang="uk">МЕТОД</span></b><h3 class="l-en" lang="en">How I audited it</h3><h3 class="l-uk" lang="uk">Як я робив аудит</h3><p><span class="l-en" lang="en">One timeline of 8,563 events: git history, the project chat, 262 voice notes (237 transcribed locally with whisper.cpp) and 2,271 planning documents. Four agents classified every day against one written rulebook; every claim is labelled FACT or INFERENCE and spot-checked. A second pass read each discovery document by content and overturned one of my own findings: “69% never led to a plan” became 7.5%.</span><span class="l-uk" lang="uk">Одна хронологія з 8 563 подій: історія git, чат проєкту, 262 голосові повідомлення (237 розшифровано локально через whisper.cpp) і 2 271 плановий документ. Чотири агенти класифікували кожен день за одним письмовим зводом правил; кожне твердження позначене як FACT або INFERENCE і перевірене вибірково. Другий прохід прочитав кожен discovery-документ за змістом і спростував один з моїх власних висновків: «69% не дійшли до плану» перетворилося на 7,5%.</span></p></div>
-<div class="tile"><b><span class="l-en" lang="en">ROOT CAUSES</span><span class="l-uk" lang="uk">ПРИЧИНИ</span></b><h3 class="l-en" lang="en">What went wrong on my side</h3><h3 class="l-uk" lang="uk">Що пішло не так з мого боку</h3><p><span class="l-en" lang="en">The estimate wasn’t built bottom-up. There was no agreed definition of done: the first written acceptance criteria arrived 48 days after the milestone deadline. My checks proved tests and reports, not the client’s output: the final package showed 23 PASS and 0 FAIL, and the client’s own end-to-end check found a regression the same evening. About 810 commits went straight to main, and a quarter of all commits went to work outside the signed scope.</span><span class="l-uk" lang="uk">Оцінка не будувалася знизу вгору. Узгодженого визначення готовності не було: перші письмові критерії приймання з’явилися через 48 днів після дедлайну етапу. Мої перевірки доводили тести і звіти, а не результат для клієнта: фінальний пакет показав 23 PASS і 0 FAIL, а власна наскрізна перевірка клієнта того ж вечора знайшла регресію. Близько 810 комітів пішли прямо в main, а чверть усіх комітів — на роботу поза підписаним обсягом.</span></p></div>
-<div class="tile"><b><span class="l-en" lang="en">PROCESS NOW</span><span class="l-uk" lang="uk">ПРОЦЕС ТЕПЕР</span></b><h3 class="l-en" lang="en">What I do now</h3><h3 class="l-uk" lang="uk">Що я роблю тепер</h3><p><span class="l-en" lang="en">A golden data set and a numbered acceptance list for every milestone. Estimates built bottom-up per item and priced on accepted items per week, not on how fast code can be generated. Accepted milestones frozen with a tag and branch protection. Every change gets an ID, an estimate and a written yes. Before I say “ready”, I run the acceptance list on the client’s real data myself. One date at a time, and a slip is announced before the date.</span><span class="l-uk" lang="uk">Золотий набір даних і нумерований список приймання для кожного етапу. Оцінка знизу вгору по кожному пункту з ціною від прийнятих пунктів на тиждень, а не від швидкості генерації коду. Прийнятий етап заморожується тегом і захистом гілки. Кожна зміна отримує ID, оцінку і письмове «так». Перш ніж сказати «готово», я сам проганяю список приймання на реальних даних клієнта. Одна дата за раз, а про зсув кажу до неї.</span></p></div>
-</div>
+<!-- Method -->
+<section class="block" id="method" aria-labelledby="method-title">
+  <h2 id="method-title"><span class="en">How I work</span><span class="uk" lang="uk">Як я працюю</span></h2>
+  <p class="prose"><span class="en">I act as the architect and the owner of what the agents produce. The steps run in a fixed order, and each one leaves a file another person can check.</span><span class="uk" lang="uk">Я працюю як архітектор і відповідаю за те, що створюють агенти. Кроки йдуть у фіксованому порядку, і кожен лишає файл, який може перевірити інша людина.</span></p>
+  <ol class="steps">
+    <li>
+      <h3><span class="en">Spec and acceptance before code</span><span class="uk" lang="uk">Специфікація і приймання до коду</span></h3>
+      <p><span class="en">A numbered item list with acceptance criteria, and a decision record for every rule.</span><span class="uk" lang="uk">Нумерований список пунктів із критеріями приймання і запис рішення для кожного правила.</span></p>
+      <span class="ev">ADRs in IRIS · DECISIONS.md in COPISLICE</span>
+    </li>
+    <li>
+      <h3><span class="en">Agents implement inside enforced boundaries</span><span class="uk" lang="uk">Агенти пишуть код у перевірюваних межах</span></h3>
+      <p><span class="en">Scripts and architecture tests fail the build when a module imports what it shouldn’t.</span><span class="uk" lang="uk">Скрипти й архітектурні тести зупиняють збірку, коли модуль імпортує зайве.</span></p>
+      <span class="ev">check-boundaries.sh · architecture tests in CortexMD</span>
+    </li>
+    <li>
+      <h3><span class="en">Measure against data</span><span class="uk" lang="uk">Вимірювання на даних</span></h3>
+      <p><span class="en">Benchmarks on the target machine, labelled samples, CI budgets for bundle size and render time.</span><span class="uk" lang="uk">Бенчмарки на цільовій машині, розмічені вибірки, бюджети CI на розмір збірки і час рендеру.</span></p>
+      <span class="ev">stt-benchmark.md · ACCEPTANCE.md · CI budgets</span>
+    </li>
+    <li>
+      <h3><span class="en">Log decisions and time</span><span class="uk" lang="uk">Журнал рішень і часу</span></h3>
+      <p><span class="en">Every release, decision and task goes into a log, including active time and tokens per task.</span><span class="uk" lang="uk">Кожен реліз, рішення й задача потрапляють у журнал, разом з активним часом і токенами на задачу.</span></p>
+      <span class="ev">VERSIONS.md · TIME_LOG.md</span>
+    </li>
+  </ol>
+  <p class="note"><span class="en">Before 2024 I spent six years in web layout, marketing analytics and technical project management for online schools. Since 2024 I have been building Python backends and AI systems.</span><span class="uk" lang="uk">До 2024 року шість років працював у верстці, маркетинговій аналітиці та технічному управлінні проєктами для онлайн-шкіл. З 2024 року будую Python-бекенди та AI-системи.</span></p>
 </section>
 
-<section class="section shell eng-steps" id="method" aria-labelledby="method-title">
-<div class="section-head" lang="en">[ 08 / HOW I WORK ]</div>
-<div class="eng-hpair" id="method-title"><h2 class="l-en" lang="en">Architect and owner of what the agents produce.</h2><h2 class="l-uk" lang="uk">Архітектор і відповідальний за те, що створюють агенти.</h2></div>
-<p><span class="l-en" lang="en">The steps run in a fixed order, and each one leaves a file another person can check.</span><span class="l-uk" lang="uk">Кроки йдуть у фіксованому порядку, і кожен лишає файл, який може перевірити інша людина.</span></p>
-<div class="timeline"><b lang="en">01 / SPEC</b><div><h3 class="l-en" lang="en">Spec and acceptance before code</h3><h3 class="l-uk" lang="uk">Специфікація і приймання до коду</h3><p><span class="l-en" lang="en">A numbered item list with acceptance criteria, and a decision record for every rule.</span><span class="l-uk" lang="uk">Нумерований список пунктів із критеріями приймання і запис рішення для кожного правила.</span></p><p class="small" lang="en">ADRs in IRIS · DECISIONS.md in COPISLICE</p></div></div>
-<div class="timeline"><b lang="en">02 / BUILD</b><div><h3 class="l-en" lang="en">Agents implement inside enforced boundaries</h3><h3 class="l-uk" lang="uk">Агенти пишуть код у перевірюваних межах</h3><p><span class="l-en" lang="en">Scripts and architecture tests fail the build when a module imports what it shouldn’t.</span><span class="l-uk" lang="uk">Скрипти й архітектурні тести зупиняють збірку, коли модуль імпортує зайве.</span></p><p class="small" lang="en">check-boundaries.sh · architecture tests in CortexMD</p></div></div>
-<div class="timeline"><b lang="en">03 / MEASURE</b><div><h3 class="l-en" lang="en">Measure against data</h3><h3 class="l-uk" lang="uk">Вимірювання на даних</h3><p><span class="l-en" lang="en">Benchmarks on the target machine, labelled samples, CI budgets for bundle size and render time.</span><span class="l-uk" lang="uk">Бенчмарки на цільовій машині, розмічені вибірки, бюджети CI на розмір збірки і час рендеру.</span></p><p class="small" lang="en">stt-benchmark.md · ACCEPTANCE.md · CI budgets</p></div></div>
-<div class="timeline"><b lang="en">04 / LOG</b><div><h3 class="l-en" lang="en">Log decisions and time</h3><h3 class="l-uk" lang="uk">Журнал рішень і часу</h3><p><span class="l-en" lang="en">Every release, decision and task goes into a log, including active time and tokens per task.</span><span class="l-uk" lang="uk">Кожен реліз, рішення й задача потрапляють у журнал, разом з активним часом і токенами на задачу.</span></p><p class="small" lang="en">VERSIONS.md · TIME_LOG.md</p></div></div>
-<p class="eng-note"><span class="l-en" lang="en">Before 2024 I spent six years in web layout, marketing analytics and technical project management for online schools. Since 2024 I have been building Python backends and AI systems.</span><span class="l-uk" lang="uk">До 2024 року шість років працював у верстці, маркетинговій аналітиці та технічному управлінні проєктами для онлайн-шкіл. З 2024 року будую Python-бекенди та AI-системи.</span></p>
+<!-- Stack -->
+<section class="block" id="stack" aria-labelledby="stack-title">
+  <h2 id="stack-title"><span class="en">Stack, as used in these projects</span><span class="uk" lang="uk">Стек, як він використаний у цих проєктах</span></h2>
+  <dl class="stack">
+    <dt><span class="en">Backend</span><span class="uk" lang="uk">Бекенд</span></dt><dd>Python 3.11–3.12 · FastAPI · SQLAlchemy 2 · Pydantic 2 · Alembic · pytest · PostgreSQL · SQLite FTS5</dd>
+    <dt><span class="en">Frontend</span><span class="uk" lang="uk">Фронтенд</span></dt><dd>TypeScript · React · Next.js · Vite · Vitest · Playwright</dd>
+    <dt>LLM</dt><dd><span class="en">Anthropic API with Batch · versioned prompts and JSON schemas · labelled evaluation samples</span><span class="uk" lang="uk">Anthropic API з Batch · версійні промпти і JSON-схеми · розмічені вибірки для оцінки</span></dd>
+    <dt><span class="en">Local inference</span><span class="uk" lang="uk">Локальний inference</span></dt><dd><span class="en">whisper.cpp on Metal · ONNX Runtime · Piper · MLX (spike)</span><span class="uk" lang="uk">whisper.cpp на Metal · ONNX Runtime · Piper · MLX (пілот)</span></dd>
+    <dt><span class="en">Native</span><span class="uk" lang="uk">Нативні застосунки</span></dt><dd>Swift 6.2 · SwiftUI · SwiftData · Swift Package Manager</dd>
+    <dt><span class="en">Delivery</span><span class="uk" lang="uk">Доставка</span></dt><dd><span class="en">GitHub Actions on macOS and Linux runners · Cloudflare Workers · GitHub Pages</span><span class="uk" lang="uk">GitHub Actions на macOS і Linux · Cloudflare Workers · GitHub Pages</span></dd>
+  </dl>
 </section>
 
-<section class="section shell eng-steps" id="stack" aria-labelledby="stack-title">
-<div class="section-head" lang="en">[ 09 / STACK ]</div>
-<div class="eng-hpair" id="stack-title"><h2 class="l-en" lang="en">Stack, as used in these projects.</h2><h2 class="l-uk" lang="uk">Стек, як він використаний у цих проєктах.</h2></div>
-<div class="timeline"><b><span class="l-en" lang="en">BACKEND</span><span class="l-uk" lang="uk">БЕКЕНД</span></b><p lang="en">Python 3.11–3.12 · FastAPI · SQLAlchemy 2 · Pydantic 2 · Alembic · pytest · PostgreSQL · SQLite FTS5</p></div>
-<div class="timeline"><b><span class="l-en" lang="en">FRONTEND</span><span class="l-uk" lang="uk">ФРОНТЕНД</span></b><p lang="en">TypeScript · React · Next.js · Vite · Vitest · Playwright</p></div>
-<div class="timeline"><b lang="en">LLM</b><p><span class="l-en" lang="en">Anthropic API with Batch · versioned prompts and JSON schemas · labelled evaluation samples</span><span class="l-uk" lang="uk">Anthropic API з Batch · версійні промпти і JSON-схеми · розмічені вибірки для оцінки</span></p></div>
-<div class="timeline"><b><span class="l-en" lang="en">LOCAL INFERENCE</span><span class="l-uk" lang="uk">ЛОКАЛЬНИЙ INFERENCE</span></b><p><span class="l-en" lang="en">whisper.cpp on Metal · ONNX Runtime · Piper · MLX (spike)</span><span class="l-uk" lang="uk">whisper.cpp на Metal · ONNX Runtime · Piper · MLX (пілот)</span></p></div>
-<div class="timeline"><b><span class="l-en" lang="en">NATIVE</span><span class="l-uk" lang="uk">НАТИВНІ ЗАСТОСУНКИ</span></b><p lang="en">Swift 6.2 · SwiftUI · SwiftData · Swift Package Manager</p></div>
-<div class="timeline"><b><span class="l-en" lang="en">DELIVERY</span><span class="l-uk" lang="uk">ДОСТАВКА</span></b><p><span class="l-en" lang="en">GitHub Actions on macOS and Linux runners · Cloudflare Workers · GitHub Pages</span><span class="l-uk" lang="uk">GitHub Actions на macOS і Linux · Cloudflare Workers · GitHub Pages</span></p></div>
+<!-- Contact -->
+<section class="block" id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title"><span class="en">Contact</span><span class="uk" lang="uk">Контакти</span></h2>
+  <p class="prose"><span class="en">Email or Telegram works best. On a call I can walk you through any of the private repositories.</span><span class="uk" lang="uk">Найкраще писати на пошту або в Telegram. На дзвінку покажу будь-який з приватних репозиторіїв.</span></p>
+  <div class="contact">
+    <div class="card">
+      <span class="kicker"><span class="en">Email</span><span class="uk" lang="uk">Пошта</span></span>
+      <span class="val" id="email-value">yura@sachenkolabs.tech</span>
+      <button type="button" class="copy" id="copy-email"><span class="en">Copy</span><span class="uk" lang="uk">Копіювати</span></button>
+    </div>
+    <a class="card" href="https://t.me/yurii_sachenko">
+      <span class="kicker">Telegram</span>
+      <span class="val">t.me/yurii_sachenko</span>
+    </a>
+    <a class="card" href="https://github.com/yurafreedom">
+      <span class="kicker">GitHub</span>
+      <span class="val">github.com/yurafreedom</span>
+    </a>
+  </div>
 </section>
 
-<section class="section shell" id="contact" aria-labelledby="contact-title">
-<div class="section-head" lang="en">[ 10 / CONTACT ]</div>
-<div class="eng-hpair" id="contact-title"><h2 class="l-en" lang="en">Email or Telegram works best.</h2><h2 class="l-uk" lang="uk">Найкраще — пошта або Telegram.</h2></div>
-<p><span class="l-en" lang="en">On a call I can walk you through any of the private repositories.</span><span class="l-uk" lang="uk">На дзвінку покажу будь-який з приватних репозиторіїв.</span></p>
-<div class="actions" lang="en"><a class="btn primary" href="mailto:yura@sachenkolabs.tech">YURA@SACHENKOLABS.TECH</a><a class="btn secondary" href="https://t.me/yurii_sachenko">TELEGRAM ↗</a><a class="btn secondary" href="https://github.com/yurafreedom">GITHUB ↗</a></div>
-</section>
+<footer>
+  <span>© 2026 Yurii Sachenko</span>
+  <span><span class="en">Figures come from the projects’ own git history, benchmarks and logs, December 2026.</span><span class="uk" lang="uk">Цифри взято з історії git, бенчмарків і журналів самих проєктів, грудень 2026.</span></span>
+</footer>
+<div class="footer__legal"><strong data-i18n="legal.label">Legal information</strong><address lang="en">Hughlings OÜ · Estonian registry code 17603435 · Padriku tee 12/3-4, 11912 Tallinn, Estonia</address><p lang="en">Sachenko Labs is a public-facing brand, not the legal entity. Contact: <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>.</p><a href="privacy.html" lang="en">Privacy / site usage</a></div>
+
 </main>
-<footer class="footer shell" lang="en"><span>YURII SACHENKO — 2026 / INDEPENDENT PRACTICE</span><a href="index.html">RETURN TO ARCHIVE ↗</a></footer><div class="footer__legal shell"><strong data-i18n="legal.label">Legal information</strong><address lang="en" style="font-style:normal">Hughlings OÜ · Estonian registry code 17603435 · Padriku tee 12/3-4, 11912 Tallinn, Estonia</address><p lang="en">Sachenko Labs is a public-facing brand, not the legal entity. Contact: <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>.</p><a href="privacy.html" lang="en">Privacy / site usage</a></div></body></html>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var lang = root.getAttribute('lang') === 'uk' ? 'uk' : 'en';
+  var links = document.querySelectorAll('[data-lang-link]');
+  for (var i = 0; i < links.length; i++) {
+    if (links[i].getAttribute('data-lang-link') === lang) links[i].setAttribute('aria-current', 'page');
+  }
+  var copyButton = document.getElementById('copy-email');
+  var emailValue = document.getElementById('email-value');
+  if (copyButton && emailValue) {
+    copyButton.addEventListener('click', function () {
+      var text = emailValue.textContent.trim();
+      function selectFallback() {
+        var range = document.createRange();
+        range.selectNodeContents(emailValue);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+      function done() {
+        var original = copyButton.innerHTML;
+        copyButton.textContent = root.getAttribute('lang') === 'uk' ? 'Скопійовано' : 'Copied';
+        setTimeout(function () { copyButton.innerHTML = original; }, 1600);
+      }
+      try {
+        navigator.clipboard.writeText(text).then(done, selectFallback);
+      } catch (e) { selectFallback(); }
+    });
+  }
+})();
+</script>
+</body>
+</html>

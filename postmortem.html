@@ -2,257 +2,202 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <meta content="#09090d" name="theme-color"/>
 <meta name="description" content="An audit of my own fixed-price build: one timeline of 8,563 events, every calendar day classified by AI agents, where 128 days went instead of 25, and what I changed in quoting, building and verification."/>
 <title>128 Days Instead of 25: Auditing My Own AI-Assisted Build — Yurii Sachenko</title>
 <link href="assets/mark.svg" rel="icon" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Syne:wght@500;600;700;800&amp;family=Golos+Text:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Oswald:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="detail.css" rel="stylesheet"/>
-<link href="css/cyrillic-detail.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Literata:opsz,wght@7..72,400;7..72,500&amp;display=swap" rel="stylesheet"/>
+<link href="css/engineering.css" rel="stylesheet"/>
 <link href="css/postmortem.css" rel="stylesheet"/>
 <script defer="" src="site.config.js"></script>
 <script defer="" src="locales-data.js"></script>
 <script defer="" src="i18n.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#pm-main" lang="en">Skip to the article</a>
-<header class="top">
-<a class="brand" href="index.html" lang="en">YURII<span>.</span> / PORTFOLIO</a>
-<nav lang="en"><a href="index.html#work">← ALL WORK</a><a href="engineering.html">ENGINEERING</a><a href="mailto:yura@sachenkolabs.tech">CONTACT ↗</a></nav>
-<select aria-label="Website language" class="language-switch" data-language-switch="">
-<option value="en">EN</option>
-<option value="ru">RU</option>
-<option value="uk">UK</option>
-<option value="es">ES</option>
-<option value="pl">PL</option>
-<option value="de">DE</option>
-<option value="fr">FR</option>
-<option value="ar">العربية</option>
-</select>
+<a class="skip-link" href="#top"><span class="l-en">Skip to the article</span><span class="l-uk" lang="uk">Перейти до статті</span><span class="l-ru" lang="ru">Перейти к статье</span></a>
+<header class="topbar">
+  <div class="frame">
+    <a class="brand" href="index.html">Yurii Sachenko <span class="mono"><span class="l-en">engineering</span><span class="l-uk" lang="uk">інженерія</span><span class="l-ru" lang="ru">инженерия</span></span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="engineering.html"><span class="l-en">Case studies</span><span class="l-uk" lang="uk">Кейси</span><span class="l-ru" lang="ru">Кейсы</span></a>
+      <a href="mailto:yura@sachenkolabs.tech"><span class="l-en">Contact</span><span class="l-uk" lang="uk">Контакти</span><span class="l-ru" lang="ru">Контакты</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <a href="/en/postmortem.html" hreflang="en" lang="en" data-lang-link="en">EN</a>
+      <a href="/uk/postmortem.html" hreflang="uk" lang="uk" data-lang-link="uk">UK</a>
+      <a href="/ru/postmortem.html" hreflang="ru" lang="ru" data-lang-link="ru">RU</a>
+    </div>
+  </div>
 </header>
-<main id="pm-main">
+<main class="frame" id="top">
 <p class="translation-notice" data-english-content-notice="" hidden="">Project narratives currently available in English.</p>
 <article class="pm l-en" lang="en">
-<section class="mast">
-<div class="shell">
-<div class="eyebrow">[ ENGINEERING / AUDIT / 2026 ]</div>
-<h1>128 days instead of 25: auditing my own <span class="nw">AI-assisted</span> build</h1>
-<p class="lede">Confidential commercial project, 2026. The client, the product, its data and all commercial terms are withheld under NDA. Everything below describes my own process and is measured from my own work history.</p>
-<div class="pm-meta"><span>STACK</span><p>Python 3.11, FastAPI, SQLAlchemy 2 (async), Alembic, PostgreSQL 16 with pgvector, Redis 7. Docker Compose for the local environment; in production, a Linux VPS running three systemd services.</p></div>
-<div class="actions"><a class="btn secondary" href="engineering.html">← ENGINEERING CASES</a></div>
-</div>
+<section class="hero">
+  <p class="kicker">Engineering · audit · 2026</p>
+  <h1>128 days instead of 25: auditing my own <span class="nw">AI-assisted</span> build</h1>
+  <p class="prose">Confidential commercial project, 2026. The client, the product, its data and all commercial terms are withheld under NDA. Everything below describes my own process and is measured from my own work history.</p>
+  <dl class="meta"><dt>Stack</dt><dd>Python 3.11, FastAPI, SQLAlchemy 2 (async), Alembic, PostgreSQL 16 with pgvector, Redis 7. Docker Compose for the local environment; in production, a Linux VPS running three systemd services.</dd></dl>
+  <div class="actions"><a class="btn" href="engineering.html">← Engineering case studies</a></div>
 </section>
-<section class="section shell">
-<div class="section-head">[ 01 / SHORT VERSION ]</div>
-<h2>The short version</h2>
-<div class="pm-body">
-<p>I built a multi-tenant SaaS with an LLM pipeline on my own, for a fixed price: four milestones and 25 working days in the contract. It took 128 calendar days and 829 commits, and it ended with a full handover of code, infrastructure and documentation.</p>
-<p>Writing code was not the bottleneck. A typical change went from plan to commit in under three hours. What took the time was getting each item accepted: a typical scope item was reopened on three separate days spread over 40 calendar days. Most of the overrun traces to decisions on my side: the estimate, the missing definition of done, and verification aimed at the wrong artifact.</p>
-<p>Two months after the project closed, I audited it with the same kind of AI agents that had written the code, and changed how I quote, build and verify.</p>
-</div>
+<section class="block pm-sec">
+  <h2>The short version</h2>
+  <p class="prose">I built a multi-tenant SaaS with an LLM pipeline on my own, for a fixed price: four milestones and 25 working days in the contract. It took 128 calendar days and 829 commits, and it ended with a full handover of code, infrastructure and documentation.</p>
+  <p class="prose">Writing code was not the bottleneck. A typical change went from plan to commit in under three hours. What took the time was getting each item accepted: a typical scope item was reopened on three separate days spread over 40 calendar days. Most of the overrun traces to decisions on my side: the estimate, the missing definition of done, and verification aimed at the wrong artifact.</p>
+  <p class="prose">Two months after the project closed, I audited it with the same kind of AI agents that had written the code, and changed how I quote, build and verify.</p>
 </section>
-<section class="section shell">
-<div class="section-head">[ 02 / METHOD ]</div>
-<h2>How the audit worked</h2>
-<div class="pm-body">
-<p>I treated the project as a dataset rather than a memory.</p>
-<ol><li><strong>One timeline.</strong> Git history (829 commits across all branches and worktrees), the project chat, 262 voice messages (433 minutes), 2,271 planning and evidence documents and the scope board were merged into one timeline of 8,563 events. All voice messages were transcribed, 237 of them locally with whisper.cpp (large-v3-turbo). Secrets were redacted on import.</li><li><strong>Commits mapped to scope.</strong> An agent mapped every commit to one of the 131 signed scope items and recorded a confidence level for each mapping: 384 high, 405 medium, 40 low.</li><li><strong>Every day classified.</strong> Four agents split each of the 128 calendar days into seven buckets. They worked from one written rulebook and recorded the evidence for every day.</li><li><strong>FACT or INFERENCE.</strong> Every claim in the full report is labelled FACT, with a cited source, or INFERENCE, my reading of the facts. Agent output was spot-checked against the primary sources before any number was used.</li><li><strong>A second, engineering pass.</strong> A later pass re-read every discovery document by content instead of matching file names. It overturned one of my own headline findings. I had reported that 69% of discoveries never led to a plan; read by content, only 7.5% were never acted on. The real problem was discoveries that led to work which then had to be redone.</li></ol>
-</div>
+<section class="block pm-sec">
+  <h2>How the audit worked</h2>
+  <p class="prose">I treated the project as a dataset rather than a memory.</p>
+  <ol class="steps">
+    <li><h3>One timeline</h3><p>Git history (829 commits across all branches and worktrees), the project chat, 262 voice messages (433 minutes), 2,271 planning and evidence documents and the scope board were merged into one timeline of 8,563 events. All voice messages were transcribed, 237 of them locally with whisper.cpp (large-v3-turbo). Secrets were redacted on import.</p></li>
+    <li><h3>Commits mapped to scope</h3><p>An agent mapped every commit to one of the 131 signed scope items and recorded a confidence level for each mapping: 384 high, 405 medium, 40 low.</p></li>
+    <li><h3>Every day classified</h3><p>Four agents split each of the 128 calendar days into seven buckets. They worked from one written rulebook and recorded the evidence for every day.</p></li>
+    <li><h3>FACT or INFERENCE</h3><p>Every claim in the full report is labelled FACT, with a cited source, or INFERENCE, my reading of the facts. Agent output was spot-checked against the primary sources before any number was used.</p></li>
+    <li><h3>A second, engineering pass</h3><p>A later pass re-read every discovery document by content instead of matching file names. It overturned one of my own headline findings. I had reported that 69% of discoveries never led to a plan; read by content, only 7.5% were never acted on. The real problem was discoveries that led to work which then had to be redone.</p></li>
+  </ol>
 </section>
-<section class="section shell">
-<div class="section-head">[ 03 / CALENDAR ]</div>
-<h2>Where the 128 days went</h2>
-<div class="pm-body">
-<div class="pm-table-wrap"><table class="pm-table"><thead><tr><th scope="col">Bucket</th><th scope="col" class="num">Days</th><th scope="col" class="num">Share</th></tr></thead><tbody><tr><td>In-scope development, including about 3 days of handover</td><td class="num">44.9</td><td class="num">35%</td></tr><tr><td>Rework after feedback</td><td class="num">24.8</td><td class="num">19%</td></tr><tr><td>Scope change and unpaid extras</td><td class="num">21.8</td><td class="num">17%</td></tr><tr><td>Non-working days</td><td class="num">22.1</td><td class="num">17%</td></tr><tr><td>Pre-contract negotiation</td><td class="num">8.0</td><td class="num">6%</td></tr><tr><td>Blocked by external services or AI-tool limits</td><td class="num">3.7</td><td class="num">3%</td></tr><tr><td>Waiting, with work stopped</td><td class="num">2.7</td><td class="num">2%</td></tr></tbody></table></div>
-<figure class="pm-fig"><div class="pm-scroll"><img src="assets/postmortem/day_buckets_per_week.png" width="1680" height="736" alt="Where each calendar day went, by week" loading="lazy" decoding="async"/></div><figcaption>Where each calendar day went, by week</figcaption></figure>
-<p>In-scope development and rework alone came to 62–70 days, 2.5–2.8 times the plan, before any scope change is counted. Work stopped while waiting on someone else for less than three days in total.</p>
-<figure class="pm-fig"><div class="pm-scroll"><img src="assets/postmortem/commits_per_week.png" width="1600" height="672" alt="Commits per week by type" loading="lazy" decoding="async"/></div><figcaption>Commits per week by type</figcaption></figure>
-<p>Speed was never the constraint:</p>
-<div class="pm-table-wrap"><table class="pm-table"><thead><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead><tbody><tr><td>Plan → commit, median</td><td>2.8 h</td></tr><tr><td>Request → first related commit, median (high-confidence matches)</td><td>16.9 h</td></tr><tr><td>Fix commits</td><td>33% of 829</td></tr><tr><td>Edits to code files that touched a file changed in the previous 7 days</td><td>66%</td></tr><tr><td>Commits per scope item, median</td><td>5, on 3 separate days, over 40 calendar days</td></tr></tbody></table></div>
-<figure class="pm-fig"><div class="pm-scroll"><img src="assets/postmortem/rework_share_per_week.png" width="1600" height="640" alt="Rework share per week" loading="lazy" decoding="async"/></div><figcaption>Rework share per week</figcaption></figure>
-</div>
+<section class="block pm-sec">
+  <h2>Where the 128 days went</h2>
+  <div class="bar" role="img" aria-label="In-scope development, including about 3 days of handover 44.9, Rework after feedback 24.8, Scope change and unpaid extras 21.8, Non-working days 22.1, Pre-contract negotiation 8.0, Blocked by external services or AI-tool limits 3.7, Waiting, with work stopped 2.7"><span class="c-dev" style="width:35.08%"></span><span class="c-rework" style="width:19.38%"></span><span class="c-scope" style="width:17.03%"></span><span class="c-off" style="width:17.27%"></span><span class="c-neg" style="width:6.25%"></span><span class="c-block" style="width:2.89%"></span><span class="c-wait" style="width:2.11%"></span></div>
+  <ul class="legend"><li><span class="sw c-dev"></span><span>In-scope development, including about 3 days of handover</span><span class="v">44.9 d · 35%</span></li><li><span class="sw c-rework"></span><span>Rework after feedback</span><span class="v">24.8 d · 19%</span></li><li><span class="sw c-scope"></span><span>Scope change and unpaid extras</span><span class="v">21.8 d · 17%</span></li><li><span class="sw c-off"></span><span>Non-working days</span><span class="v">22.1 d · 17%</span></li><li><span class="sw c-neg"></span><span>Pre-contract negotiation</span><span class="v">8.0 d · 6%</span></li><li><span class="sw c-block"></span><span>Blocked by external services or AI-tool limits</span><span class="v">3.7 d · 3%</span></li><li><span class="sw c-wait"></span><span>Waiting, with work stopped</span><span class="v">2.7 d · 2%</span></li></ul>
+  <figure class="pm-fig"><div class="dg-wrap"><img src="assets/postmortem/day_buckets_per_week.png" width="1680" height="736" alt="Where each calendar day went, by week" loading="lazy" decoding="async"/></div><figcaption>Where each calendar day went, by week</figcaption></figure>
+  <p class="prose">In-scope development and rework alone came to 62–70 days, 2.5–2.8 times the plan, before any scope change is counted. Work stopped while waiting on someone else for less than three days in total.</p>
+  <figure class="pm-fig"><div class="dg-wrap"><img src="assets/postmortem/commits_per_week.png" width="1600" height="672" alt="Commits per week by type" loading="lazy" decoding="async"/></div><figcaption>Commits per week by type</figcaption></figure>
+  <p class="prose">Speed was never the constraint:</p>
+  <div class="stats"><div class="stat"><span class="num">2.8 h</span><span class="lbl">Plan → commit, median</span></div><div class="stat"><span class="num">16.9 h</span><span class="lbl">Request → first related commit, median (high-confidence matches)</span></div><div class="stat"><span class="num">33%</span><span class="lbl">Fix commits, of 829</span></div><div class="stat"><span class="num">66%</span><span class="lbl">Edits to code files that touched a file changed in the previous 7 days</span></div><div class="stat"><span class="num">5</span><span class="lbl">Commits per scope item, median, on 3 separate days, over 40 calendar days</span></div></div>
+  <figure class="pm-fig"><div class="dg-wrap"><img src="assets/postmortem/rework_share_per_week.png" width="1600" height="640" alt="Rework share per week" loading="lazy" decoding="async"/></div><figcaption>Rework share per week</figcaption></figure>
 </section>
-<section class="section shell">
-<div class="section-head">[ 04 / MY SIDE ]</div>
-<h2>What went wrong on my side</h2>
-<div class="pm-body">
-<p><strong>The estimate was not an estimate.</strong> On the day I agreed to the terms, my own morning count for the full scope was about 33 working days. The 25 days in the contract were the upper ends of ranges I had first sized for a smaller scope. The scope stayed and the days did not. A bottom-up estimate over the consolidated scope, made afterwards at my measured throughput, gives 67–77 active days.</p>
-<p><strong>There was no definition of done.</strong> The contract listed what to build, not how both sides would verify it: which data, which threshold, who checks, by when. I wrote automated tests from the first week, but nobody agreed that they were the acceptance procedure. The first written acceptance criteria for the main milestone arrived 48 days after its deadline.</p>
-<p><strong>I verified the wrong artifact.</strong> The final milestone package reported 23 PASS, 0 FAIL and 2 NOT RUN, with 340 tests and an evidence archive. The same evening, the client's own end-to-end check of the generated output found a regression. My checks proved the tests and the reports. They did not prove the thing the client actually consumes.</p>
-<p><strong>Accepted work had no protection.</strong> About 810 commits went straight to <code>main</code>. An already accepted milestone absorbed 128 more commits on 36 active days.</p>
-<p><strong>Scope grew without paperwork.</strong> 56 of the 94 tracked items were not in the signed scope, and none of them went through a written change request. A quarter of all commits (207 of 829) went to work outside the signed scope, part of it volunteered by me as free extras.</p>
-<p><strong>I started the next milestone before the current one was accepted.</strong> Every hour spent there pushed the overdue milestone further out.</p>
-<p><strong>Business rules were never written down.</strong> One pricing rule went through seven implementations in 41 days, because every restatement in chat became new control flow. A signed one-table policy (event, cost, when it applies, refund rule) would have turned most of that into configuration.</p>
-<p><strong>I gave too many dates.</strong> I set many short deadlines and announced slips after they had passed. Predictability mattered more than the size of the delay.</p>
-<p><strong>I ran out of tooling.</strong> My AI coding-tool subscriptions hit their limits at least eight times, once for three days.</p>
-<p>In the last three weeks the repository gained 703 documents against 46 commits: about fifteen documents of proof for every commit of change.</p>
-</div>
+<section class="block pm-sec">
+  <h2>What went wrong on my side</h2>
+  <div class="decisions"><div class="decision"><h4>The estimate was not an estimate</h4><p>On the day I agreed to the terms, my own morning count for the full scope was about 33 working days. The 25 days in the contract were the upper ends of ranges I had first sized for a smaller scope. The scope stayed and the days did not. A bottom-up estimate over the consolidated scope, made afterwards at my measured throughput, gives 67–77 active days.</p></div><div class="decision"><h4>There was no definition of done</h4><p>The contract listed what to build, not how both sides would verify it: which data, which threshold, who checks, by when. I wrote automated tests from the first week, but nobody agreed that they were the acceptance procedure. The first written acceptance criteria for the main milestone arrived 48 days after its deadline.</p></div><div class="decision"><h4>I verified the wrong artifact</h4><p>The final milestone package reported 23 PASS, 0 FAIL and 2 NOT RUN, with 340 tests and an evidence archive. The same evening, the client's own end-to-end check of the generated output found a regression. My checks proved the tests and the reports. They did not prove the thing the client actually consumes.</p></div><div class="decision"><h4>Accepted work had no protection</h4><p>About 810 commits went straight to <code>main</code>. An already accepted milestone absorbed 128 more commits on 36 active days.</p></div><div class="decision"><h4>Scope grew without paperwork</h4><p>56 of the 94 tracked items were not in the signed scope, and none of them went through a written change request. A quarter of all commits (207 of 829) went to work outside the signed scope, part of it volunteered by me as free extras.</p></div><div class="decision"><h4>I started the next milestone before the current one was accepted</h4><p>Every hour spent there pushed the overdue milestone further out.</p></div><div class="decision"><h4>Business rules were never written down</h4><p>One pricing rule went through seven implementations in 41 days, because every restatement in chat became new control flow. A signed one-table policy (event, cost, when it applies, refund rule) would have turned most of that into configuration.</p></div><div class="decision"><h4>I gave too many dates</h4><p>I set many short deadlines and announced slips after they had passed. Predictability mattered more than the size of the delay.</p></div><div class="decision"><h4>I ran out of tooling</h4><p>My AI coding-tool subscriptions hit their limits at least eight times, once for three days.</p></div></div>
+  <p class="prose">In the last three weeks the repository gained 703 documents against 46 commits: about fifteen documents of proof for every commit of change.</p>
 </section>
-<section class="section shell">
-<div class="section-head">[ 05 / WHAT CHANGED ]</div>
-<h2>What I do now</h2>
-<div class="pm-body">
-<p><strong>Before quoting</strong>, a short paid discovery that produces:</p>
-<ul><li>the scope as a numbered item list, each item with Given/When/Then acceptance criteria and an effort in days, plus an explicit list of what v1 is not;</li><li>a golden data set of 30–50 of the client's real inputs with expected outputs, so quality is accepted against data and a threshold instead of an impression;</li><li>a one-page decision record for every business rule, with worked examples;</li><li>access to every external account before the milestone clock starts.</li></ul>
-<p><strong>Estimation.</strong> Bottom-up per item: LLM and search items ×1.4 or more, the rest ×1.2, plus 15% for integration and acceptance proof. I price from accepted items per week (10–12), not from how fast code can be generated, and I never lower a price without removing items.</p>
-<p><strong>Milestones.</strong> Each one has a numbered acceptance list, a golden set and a staging environment. An accepted milestone is frozen with a tag and branch protection. No work starts on the next milestone until the current one is accepted in writing.</p>
-<p><strong>Change control.</strong> Every request gets an ID, an estimate, a price and a written yes before work starts. Free changes are logged too, at zero, and capped at 5% of the budget.</p>
-<p><strong>Verification.</strong> Before I say "ready", I run the end-to-end acceptance list on the client's real data myself and attach the result. The check targets the artifact the client consumes, not the test report.</p>
-<p><strong>Dates.</strong> One date at a time. If it is going to slip, I say so before it passes and give the new date.</p>
-<p><strong>Capacity and security.</strong> AI-tool capacity is a project cost, bought before a crunch. Secrets move only through an agreed secure channel.</p>
-<div class="pm-table-wrap"><table class="pm-table stack"><thead><tr><th scope="col">Horizon</th><th scope="col">Target</th><th scope="col">Early warning</th></tr></thead><tbody><tr><td data-label="Horizon">Day</td><td data-label="Target">2–3 items passing acceptance on staging; fix share at most 25% of commits</td><td data-label="Early warning">More than 6 commits on one file in a day; a third "ready" on the same item</td></tr><tr><td data-label="Horizon">Week</td><td data-label="Target">10–12 items accepted at the demo; at most 1 day lost to tool limits; change requests priced within 24 h</td><td data-label="Early warning">Fewer than 6 items accepted; any date missed twice</td></tr><tr><td data-label="Horizon">Month</td><td data-label="Target">One milestone of about 40 items accepted and paid; at most 15% of effort unpriced</td><td data-label="Early warning">Unsigned scope documents piling up; quotes taken from an old version of the scope</td></tr></tbody></table></div>
-<p class="small pm-source">Source: a private audit of my own work history (unified timeline, git metrics, per-day classification). Client communications, contract terms and product details are not reproduced here.</p>
-</div>
+<section class="block pm-sec">
+  <h2>What I do now</h2>
+  <p class="prose"><strong>Before quoting</strong>, a short paid discovery that produces:</p>
+  <ul class="pm-list"><li>the scope as a numbered item list, each item with Given/When/Then acceptance criteria and an effort in days, plus an explicit list of what v1 is not;</li><li>a golden data set of 30–50 of the client's real inputs with expected outputs, so quality is accepted against data and a threshold instead of an impression;</li><li>a one-page decision record for every business rule, with worked examples;</li><li>access to every external account before the milestone clock starts.</li></ul>
+  <dl class="stack pm-practices"><dt>Estimation</dt><dd>Bottom-up per item: LLM and search items ×1.4 or more, the rest ×1.2, plus 15% for integration and acceptance proof. I price from accepted items per week (10–12), not from how fast code can be generated, and I never lower a price without removing items.</dd><dt>Milestones</dt><dd>Each one has a numbered acceptance list, a golden set and a staging environment. An accepted milestone is frozen with a tag and branch protection. No work starts on the next milestone until the current one is accepted in writing.</dd><dt>Change control</dt><dd>Every request gets an ID, an estimate, a price and a written yes before work starts. Free changes are logged too, at zero, and capped at 5% of the budget.</dd><dt>Verification</dt><dd>Before I say "ready", I run the end-to-end acceptance list on the client's real data myself and attach the result. The check targets the artifact the client consumes, not the test report.</dd><dt>Dates</dt><dd>One date at a time. If it is going to slip, I say so before it passes and give the new date.</dd><dt>Capacity and security</dt><dd>AI-tool capacity is a project cost, bought before a crunch. Secrets move only through an agreed secure channel.</dd></dl>
+  <div class="decisions pm-horizons"><div class="decision"><h4>Day</h4><p class="subhead">Target</p><p>2–3 items passing acceptance on staging; fix share at most 25% of commits</p><p class="subhead">Early warning</p><p>More than 6 commits on one file in a day; a third "ready" on the same item</p></div><div class="decision"><h4>Week</h4><p class="subhead">Target</p><p>10–12 items accepted at the demo; at most 1 day lost to tool limits; change requests priced within 24 h</p><p class="subhead">Early warning</p><p>Fewer than 6 items accepted; any date missed twice</p></div><div class="decision"><h4>Month</h4><p class="subhead">Target</p><p>One milestone of about 40 items accepted and paid; at most 15% of effort unpriced</p><p class="subhead">Early warning</p><p>Unsigned scope documents piling up; quotes taken from an old version of the scope</p></div></div>
+  <p class="note">Source: a private audit of my own work history (unified timeline, git metrics, per-day classification). Client communications, contract terms and product details are not reproduced here.</p>
 </section>
 </article>
 <article class="pm l-uk" lang="uk">
-<section class="mast">
-<div class="shell">
-<div class="eyebrow">[ ІНЖЕНЕРІЯ / АУДИТ / 2026 ]</div>
-<h1>128 днів замість 25: аудит власного проєкту, зробленого з AI</h1>
-<p class="lede">Комерційний проєкт під NDA, 2026 рік. Клієнт, продукт, його дані та всі комерційні умови не розкриваються. Усе, що нижче, описує мій власний процес і виміряне за моєю власною історією роботи.</p>
-<div class="pm-meta"><span>СТЕК</span><p>Python 3.11, FastAPI, SQLAlchemy 2 (async), Alembic, PostgreSQL 16 з pgvector, Redis 7. Docker Compose для локального середовища; у продакшені — Linux VPS із трьома сервісами systemd.</p></div>
-<div class="actions"><a class="btn secondary" href="engineering.html">← ІНЖЕНЕРНІ КЕЙСИ</a></div>
-</div>
+<section class="hero">
+  <p class="kicker">Інженерія · аудит · 2026</p>
+  <h1>128 днів замість 25: аудит власного проєкту, зробленого з AI</h1>
+  <p class="prose">Комерційний проєкт під NDA, 2026 рік. Клієнт, продукт, його дані та всі комерційні умови не розкриваються. Усе, що нижче, описує мій власний процес і виміряне за моєю власною історією роботи.</p>
+  <dl class="meta"><dt>Стек</dt><dd>Python 3.11, FastAPI, SQLAlchemy 2 (async), Alembic, PostgreSQL 16 з pgvector, Redis 7. Docker Compose для локального середовища; у продакшені — Linux VPS із трьома сервісами systemd.</dd></dl>
+  <div class="actions"><a class="btn" href="engineering.html">← Інженерні кейси</a></div>
 </section>
-<section class="section shell">
-<div class="section-head">[ 01 / КОРОТКО ]</div>
-<h2>Коротко</h2>
-<div class="pm-body">
-<p>Я сам зробив мультитенантний SaaS з LLM-конвеєром за фіксовану ціну: чотири етапи та 25 робочих днів за договором. Пішло 128 календарних днів і 829 комітів, а завершилося все повною передачею коду, інфраструктури та документації.</p>
-<p>Вузьким місцем було не написання коду. Типова зміна проходила шлях від плану до коміту менш ніж за три години. Час ішов на те, щоб кожен пункт прийняли: типовий пункт обсягу відкривали знову у три різні дні, розтягнуті на 40 календарних днів. Більша частина перевитрати зводиться до рішень на моєму боці: до оцінки, до відсутності визначення готовності та до перевірки не того артефакту.</p>
-<p>Через два місяці після закриття проєкту я провів його аудит за допомогою тих самих AI-агентів, які писали код, і змінив те, як оцінюю, роблю та перевіряю роботу.</p>
-</div>
+<section class="block pm-sec">
+  <h2>Коротко</h2>
+  <p class="prose">Я сам зробив мультитенантний SaaS з LLM-конвеєром за фіксовану ціну: чотири етапи та 25 робочих днів за договором. Пішло 128 календарних днів і 829 комітів, а завершилося все повною передачею коду, інфраструктури та документації.</p>
+  <p class="prose">Вузьким місцем було не написання коду. Типова зміна проходила шлях від плану до коміту менш ніж за три години. Час ішов на те, щоб кожен пункт прийняли: типовий пункт обсягу відкривали знову у три різні дні, розтягнуті на 40 календарних днів. Більша частина перевитрати зводиться до рішень на моєму боці: до оцінки, до відсутності визначення готовності та до перевірки не того артефакту.</p>
+  <p class="prose">Через два місяці після закриття проєкту я провів його аудит за допомогою тих самих AI-агентів, які писали код, і змінив те, як оцінюю, роблю та перевіряю роботу.</p>
 </section>
-<section class="section shell">
-<div class="section-head">[ 02 / МЕТОД ]</div>
-<h2>Як був влаштований аудит</h2>
-<div class="pm-body">
-<p>Я працював із проєктом як із набором даних, а не як зі спогадами.</p>
-<ol><li><strong>Одна хронологія.</strong> Історію git (829 комітів у всіх гілках і worktree), чат проєкту, 262 голосові повідомлення (433 хвилини), 2 271 документ планування та доказів і дошку обсягу робіт зведено в одну хронологію з 8 563 подій. Усі голосові розшифровано, 237 із них — локально через whisper.cpp (large-v3-turbo). Секрети під час імпорту вичищалися.</li><li><strong>Коміти прив'язано до обсягу.</strong> Агент зіставив кожен коміт з одним зі 131 пункту підписаного обсягу та записав упевненість кожної прив'язки: 384 високої, 405 середньої, 40 низької.</li><li><strong>Кожен день класифіковано.</strong> Чотири агенти розклали кожен зі 128 календарних днів на сім категорій. Вони працювали за одним письмовим зведенням правил і для кожного дня записували докази.</li><li><strong>FACT або INFERENCE.</strong> Кожне твердження в повному звіті позначено як FACT, з посиланням на джерело, або як INFERENCE, тобто моя інтерпретація фактів. Результати агентів вибірково звіряли з першоджерелами, перш ніж будь-яке число йшло в роботу.</li><li><strong>Другий, інженерний прохід.</strong> Пізніше я перечитав кожен discovery-документ за змістом, а не за збігом імен файлів. Це спростувало одну з моїх же головних знахідок. Я писав, що 69% досліджень так і не привели до плану; при читанні за змістом без продовження лишилися тільки 7,5%. Справжньою проблемою були дослідження, які вели до роботи, а її потім доводилося переробляти.</li></ol>
-</div>
+<section class="block pm-sec">
+  <h2>Як був влаштований аудит</h2>
+  <p class="prose">Я працював із проєктом як із набором даних, а не як зі спогадами.</p>
+  <ol class="steps">
+    <li><h3>Одна хронологія</h3><p>Історію git (829 комітів у всіх гілках і worktree), чат проєкту, 262 голосові повідомлення (433 хвилини), 2 271 документ планування та доказів і дошку обсягу робіт зведено в одну хронологію з 8 563 подій. Усі голосові розшифровано, 237 із них — локально через whisper.cpp (large-v3-turbo). Секрети під час імпорту вичищалися.</p></li>
+    <li><h3>Коміти прив'язано до обсягу</h3><p>Агент зіставив кожен коміт з одним зі 131 пункту підписаного обсягу та записав упевненість кожної прив'язки: 384 високої, 405 середньої, 40 низької.</p></li>
+    <li><h3>Кожен день класифіковано</h3><p>Чотири агенти розклали кожен зі 128 календарних днів на сім категорій. Вони працювали за одним письмовим зведенням правил і для кожного дня записували докази.</p></li>
+    <li><h3>FACT або INFERENCE</h3><p>Кожне твердження в повному звіті позначено як FACT, з посиланням на джерело, або як INFERENCE, тобто моя інтерпретація фактів. Результати агентів вибірково звіряли з першоджерелами, перш ніж будь-яке число йшло в роботу.</p></li>
+    <li><h3>Другий, інженерний прохід</h3><p>Пізніше я перечитав кожен discovery-документ за змістом, а не за збігом імен файлів. Це спростувало одну з моїх же головних знахідок. Я писав, що 69% досліджень так і не привели до плану; при читанні за змістом без продовження лишилися тільки 7,5%. Справжньою проблемою були дослідження, які вели до роботи, а її потім доводилося переробляти.</p></li>
+  </ol>
 </section>
-<section class="section shell">
-<div class="section-head">[ 03 / КАЛЕНДАР ]</div>
-<h2>Куди пішли 128 днів</h2>
-<div class="pm-body">
-<div class="pm-table-wrap"><table class="pm-table"><thead><tr><th scope="col">Категорія</th><th scope="col" class="num">Днів</th><th scope="col" class="num">Частка</th></tr></thead><tbody><tr><td>Розробка в межах обсягу, включно з приблизно 3 днями на передачу</td><td class="num">44,9</td><td class="num">35%</td></tr><tr><td>Переробки після зворотного зв'язку</td><td class="num">24,8</td><td class="num">19%</td></tr><tr><td>Зміни обсягу та безкоштовні доопрацювання</td><td class="num">21,8</td><td class="num">17%</td></tr><tr><td>Неробочі дні</td><td class="num">22,1</td><td class="num">17%</td></tr><tr><td>Переговори до договору</td><td class="num">8,0</td><td class="num">6%</td></tr><tr><td>Блокування зовнішніми сервісами або лімітами AI-інструментів</td><td class="num">3,7</td><td class="num">3%</td></tr><tr><td>Очікування із зупинкою роботи</td><td class="num">2,7</td><td class="num">2%</td></tr></tbody></table></div>
-<figure class="pm-fig"><div class="pm-scroll"><img src="assets/postmortem/day_buckets_per_week.png" width="1680" height="736" alt="Куди йшов кожен календарний день, по тижнях" loading="lazy" decoding="async"/></div><figcaption>Куди йшов кожен календарний день, по тижнях</figcaption></figure>
-<p>Розробка в межах обсягу та переробки разом забрали 62–70 днів, у 2,5–2,8 раза більше за план, ще до врахування будь-яких змін обсягу. Робота стояла в очікуванні когось іншого загалом менш ніж три дні.</p>
-<figure class="pm-fig"><div class="pm-scroll"><img src="assets/postmortem/commits_per_week.png" width="1600" height="672" alt="Коміти по тижнях і типах" loading="lazy" decoding="async"/></div><figcaption>Коміти по тижнях і типах</figcaption></figure>
-<p>Швидкість жодного разу не була обмеженням:</p>
-<div class="pm-table-wrap"><table class="pm-table"><thead><tr><th scope="col">Показник</th><th scope="col">Значення</th></tr></thead><tbody><tr><td>План → коміт, медіана</td><td>2,8 год</td></tr><tr><td>Запит → перший пов'язаний коміт, медіана (прив'язки з високою впевненістю)</td><td>16,9 год</td></tr><tr><td>Коміти-виправлення</td><td>33% з 829</td></tr><tr><td>Правки файлів коду, що зачепили файл, змінений за попередні 7 днів</td><td>66%</td></tr><tr><td>Комітів на пункт обсягу, медіана</td><td>5, у 3 різні дні, протягом 40 календарних днів</td></tr></tbody></table></div>
-<figure class="pm-fig"><div class="pm-scroll"><img src="assets/postmortem/rework_share_per_week.png" width="1600" height="640" alt="Частка переробок по тижнях" loading="lazy" decoding="async"/></div><figcaption>Частка переробок по тижнях</figcaption></figure>
-</div>
+<section class="block pm-sec">
+  <h2>Куди пішли 128 днів</h2>
+  <div class="bar" role="img" aria-label="Розробка в межах обсягу, включно з приблизно 3 днями на передачу 44,9, Переробки після зворотного зв&#x27;язку 24,8, Зміни обсягу та безкоштовні доопрацювання 21,8, Неробочі дні 22,1, Переговори до договору 8,0, Блокування зовнішніми сервісами або лімітами AI-інструментів 3,7, Очікування із зупинкою роботи 2,7"><span class="c-dev" style="width:35.08%"></span><span class="c-rework" style="width:19.38%"></span><span class="c-scope" style="width:17.03%"></span><span class="c-off" style="width:17.27%"></span><span class="c-neg" style="width:6.25%"></span><span class="c-block" style="width:2.89%"></span><span class="c-wait" style="width:2.11%"></span></div>
+  <ul class="legend"><li><span class="sw c-dev"></span><span>Розробка в межах обсягу, включно з приблизно 3 днями на передачу</span><span class="v">44,9 дн · 35%</span></li><li><span class="sw c-rework"></span><span>Переробки після зворотного зв'язку</span><span class="v">24,8 дн · 19%</span></li><li><span class="sw c-scope"></span><span>Зміни обсягу та безкоштовні доопрацювання</span><span class="v">21,8 дн · 17%</span></li><li><span class="sw c-off"></span><span>Неробочі дні</span><span class="v">22,1 дн · 17%</span></li><li><span class="sw c-neg"></span><span>Переговори до договору</span><span class="v">8,0 дн · 6%</span></li><li><span class="sw c-block"></span><span>Блокування зовнішніми сервісами або лімітами AI-інструментів</span><span class="v">3,7 дн · 3%</span></li><li><span class="sw c-wait"></span><span>Очікування із зупинкою роботи</span><span class="v">2,7 дн · 2%</span></li></ul>
+  <figure class="pm-fig"><div class="dg-wrap"><img src="assets/postmortem/day_buckets_per_week.png" width="1680" height="736" alt="Куди йшов кожен календарний день, по тижнях" loading="lazy" decoding="async"/></div><figcaption>Куди йшов кожен календарний день, по тижнях</figcaption></figure>
+  <p class="prose">Розробка в межах обсягу та переробки разом забрали 62–70 днів, у 2,5–2,8 раза більше за план, ще до врахування будь-яких змін обсягу. Робота стояла в очікуванні когось іншого загалом менш ніж три дні.</p>
+  <figure class="pm-fig"><div class="dg-wrap"><img src="assets/postmortem/commits_per_week.png" width="1600" height="672" alt="Коміти по тижнях і типах" loading="lazy" decoding="async"/></div><figcaption>Коміти по тижнях і типах</figcaption></figure>
+  <p class="prose">Швидкість жодного разу не була обмеженням:</p>
+  <div class="stats"><div class="stat"><span class="num">2,8 год</span><span class="lbl">План → коміт, медіана</span></div><div class="stat"><span class="num">16,9 год</span><span class="lbl">Запит → перший пов'язаний коміт, медіана (прив'язки з високою впевненістю)</span></div><div class="stat"><span class="num">33%</span><span class="lbl">Коміти-виправлення, з 829</span></div><div class="stat"><span class="num">66%</span><span class="lbl">Правки файлів коду, що зачепили файл, змінений за попередні 7 днів</span></div><div class="stat"><span class="num">5</span><span class="lbl">Комітів на пункт обсягу, медіана, у 3 різні дні, протягом 40 календарних днів</span></div></div>
+  <figure class="pm-fig"><div class="dg-wrap"><img src="assets/postmortem/rework_share_per_week.png" width="1600" height="640" alt="Частка переробок по тижнях" loading="lazy" decoding="async"/></div><figcaption>Частка переробок по тижнях</figcaption></figure>
 </section>
-<section class="section shell">
-<div class="section-head">[ 04 / МІЙ БІК ]</div>
-<h2>Що пішло не так на моєму боці</h2>
-<div class="pm-body">
-<p><strong>Оцінка не була оцінкою.</strong> Того дня, коли я погодився на умови, мій власний ранковий підрахунок за повним обсягом давав близько 33 робочих днів. 25 днів у договорі були верхніми межами діапазонів, які я спершу прикидав для меншого обсягу. Обсяг лишився повним, а дні так і лишилися від меншого. Оцінка знизу вгору за зведеним обсягом, зроблена заднім числом за моєю виміряною продуктивністю, дає 67–77 активних днів.</p>
-<p><strong>Не було визначення готовності.</strong> У договорі було перелічено, що зробити, але не те, як обидві сторони це перевірятимуть: на яких даних, з яким порогом, хто перевіряє і до якого строку. Автотести я писав із першого тижня, але ніхто не домовився, що приймання проходить саме за ними. Перші письмові критерії приймання головного етапу з'явилися через 48 днів після його дедлайну.</p>
-<p><strong>Я перевіряв не той артефакт.</strong> Фінальний пакет етапу показував 23 PASS, 0 FAIL і 2 NOT RUN, 340 тестів та архів доказів. Того ж вечора власна наскрізна перевірка клієнта знайшла регресію в згенерованому результаті. Мої перевірки доводили тести та звіти. Вони не доводили того, чим клієнт насправді користується.</p>
-<p><strong>Прийнята робота нічим не була захищена.</strong> Близько 810 комітів пішли просто в <code>main</code>. Уже прийнятий етап увібрав ще 128 комітів за 36 активних днів.</p>
-<p><strong>Обсяг ріс без паперів.</strong> 56 із 94 відстежуваних пунктів не входили до підписаного обсягу, і жоден не пройшов через письмовий запит на зміну. Чверть усіх комітів (207 з 829) пішла на роботу поза підписаним обсягом, частину її я сам запропонував як безкоштовні доопрацювання.</p>
-<p><strong>Я почав наступний етап, не здавши поточний.</strong> Кожна година, витрачена там, відсувала прострочений етап ще далі.</p>
-<p><strong>Бізнес-правила так і не записали.</strong> Одне правило тарифікації пройшло через сім реалізацій за 41 день, бо кожне нове формулювання в чаті перетворювалося на нову гілку логіки. Підписана політика в одну таблицю (подія, вартість, коли застосовується, правило повернення) перетворила б більшу частину цього на конфігурацію.</p>
-<p><strong>Я називав забагато дат.</strong> Я ставив багато коротких строків і повідомляв про зсуви вже після того, як строки минали. Передбачуваність важила більше, ніж розмір затримки.</p>
-<p><strong>У мене закінчувалися інструменти.</strong> Підписки на AI-інструменти для коду впиралися в ліміти щонайменше вісім разів, один раз на три дні.</p>
-<p>За останні три тижні в репозиторії з'явилося 703 документи проти 46 комітів: приблизно п'ятнадцять документів доказів на кожен коміт змін.</p>
-</div>
+<section class="block pm-sec">
+  <h2>Що пішло не так на моєму боці</h2>
+  <div class="decisions"><div class="decision"><h4>Оцінка не була оцінкою</h4><p>Того дня, коли я погодився на умови, мій власний ранковий підрахунок за повним обсягом давав близько 33 робочих днів. 25 днів у договорі були верхніми межами діапазонів, які я спершу прикидав для меншого обсягу. Обсяг лишився повним, а дні так і лишилися від меншого. Оцінка знизу вгору за зведеним обсягом, зроблена заднім числом за моєю виміряною продуктивністю, дає 67–77 активних днів.</p></div><div class="decision"><h4>Не було визначення готовності</h4><p>У договорі було перелічено, що зробити, але не те, як обидві сторони це перевірятимуть: на яких даних, з яким порогом, хто перевіряє і до якого строку. Автотести я писав із першого тижня, але ніхто не домовився, що приймання проходить саме за ними. Перші письмові критерії приймання головного етапу з'явилися через 48 днів після його дедлайну.</p></div><div class="decision"><h4>Я перевіряв не той артефакт</h4><p>Фінальний пакет етапу показував 23 PASS, 0 FAIL і 2 NOT RUN, 340 тестів та архів доказів. Того ж вечора власна наскрізна перевірка клієнта знайшла регресію в згенерованому результаті. Мої перевірки доводили тести та звіти. Вони не доводили того, чим клієнт насправді користується.</p></div><div class="decision"><h4>Прийнята робота нічим не була захищена</h4><p>Близько 810 комітів пішли просто в <code>main</code>. Уже прийнятий етап увібрав ще 128 комітів за 36 активних днів.</p></div><div class="decision"><h4>Обсяг ріс без паперів</h4><p>56 із 94 відстежуваних пунктів не входили до підписаного обсягу, і жоден не пройшов через письмовий запит на зміну. Чверть усіх комітів (207 з 829) пішла на роботу поза підписаним обсягом, частину її я сам запропонував як безкоштовні доопрацювання.</p></div><div class="decision"><h4>Я почав наступний етап, не здавши поточний</h4><p>Кожна година, витрачена там, відсувала прострочений етап ще далі.</p></div><div class="decision"><h4>Бізнес-правила так і не записали</h4><p>Одне правило тарифікації пройшло через сім реалізацій за 41 день, бо кожне нове формулювання в чаті перетворювалося на нову гілку логіки. Підписана політика в одну таблицю (подія, вартість, коли застосовується, правило повернення) перетворила б більшу частину цього на конфігурацію.</p></div><div class="decision"><h4>Я називав забагато дат</h4><p>Я ставив багато коротких строків і повідомляв про зсуви вже після того, як строки минали. Передбачуваність важила більше, ніж розмір затримки.</p></div><div class="decision"><h4>У мене закінчувалися інструменти</h4><p>Підписки на AI-інструменти для коду впиралися в ліміти щонайменше вісім разів, один раз на три дні.</p></div></div>
+  <p class="prose">За останні три тижні в репозиторії з'явилося 703 документи проти 46 комітів: приблизно п'ятнадцять документів доказів на кожен коміт змін.</p>
 </section>
-<section class="section shell">
-<div class="section-head">[ 05 / ЩО ЗМІНИЛОСЯ ]</div>
-<h2>Що я роблю тепер</h2>
-<div class="pm-body">
-<p><strong>До оцінки</strong> — коротке платне дослідження, результатом якого будуть:</p>
-<ul><li>обсяг у вигляді нумерованого списку пунктів, у кожного критерії приймання у форматі Given/When/Then і трудомісткість у днях, плюс явний список того, чого у v1 не буде;</li><li>еталонний набір із 30–50 реальних вхідних даних клієнта з очікуваними результатами, щоб якість приймали за даними та порогом, а не за враженням;</li><li>односторінковий запис рішення для кожного бізнес-правила, з розібраними прикладами;</li><li>доступ до всіх зовнішніх акаунтів до того, як піде час етапу.</li></ul>
-<p><strong>Оцінка.</strong> Знизу вгору за кожним пунктом: пункти з LLM і пошуком ×1,4 і більше, решта ×1,2, плюс 15% на інтеграцію та доказ приймання. Ціну я рахую від кількості прийнятих пунктів на тиждень (10–12), а не від того, як швидко можна згенерувати код, і ніколи не знижую її, не прибравши пунктів.</p>
-<p><strong>Етапи.</strong> Кожен має нумерований список приймання, еталонний набір і staging-середовище. Прийнятий етап заморожується тегом і захистом гілки. Робота над наступним етапом не починається, доки поточний не прийнято письмово.</p>
-<p><strong>Керування змінами.</strong> Кожен запит отримує ID, оцінку, ціну та письмове «так» до початку роботи. Безкоштовні зміни теж фіксуються, за нульовою ціною, і обмежені 5% бюджету.</p>
-<p><strong>Перевірка.</strong> Перш ніж сказати «готово», я сам проганяю наскрізний список приймання на реальних даних клієнта й додаю результат. Перевіряється артефакт, яким користується клієнт, а не звіт про тести.</p>
-<p><strong>Дати.</strong> Одна дата за раз. Якщо вона зсувається, я кажу про це до того, як вона минула, і одразу називаю нову.</p>
-<p><strong>Потужності та безпека.</strong> Ліміти AI-інструментів — стаття витрат проєкту, і їх купують до авралу. Секрети передаються лише погодженим захищеним каналом.</p>
-<div class="pm-table-wrap"><table class="pm-table stack"><thead><tr><th scope="col">Горизонт</th><th scope="col">Ціль</th><th scope="col">Ранній сигнал</th></tr></thead><tbody><tr><td data-label="Горизонт">День</td><td data-label="Ціль">2–3 пункти проходять приймання на staging; виправлення — не більше 25% комітів</td><td data-label="Ранній сигнал">Більше 6 комітів в один файл за день; третє «готово» щодо того самого пункту</td></tr><tr><td data-label="Горизонт">Тиждень</td><td data-label="Ціль">10–12 пунктів прийнято на демо; не більше 1 дня втрат через ліміти; запити на зміни оцінено протягом 24 год</td><td data-label="Ранній сигнал">Прийнято менше 6 пунктів; будь-яку дату зірвано двічі</td></tr><tr><td data-label="Горизонт">Місяць</td><td data-label="Ціль">Прийнято й оплачено один етап приблизно з 40 пунктів; не більше 15% зусиль без ціни</td><td data-label="Ранній сигнал">Накопичуються непідписані документи обсягу; оцінки беруться зі старої версії обсягу</td></tr></tbody></table></div>
-<p class="small pm-source">Джерело: закритий аудит моєї власної історії роботи (єдина хронологія, метрики git, класифікація за днями). Листування з клієнтом, умови договору та деталі продукту тут не відтворюються.</p>
-</div>
+<section class="block pm-sec">
+  <h2>Що я роблю тепер</h2>
+  <p class="prose"><strong>До оцінки</strong> — коротке платне дослідження, результатом якого будуть:</p>
+  <ul class="pm-list"><li>обсяг у вигляді нумерованого списку пунктів, у кожного критерії приймання у форматі Given/When/Then і трудомісткість у днях, плюс явний список того, чого у v1 не буде;</li><li>еталонний набір із 30–50 реальних вхідних даних клієнта з очікуваними результатами, щоб якість приймали за даними та порогом, а не за враженням;</li><li>односторінковий запис рішення для кожного бізнес-правила, з розібраними прикладами;</li><li>доступ до всіх зовнішніх акаунтів до того, як піде час етапу.</li></ul>
+  <dl class="stack pm-practices"><dt>Оцінка</dt><dd>Знизу вгору за кожним пунктом: пункти з LLM і пошуком ×1,4 і більше, решта ×1,2, плюс 15% на інтеграцію та доказ приймання. Ціну я рахую від кількості прийнятих пунктів на тиждень (10–12), а не від того, як швидко можна згенерувати код, і ніколи не знижую її, не прибравши пунктів.</dd><dt>Етапи</dt><dd>Кожен має нумерований список приймання, еталонний набір і staging-середовище. Прийнятий етап заморожується тегом і захистом гілки. Робота над наступним етапом не починається, доки поточний не прийнято письмово.</dd><dt>Керування змінами</dt><dd>Кожен запит отримує ID, оцінку, ціну та письмове «так» до початку роботи. Безкоштовні зміни теж фіксуються, за нульовою ціною, і обмежені 5% бюджету.</dd><dt>Перевірка</dt><dd>Перш ніж сказати «готово», я сам проганяю наскрізний список приймання на реальних даних клієнта й додаю результат. Перевіряється артефакт, яким користується клієнт, а не звіт про тести.</dd><dt>Дати</dt><dd>Одна дата за раз. Якщо вона зсувається, я кажу про це до того, як вона минула, і одразу називаю нову.</dd><dt>Потужності та безпека</dt><dd>Ліміти AI-інструментів — стаття витрат проєкту, і їх купують до авралу. Секрети передаються лише погодженим захищеним каналом.</dd></dl>
+  <div class="decisions pm-horizons"><div class="decision"><h4>День</h4><p class="subhead">Ціль</p><p>2–3 пункти проходять приймання на staging; виправлення — не більше 25% комітів</p><p class="subhead">Ранній сигнал</p><p>Більше 6 комітів в один файл за день; третє «готово» щодо того самого пункту</p></div><div class="decision"><h4>Тиждень</h4><p class="subhead">Ціль</p><p>10–12 пунктів прийнято на демо; не більше 1 дня втрат через ліміти; запити на зміни оцінено протягом 24 год</p><p class="subhead">Ранній сигнал</p><p>Прийнято менше 6 пунктів; будь-яку дату зірвано двічі</p></div><div class="decision"><h4>Місяць</h4><p class="subhead">Ціль</p><p>Прийнято й оплачено один етап приблизно з 40 пунктів; не більше 15% зусиль без ціни</p><p class="subhead">Ранній сигнал</p><p>Накопичуються непідписані документи обсягу; оцінки беруться зі старої версії обсягу</p></div></div>
+  <p class="note">Джерело: закритий аудит моєї власної історії роботи (єдина хронологія, метрики git, класифікація за днями). Листування з клієнтом, умови договору та деталі продукту тут не відтворюються.</p>
 </section>
 </article>
 <article class="pm l-ru" lang="ru">
-<section class="mast">
-<div class="shell">
-<div class="eyebrow">[ ИНЖЕНЕРИЯ / АУДИТ / 2026 ]</div>
-<h1>128 дней вместо 25: аудит собственного проекта, сделанного с ИИ</h1>
-<p class="lede">Коммерческий проект под NDA, 2026 год. Клиент, продукт, его данные и все коммерческие условия не раскрываются. Всё, что ниже, описывает мой собственный процесс и измерено по моей собственной истории работы.</p>
-<div class="pm-meta"><span>СТЕК</span><p>Python 3.11, FastAPI, SQLAlchemy 2 (async), Alembic, PostgreSQL 16 с pgvector, Redis 7. Docker Compose для локальной среды; в продакшене — Linux VPS с тремя сервисами systemd.</p></div>
-<div class="actions"><a class="btn secondary" href="engineering.html">← ИНЖЕНЕРНЫЕ КЕЙСЫ</a></div>
-</div>
+<section class="hero">
+  <p class="kicker">Инженерия · аудит · 2026</p>
+  <h1>128 дней вместо 25: аудит собственного проекта, сделанного с ИИ</h1>
+  <p class="prose">Коммерческий проект под NDA, 2026 год. Клиент, продукт, его данные и все коммерческие условия не раскрываются. Всё, что ниже, описывает мой собственный процесс и измерено по моей собственной истории работы.</p>
+  <dl class="meta"><dt>Стек</dt><dd>Python 3.11, FastAPI, SQLAlchemy 2 (async), Alembic, PostgreSQL 16 с pgvector, Redis 7. Docker Compose для локальной среды; в продакшене — Linux VPS с тремя сервисами systemd.</dd></dl>
+  <div class="actions"><a class="btn" href="engineering.html">← Инженерные кейсы</a></div>
 </section>
-<section class="section shell">
-<div class="section-head">[ 01 / КОРОТКО ]</div>
-<h2>Коротко</h2>
-<div class="pm-body">
-<p>Я в одиночку сделал мультитенантный SaaS с LLM-конвейером за фиксированную цену: четыре этапа и 25 рабочих дней по договору. Ушло 128 календарных дней и 829 коммитов, а закончилось всё полной передачей кода, инфраструктуры и документации.</p>
-<p>Узким местом было не написание кода. Типичное изменение проходило путь от плана до коммита меньше чем за три часа. Время уходило на то, чтобы каждый пункт приняли: типичный пункт объёма открывали заново в три разных дня, растянутых на 40 календарных дней. Большая часть перерасхода сводится к решениям на моей стороне: к оценке, к отсутствию определения готовности и к проверке не того артефакта.</p>
-<p>Через два месяца после закрытия проекта я провёл его аудит с помощью тех же ИИ-агентов, которые писали код, и изменил то, как оцениваю, делаю и проверяю работу.</p>
-</div>
+<section class="block pm-sec">
+  <h2>Коротко</h2>
+  <p class="prose">Я в одиночку сделал мультитенантный SaaS с LLM-конвейером за фиксированную цену: четыре этапа и 25 рабочих дней по договору. Ушло 128 календарных дней и 829 коммитов, а закончилось всё полной передачей кода, инфраструктуры и документации.</p>
+  <p class="prose">Узким местом было не написание кода. Типичное изменение проходило путь от плана до коммита меньше чем за три часа. Время уходило на то, чтобы каждый пункт приняли: типичный пункт объёма открывали заново в три разных дня, растянутых на 40 календарных дней. Большая часть перерасхода сводится к решениям на моей стороне: к оценке, к отсутствию определения готовности и к проверке не того артефакта.</p>
+  <p class="prose">Через два месяца после закрытия проекта я провёл его аудит с помощью тех же ИИ-агентов, которые писали код, и изменил то, как оцениваю, делаю и проверяю работу.</p>
 </section>
-<section class="section shell">
-<div class="section-head">[ 02 / МЕТОД ]</div>
-<h2>Как был устроен аудит</h2>
-<div class="pm-body">
-<p>Я работал с проектом как с набором данных, а не как с воспоминаниями.</p>
-<ol><li><strong>Одна хронология.</strong> История git (829 коммитов по всем веткам и worktree), чат проекта, 262 голосовых сообщения (433 минуты), 2 271 документ планирования и доказательств и доска объёма работ сведены в одну хронологию из 8 563 событий. Все голосовые расшифрованы, 237 из них — локально через whisper.cpp (large-v3-turbo). Секреты при импорте вычищались.</li><li><strong>Коммиты привязаны к объёму.</strong> Агент сопоставил каждый коммит с одним из 131 пункта подписанного объёма и записал уверенность каждой привязки: 384 высокой, 405 средней, 40 низкой.</li><li><strong>Каждый день классифицирован.</strong> Четыре агента разложили каждый из 128 календарных дней на семь категорий. Они работали по одному письменному своду правил и для каждого дня записывали доказательства.</li><li><strong>FACT или INFERENCE.</strong> Каждое утверждение в полном отчёте помечено как FACT, со ссылкой на источник, или как INFERENCE, то есть моя интерпретация фактов. Результаты агентов выборочно сверялись с первоисточниками, прежде чем любое число шло в дело.</li><li><strong>Второй, инженерный проход.</strong> Позже я перечитал каждый discovery-документ по содержанию, а не по совпадению имён файлов. Это опровергло одну из моих же главных находок. Я писал, что 69% исследований так и не привели к плану; при чтении по содержанию без продолжения остались только 7,5%. Настоящей проблемой были исследования, которые вели к работе, а её потом приходилось переделывать.</li></ol>
-</div>
+<section class="block pm-sec">
+  <h2>Как был устроен аудит</h2>
+  <p class="prose">Я работал с проектом как с набором данных, а не как с воспоминаниями.</p>
+  <ol class="steps">
+    <li><h3>Одна хронология</h3><p>История git (829 коммитов по всем веткам и worktree), чат проекта, 262 голосовых сообщения (433 минуты), 2 271 документ планирования и доказательств и доска объёма работ сведены в одну хронологию из 8 563 событий. Все голосовые расшифрованы, 237 из них — локально через whisper.cpp (large-v3-turbo). Секреты при импорте вычищались.</p></li>
+    <li><h3>Коммиты привязаны к объёму</h3><p>Агент сопоставил каждый коммит с одним из 131 пункта подписанного объёма и записал уверенность каждой привязки: 384 высокой, 405 средней, 40 низкой.</p></li>
+    <li><h3>Каждый день классифицирован</h3><p>Четыре агента разложили каждый из 128 календарных дней на семь категорий. Они работали по одному письменному своду правил и для каждого дня записывали доказательства.</p></li>
+    <li><h3>FACT или INFERENCE</h3><p>Каждое утверждение в полном отчёте помечено как FACT, со ссылкой на источник, или как INFERENCE, то есть моя интерпретация фактов. Результаты агентов выборочно сверялись с первоисточниками, прежде чем любое число шло в дело.</p></li>
+    <li><h3>Второй, инженерный проход</h3><p>Позже я перечитал каждый discovery-документ по содержанию, а не по совпадению имён файлов. Это опровергло одну из моих же главных находок. Я писал, что 69% исследований так и не привели к плану; при чтении по содержанию без продолжения остались только 7,5%. Настоящей проблемой были исследования, которые вели к работе, а её потом приходилось переделывать.</p></li>
+  </ol>
 </section>
-<section class="section shell">
-<div class="section-head">[ 03 / КАЛЕНДАРЬ ]</div>
-<h2>Куда ушли 128 дней</h2>
-<div class="pm-body">
-<div class="pm-table-wrap"><table class="pm-table"><thead><tr><th scope="col">Категория</th><th scope="col" class="num">Дней</th><th scope="col" class="num">Доля</th></tr></thead><tbody><tr><td>Разработка в рамках объёма, включая около 3 дней на передачу</td><td class="num">44,9</td><td class="num">35%</td></tr><tr><td>Переделки после обратной связи</td><td class="num">24,8</td><td class="num">19%</td></tr><tr><td>Изменения объёма и бесплатные доработки</td><td class="num">21,8</td><td class="num">17%</td></tr><tr><td>Нерабочие дни</td><td class="num">22,1</td><td class="num">17%</td></tr><tr><td>Переговоры до договора</td><td class="num">8,0</td><td class="num">6%</td></tr><tr><td>Блокировки внешними сервисами или лимитами ИИ-инструментов</td><td class="num">3,7</td><td class="num">3%</td></tr><tr><td>Ожидание с остановкой работы</td><td class="num">2,7</td><td class="num">2%</td></tr></tbody></table></div>
-<figure class="pm-fig"><div class="pm-scroll"><img src="assets/postmortem/day_buckets_per_week.png" width="1680" height="736" alt="Куда уходил каждый календарный день, по неделям" loading="lazy" decoding="async"/></div><figcaption>Куда уходил каждый календарный день, по неделям</figcaption></figure>
-<p>Разработка в рамках объёма и переделки вместе заняли 62–70 дней, в 2,5–2,8 раза больше плана, ещё до учёта любых изменений объёма. Работа стояла в ожидании кого-то другого в сумме меньше трёх дней.</p>
-<figure class="pm-fig"><div class="pm-scroll"><img src="assets/postmortem/commits_per_week.png" width="1600" height="672" alt="Коммиты по неделям и типам" loading="lazy" decoding="async"/></div><figcaption>Коммиты по неделям и типам</figcaption></figure>
-<p>Скорость ни разу не была ограничением:</p>
-<div class="pm-table-wrap"><table class="pm-table"><thead><tr><th scope="col">Показатель</th><th scope="col">Значение</th></tr></thead><tbody><tr><td>План → коммит, медиана</td><td>2,8 ч</td></tr><tr><td>Запрос → первый связанный коммит, медиана (привязки с высокой уверенностью)</td><td>16,9 ч</td></tr><tr><td>Коммиты-исправления</td><td>33% из 829</td></tr><tr><td>Правки файлов кода, задевшие файл, изменённый за предыдущие 7 дней</td><td>66%</td></tr><tr><td>Коммитов на пункт объёма, медиана</td><td>5, в 3 разных дня, на протяжении 40 календарных дней</td></tr></tbody></table></div>
-<figure class="pm-fig"><div class="pm-scroll"><img src="assets/postmortem/rework_share_per_week.png" width="1600" height="640" alt="Доля переделок по неделям" loading="lazy" decoding="async"/></div><figcaption>Доля переделок по неделям</figcaption></figure>
-</div>
+<section class="block pm-sec">
+  <h2>Куда ушли 128 дней</h2>
+  <div class="bar" role="img" aria-label="Разработка в рамках объёма, включая около 3 дней на передачу 44,9, Переделки после обратной связи 24,8, Изменения объёма и бесплатные доработки 21,8, Нерабочие дни 22,1, Переговоры до договора 8,0, Блокировки внешними сервисами или лимитами ИИ-инструментов 3,7, Ожидание с остановкой работы 2,7"><span class="c-dev" style="width:35.08%"></span><span class="c-rework" style="width:19.38%"></span><span class="c-scope" style="width:17.03%"></span><span class="c-off" style="width:17.27%"></span><span class="c-neg" style="width:6.25%"></span><span class="c-block" style="width:2.89%"></span><span class="c-wait" style="width:2.11%"></span></div>
+  <ul class="legend"><li><span class="sw c-dev"></span><span>Разработка в рамках объёма, включая около 3 дней на передачу</span><span class="v">44,9 дн. · 35%</span></li><li><span class="sw c-rework"></span><span>Переделки после обратной связи</span><span class="v">24,8 дн. · 19%</span></li><li><span class="sw c-scope"></span><span>Изменения объёма и бесплатные доработки</span><span class="v">21,8 дн. · 17%</span></li><li><span class="sw c-off"></span><span>Нерабочие дни</span><span class="v">22,1 дн. · 17%</span></li><li><span class="sw c-neg"></span><span>Переговоры до договора</span><span class="v">8,0 дн. · 6%</span></li><li><span class="sw c-block"></span><span>Блокировки внешними сервисами или лимитами ИИ-инструментов</span><span class="v">3,7 дн. · 3%</span></li><li><span class="sw c-wait"></span><span>Ожидание с остановкой работы</span><span class="v">2,7 дн. · 2%</span></li></ul>
+  <figure class="pm-fig"><div class="dg-wrap"><img src="assets/postmortem/day_buckets_per_week.png" width="1680" height="736" alt="Куда уходил каждый календарный день, по неделям" loading="lazy" decoding="async"/></div><figcaption>Куда уходил каждый календарный день, по неделям</figcaption></figure>
+  <p class="prose">Разработка в рамках объёма и переделки вместе заняли 62–70 дней, в 2,5–2,8 раза больше плана, ещё до учёта любых изменений объёма. Работа стояла в ожидании кого-то другого в сумме меньше трёх дней.</p>
+  <figure class="pm-fig"><div class="dg-wrap"><img src="assets/postmortem/commits_per_week.png" width="1600" height="672" alt="Коммиты по неделям и типам" loading="lazy" decoding="async"/></div><figcaption>Коммиты по неделям и типам</figcaption></figure>
+  <p class="prose">Скорость ни разу не была ограничением:</p>
+  <div class="stats"><div class="stat"><span class="num">2,8 ч</span><span class="lbl">План → коммит, медиана</span></div><div class="stat"><span class="num">16,9 ч</span><span class="lbl">Запрос → первый связанный коммит, медиана (привязки с высокой уверенностью)</span></div><div class="stat"><span class="num">33%</span><span class="lbl">Коммиты-исправления, из 829</span></div><div class="stat"><span class="num">66%</span><span class="lbl">Правки файлов кода, задевшие файл, изменённый за предыдущие 7 дней</span></div><div class="stat"><span class="num">5</span><span class="lbl">Коммитов на пункт объёма, медиана, в 3 разных дня, на протяжении 40 календарных дней</span></div></div>
+  <figure class="pm-fig"><div class="dg-wrap"><img src="assets/postmortem/rework_share_per_week.png" width="1600" height="640" alt="Доля переделок по неделям" loading="lazy" decoding="async"/></div><figcaption>Доля переделок по неделям</figcaption></figure>
 </section>
-<section class="section shell">
-<div class="section-head">[ 04 / МОЯ СТОРОНА ]</div>
-<h2>Что пошло не так на моей стороне</h2>
-<div class="pm-body">
-<p><strong>Оценка не была оценкой.</strong> В день, когда я согласился на условия, мой собственный утренний подсчёт по полному объёму давал около 33 рабочих дней. 25 дней в договоре были верхними границами диапазонов, которые я сначала прикидывал для меньшего объёма. Объём остался полным, а дни так и остались от меньшего. Оценка снизу вверх по сведённому объёму, сделанная задним числом по моей измеренной производительности, даёт 67–77 активных дней.</p>
-<p><strong>Не было определения готовности.</strong> В договоре было перечислено, что сделать, но не то, как обе стороны будут это проверять: на каких данных, с каким порогом, кто проверяет и к какому сроку. Автотесты я писал с первой недели, но никто не договорился, что приёмка проходит именно по ним. Первые письменные критерии приёмки главного этапа появились через 48 дней после его дедлайна.</p>
-<p><strong>Я проверял не тот артефакт.</strong> Финальный пакет этапа показывал 23 PASS, 0 FAIL и 2 NOT RUN, 340 тестов и архив доказательств. В тот же вечер собственная сквозная проверка клиента нашла регрессию в сгенерированном результате. Мои проверки доказывали тесты и отчёты. Они не доказывали то, чем клиент на самом деле пользуется.</p>
-<p><strong>Принятая работа ничем не была защищена.</strong> Около 810 коммитов ушли прямо в <code>main</code>. Уже принятый этап впитал ещё 128 коммитов за 36 активных дней.</p>
-<p><strong>Объём рос без бумаг.</strong> 56 из 94 отслеживаемых пунктов не входили в подписанный объём, и ни один не прошёл через письменный запрос на изменение. Четверть всех коммитов (207 из 829) ушла на работу вне подписанного объёма, часть её я сам предложил как бесплатные доработки.</p>
-<p><strong>Я начал следующий этап, не сдав текущий.</strong> Каждый час, потраченный там, отодвигал просроченный этап ещё дальше.</p>
-<p><strong>Бизнес-правила так и не записали.</strong> Одно правило тарификации прошло через семь реализаций за 41 день, потому что каждая новая формулировка в чате превращалась в новую ветку логики. Подписанная политика в одну таблицу (событие, стоимость, когда применяется, правило возврата) превратила бы большую часть этого в конфигурацию.</p>
-<p><strong>Я называл слишком много дат.</strong> Я ставил много коротких сроков и сообщал о сдвигах уже после того, как сроки проходили. Предсказуемость значила больше, чем размер задержки.</p>
-<p><strong>У меня кончались инструменты.</strong> Подписки на ИИ-инструменты для кода упирались в лимиты как минимум восемь раз, один раз на три дня.</p>
-<p>За последние три недели в репозитории появилось 703 документа против 46 коммитов: примерно пятнадцать документов доказательств на каждый коммит изменений.</p>
-</div>
+<section class="block pm-sec">
+  <h2>Что пошло не так на моей стороне</h2>
+  <div class="decisions"><div class="decision"><h4>Оценка не была оценкой</h4><p>В день, когда я согласился на условия, мой собственный утренний подсчёт по полному объёму давал около 33 рабочих дней. 25 дней в договоре были верхними границами диапазонов, которые я сначала прикидывал для меньшего объёма. Объём остался полным, а дни так и остались от меньшего. Оценка снизу вверх по сведённому объёму, сделанная задним числом по моей измеренной производительности, даёт 67–77 активных дней.</p></div><div class="decision"><h4>Не было определения готовности</h4><p>В договоре было перечислено, что сделать, но не то, как обе стороны будут это проверять: на каких данных, с каким порогом, кто проверяет и к какому сроку. Автотесты я писал с первой недели, но никто не договорился, что приёмка проходит именно по ним. Первые письменные критерии приёмки главного этапа появились через 48 дней после его дедлайна.</p></div><div class="decision"><h4>Я проверял не тот артефакт</h4><p>Финальный пакет этапа показывал 23 PASS, 0 FAIL и 2 NOT RUN, 340 тестов и архив доказательств. В тот же вечер собственная сквозная проверка клиента нашла регрессию в сгенерированном результате. Мои проверки доказывали тесты и отчёты. Они не доказывали то, чем клиент на самом деле пользуется.</p></div><div class="decision"><h4>Принятая работа ничем не была защищена</h4><p>Около 810 коммитов ушли прямо в <code>main</code>. Уже принятый этап впитал ещё 128 коммитов за 36 активных дней.</p></div><div class="decision"><h4>Объём рос без бумаг</h4><p>56 из 94 отслеживаемых пунктов не входили в подписанный объём, и ни один не прошёл через письменный запрос на изменение. Четверть всех коммитов (207 из 829) ушла на работу вне подписанного объёма, часть её я сам предложил как бесплатные доработки.</p></div><div class="decision"><h4>Я начал следующий этап, не сдав текущий</h4><p>Каждый час, потраченный там, отодвигал просроченный этап ещё дальше.</p></div><div class="decision"><h4>Бизнес-правила так и не записали</h4><p>Одно правило тарификации прошло через семь реализаций за 41 день, потому что каждая новая формулировка в чате превращалась в новую ветку логики. Подписанная политика в одну таблицу (событие, стоимость, когда применяется, правило возврата) превратила бы большую часть этого в конфигурацию.</p></div><div class="decision"><h4>Я называл слишком много дат</h4><p>Я ставил много коротких сроков и сообщал о сдвигах уже после того, как сроки проходили. Предсказуемость значила больше, чем размер задержки.</p></div><div class="decision"><h4>У меня кончались инструменты</h4><p>Подписки на ИИ-инструменты для кода упирались в лимиты как минимум восемь раз, один раз на три дня.</p></div></div>
+  <p class="prose">За последние три недели в репозитории появилось 703 документа против 46 коммитов: примерно пятнадцать документов доказательств на каждый коммит изменений.</p>
 </section>
-<section class="section shell">
-<div class="section-head">[ 05 / ЧТО ИЗМЕНИЛОСЬ ]</div>
-<h2>Что я делаю теперь</h2>
-<div class="pm-body">
-<p><strong>До оценки</strong> — короткое платное исследование, результатом которого будут:</p>
-<ul><li>объём в виде нумерованного списка пунктов, у каждого критерии приёмки в формате Given/When/Then и трудоёмкость в днях, плюс явный список того, чего в v1 не будет;</li><li>эталонный набор из 30–50 реальных входных данных клиента с ожидаемыми результатами, чтобы качество принимали по данным и порогу, а не по впечатлению;</li><li>одностраничная запись решения для каждого бизнес-правила, с разобранными примерами;</li><li>доступ ко всем внешним аккаунтам до того, как пойдёт время этапа.</li></ul>
-<p><strong>Оценка.</strong> Снизу вверх по каждому пункту: пункты с LLM и поиском ×1,4 и больше, остальные ×1,2, плюс 15% на интеграцию и доказательство приёмки. Цену я считаю от числа принятых пунктов в неделю (10–12), а не от того, как быстро можно сгенерировать код, и никогда не снижаю её, не убрав пункты.</p>
-<p><strong>Этапы.</strong> У каждого есть нумерованный список приёмки, эталонный набор и staging-среда. Принятый этап замораживается тегом и защитой ветки. Работа над следующим этапом не начинается, пока текущий не принят письменно.</p>
-<p><strong>Управление изменениями.</strong> Каждый запрос получает ID, оценку, цену и письменное «да» до начала работы. Бесплатные изменения тоже фиксируются, по нулевой цене, и ограничены 5% бюджета.</p>
-<p><strong>Проверка.</strong> Прежде чем сказать «готово», я сам прогоняю сквозной список приёмки на реальных данных клиента и прикладываю результат. Проверяется артефакт, которым пользуется клиент, а не отчёт о тестах.</p>
-<p><strong>Даты.</strong> Одна дата за раз. Если она сдвигается, я говорю об этом до того, как она прошла, и сразу называю новую.</p>
-<p><strong>Мощности и безопасность.</strong> Лимиты ИИ-инструментов — статья расходов проекта, и их покупают до аврала. Секреты передаются только по согласованному защищённому каналу.</p>
-<div class="pm-table-wrap"><table class="pm-table stack"><thead><tr><th scope="col">Горизонт</th><th scope="col">Цель</th><th scope="col">Ранний сигнал</th></tr></thead><tbody><tr><td data-label="Горизонт">День</td><td data-label="Цель">2–3 пункта проходят приёмку на staging; исправления — не больше 25% коммитов</td><td data-label="Ранний сигнал">Больше 6 коммитов в один файл за день; третье «готово» по одному и тому же пункту</td></tr><tr><td data-label="Горизонт">Неделя</td><td data-label="Цель">10–12 пунктов приняты на демо; не больше 1 дня потерь из-за лимитов; запросы на изменения оценены в течение 24 ч</td><td data-label="Ранний сигнал">Принято меньше 6 пунктов; любая дата сорвана дважды</td></tr><tr><td data-label="Горизонт">Месяц</td><td data-label="Цель">Принят и оплачен один этап примерно из 40 пунктов; не больше 15% усилий без цены</td><td data-label="Ранний сигнал">Копятся неподписанные документы объёма; оценки берутся из старой версии объёма</td></tr></tbody></table></div>
-<p class="small pm-source">Источник: закрытый аудит моей собственной истории работы (единая хронология, метрики git, классификация по дням). Переписка с клиентом, условия договора и детали продукта здесь не воспроизводятся.</p>
-</div>
+<section class="block pm-sec">
+  <h2>Что я делаю теперь</h2>
+  <p class="prose"><strong>До оценки</strong> — короткое платное исследование, результатом которого будут:</p>
+  <ul class="pm-list"><li>объём в виде нумерованного списка пунктов, у каждого критерии приёмки в формате Given/When/Then и трудоёмкость в днях, плюс явный список того, чего в v1 не будет;</li><li>эталонный набор из 30–50 реальных входных данных клиента с ожидаемыми результатами, чтобы качество принимали по данным и порогу, а не по впечатлению;</li><li>одностраничная запись решения для каждого бизнес-правила, с разобранными примерами;</li><li>доступ ко всем внешним аккаунтам до того, как пойдёт время этапа.</li></ul>
+  <dl class="stack pm-practices"><dt>Оценка</dt><dd>Снизу вверх по каждому пункту: пункты с LLM и поиском ×1,4 и больше, остальные ×1,2, плюс 15% на интеграцию и доказательство приёмки. Цену я считаю от числа принятых пунктов в неделю (10–12), а не от того, как быстро можно сгенерировать код, и никогда не снижаю её, не убрав пункты.</dd><dt>Этапы</dt><dd>У каждого есть нумерованный список приёмки, эталонный набор и staging-среда. Принятый этап замораживается тегом и защитой ветки. Работа над следующим этапом не начинается, пока текущий не принят письменно.</dd><dt>Управление изменениями</dt><dd>Каждый запрос получает ID, оценку, цену и письменное «да» до начала работы. Бесплатные изменения тоже фиксируются, по нулевой цене, и ограничены 5% бюджета.</dd><dt>Проверка</dt><dd>Прежде чем сказать «готово», я сам прогоняю сквозной список приёмки на реальных данных клиента и прикладываю результат. Проверяется артефакт, которым пользуется клиент, а не отчёт о тестах.</dd><dt>Даты</dt><dd>Одна дата за раз. Если она сдвигается, я говорю об этом до того, как она прошла, и сразу называю новую.</dd><dt>Мощности и безопасность</dt><dd>Лимиты ИИ-инструментов — статья расходов проекта, и их покупают до аврала. Секреты передаются только по согласованному защищённому каналу.</dd></dl>
+  <div class="decisions pm-horizons"><div class="decision"><h4>День</h4><p class="subhead">Цель</p><p>2–3 пункта проходят приёмку на staging; исправления — не больше 25% коммитов</p><p class="subhead">Ранний сигнал</p><p>Больше 6 коммитов в один файл за день; третье «готово» по одному и тому же пункту</p></div><div class="decision"><h4>Неделя</h4><p class="subhead">Цель</p><p>10–12 пунктов приняты на демо; не больше 1 дня потерь из-за лимитов; запросы на изменения оценены в течение 24 ч</p><p class="subhead">Ранний сигнал</p><p>Принято меньше 6 пунктов; любая дата сорвана дважды</p></div><div class="decision"><h4>Месяц</h4><p class="subhead">Цель</p><p>Принят и оплачен один этап примерно из 40 пунктов; не больше 15% усилий без цены</p><p class="subhead">Ранний сигнал</p><p>Копятся неподписанные документы объёма; оценки берутся из старой версии объёма</p></div></div>
+  <p class="note">Источник: закрытый аудит моей собственной истории работы (единая хронология, метрики git, классификация по дням). Переписка с клиентом, условия договора и детали продукта здесь не воспроизводятся.</p>
 </section>
 </article>
+<footer>
+  <span>© 2026 Yurii Sachenko</span>
+</footer>
+<div class="footer__legal"><strong data-i18n="legal.label">Legal information</strong><address lang="en">Hughlings OÜ · Estonian registry code 17603435 · Padriku tee 12/3-4, 11912 Tallinn, Estonia</address><p lang="en">Sachenko Labs is a public-facing brand, not the legal entity. Contact: <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>.</p><a href="privacy.html" lang="en">Privacy / site usage</a></div>
 </main>
-<footer class="footer shell" lang="en"><span>YURII SACHENKO — 2026 / INDEPENDENT PRACTICE</span><a href="index.html">RETURN TO ARCHIVE ↗</a></footer><div class="footer__legal shell"><strong data-i18n="legal.label">Legal information</strong><address lang="en" style="font-style:normal">Hughlings OÜ · Estonian registry code 17603435 · Padriku tee 12/3-4, 11912 Tallinn, Estonia</address><p lang="en">Sachenko Labs is a public-facing brand, not the legal entity. Contact: <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>.</p><a href="privacy.html" lang="en">Privacy / site usage</a></div></body></html>
+<script>
+(function () {
+  var lang = document.documentElement.getAttribute('lang');
+  if (lang !== 'uk' && lang !== 'ru') lang = 'en';
+  var links = document.querySelectorAll('[data-lang-link]');
+  for (var i = 0; i < links.length; i++) {
+    if (links[i].getAttribute('data-lang-link') === lang) links[i].setAttribute('aria-current', 'page');
+  }
+})();
+</script>
+</body>
+</html>
