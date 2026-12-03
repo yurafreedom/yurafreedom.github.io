@@ -75,6 +75,8 @@ h1, h2, h3 { text-wrap: balance; margin: 0; letter-spacing: -0.012em; }
 /* hyphenated words in titles stay on one line (the title rules fail a word split across lines) */
 .nw { white-space: nowrap; }
 h1 { font-size: 28px; line-height: 1.12; font-weight: 650; max-width: 24ch; }
+/* Cyrillic line-height floor for Inter Tight sentence case is 1.156 (CLAUDE.md rule 3e); EN keeps 1.12 */
+h1:lang(ru), h1:lang(uk) { line-height: 1.16; }
 h2 { font-size: 24px; line-height: 1.2; font-weight: 650; }
 h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
 p { margin: 0; }

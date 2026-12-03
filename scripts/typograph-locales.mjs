@@ -2,7 +2,7 @@
 //   node scripts/typograph-locales.mjs && node scripts/sync-locales.mjs
 // U+00A0 after short prepositions/conjunctions, before a dash and between a number and its unit;
 // spaced em dash, «ёлочки», one-character ellipsis. U+00A0 is the only non-breaking space used:
-// Oswald, Golos Text and JetBrains Mono lack U+2011, U+202F, U+200A and U+2010.
+// U+2011, U+202F, U+200A and U+2010 stay out of the RU/UK text (tests/typo_checks.py FORBIDDEN).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
