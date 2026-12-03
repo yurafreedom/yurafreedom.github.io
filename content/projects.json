@@ -478,38 +478,6 @@
     ]
   },
   {
-    "id": "vendoru",
-    "title": "Multi-Marketplace Product Data",
-    "eyebrow": "ECOMMERCE AI",
-    "category": "automation",
-    "featured": false,
-    "year": "2026",
-    "stage": "Client work · approval required",
-    "tone": "lime",
-    "glyph": "DATA / FEEDS",
-    "summary": "A modular product-card generation workflow spanning marketplace sources, attribute extraction and export-ready feeds.",
-    "challenge": "Unify product information from inconsistent storefronts and marketplaces.",
-    "approach": [
-      "Built DOM-based extraction adapters and normalization stages.",
-      "Added AI-assisted attribute extraction and marketplace-specific feed logic."
-    ],
-    "outcome": "Project case pending explicit approval of scope, claims and materials.",
-    "stack": [
-      "Python",
-      "Web Parsing",
-      "LLM",
-      "Marketplace Feeds"
-    ],
-    "repos": [],
-    "links": [],
-    "privacy": "No client identity, source URLs or commercial metrics should be exposed.",
-    "gallery": [
-      "Data sources",
-      "Attribute mapping",
-      "Feed delivery"
-    ]
-  },
-  {
     "id": "sendpulse",
     "title": "Telegram → SendPulse",
     "eyebrow": "INTEGRATION SYSTEM",
