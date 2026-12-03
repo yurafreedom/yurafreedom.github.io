@@ -1,0 +1,96 @@
+/* Engineering case studies (engineering.html).
+   One source serves every locale: EN text in .l-en, UK text in .l-uk, chosen by <html lang>
+   (the build sets it per route, i18n.js updates it on a language switch). Other locales show EN.
+   Uses the detail.css tokens. Sizes are px only; floors: body 15 px, small 13 px, labels 12 px. */
+
+html:not([lang="uk"]) .l-uk { display: none !important; }
+html[lang="uk"] .l-en { display: none !important; }
+/* This page is written in EN and UK, so the "narratives are in English" notice is only for the other locales. */
+html[lang="en"] [data-english-content-notice],
+html[lang="uk"] [data-english-content-notice] { display: none !important; }
+
+.eng-note { font-size: 15px; color: var(--muted); max-width: 760px; margin: 22px 0 0; }
+
+/* measured numbers */
+.eng-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; margin: 30px 0; }
+.eng-stat { border: 1px solid var(--line); background: #111018; border-radius: 17px; padding: 22px 24px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.eng-stat .num { font: 750 25px/1.15 var(--display); letter-spacing: -0.04em; color: var(--lime); overflow-wrap: anywhere; }
+.eng-stat .lbl { font-size: 15px; line-height: 1.5; color: #c6c1cc; }
+.eng-stat .src { font: 12px var(--mono); color: var(--muted); letter-spacing: 0.04em; overflow-wrap: anywhere; }
+
+/* index of the cases */
+.eng-index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.eng-index a.tile { display: grid; gap: 10px; align-content: start; transition: border-color 0.2s ease, transform 0.2s ease; }
+.eng-index a.tile:hover, .eng-index a.tile:focus-visible { border-color: var(--pink); transform: translateY(-3px); }
+.eng-index .tile h3, .eng-index .tile p { margin: 0; }
+
+/* role / period / stack / code */
+.eng-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px 24px; margin: 30px 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: 17px; background: #111018; }
+.eng-meta .field { margin: 0; min-width: 0; }
+.eng-meta .field strong { font-size: 15px; font-weight: 500; line-height: 1.55; overflow-wrap: anywhere; }
+.eng-meta .field a { color: var(--lime); text-decoration: underline; }
+.eng-meta .wide { grid-column: span 2; }
+
+/* diagrams: drawn at 760 units, never shown below 874 px wide, so 11.5-unit labels stay at 13 px or more */
+.eng-fig { margin: 34px 0; display: grid; gap: 12px; }
+.eng-fig .dg-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); background: #0e0d14; border-radius: 17px; padding: 18px; }
+.eng-fig svg { display: block; width: 100%; min-width: 874px; max-width: 1040px; margin-inline: auto; height: auto; }
+.eng-fig figcaption { font-size: 15px; color: #c6c1cc; max-width: 850px; }
+.dg text { font-family: 'Space Grotesk', system-ui, sans-serif; }
+.dg .box { fill: #15131c; stroke: #5a5060; stroke-width: 1.25; }
+.dg .grp { fill: none; stroke: #5a5060; stroke-width: 1.25; }
+.dg .acc { fill: rgba(217, 255, 41, 0.07); stroke: var(--lime); stroke-width: 2; }
+.dg .acc-dash { fill: rgba(217, 255, 41, 0.07); stroke: var(--lime); stroke-width: 2; stroke-dasharray: 6 4; }
+.dg .band { fill: #1a1720; stroke: #5a5060; stroke-width: 1.25; }
+.dg .ln { fill: none; stroke: #7b7180; stroke-width: 1.25; }
+.dg .ln-acc { fill: none; stroke: var(--lime); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.dg .ln-acc-solid { fill: none; stroke: var(--lime); stroke-width: 2; }
+.dg .mk { fill: #7b7180; }
+.dg .mk-acc { fill: var(--lime); }
+.dg .t { fill: var(--paper); font-size: 13px; font-weight: 600; }
+.dg .b { fill: #c6c1cc; font-size: 11.5px; }
+.dg .q { fill: var(--muted); font-size: 11.5px; }
+.dg .c { fill: #c6c1cc; font-size: 12px; }
+
+.eng-sub { margin-top: 44px; }
+.eng-sub h3 { font: 720 22px/1.08 var(--display); letter-spacing: -0.045em; margin: 0 0 14px; }
+.eng-files-label { font: 12px var(--mono); letter-spacing: 0.1em; color: var(--pink); margin: 34px 0 0; }
+.eng-files { margin: 12px 0 0; }
+.eng-files span { max-width: 100%; overflow-wrap: anywhere; }
+.section .note { margin-top: 30px; }
+.section .note p { margin: 8px 0 0; color: #d9cedb; }
+
+/* NDA project: where the calendar went */
+.eng-bar { display: flex; height: 22px; border-radius: 7px; overflow: hidden; border: 1px solid var(--line); margin: 22px 0 18px; }
+.eng-bar span { display: block; height: 100%; }
+.eng-legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 36px; }
+.eng-legend li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; font-size: 15px; color: #c6c1cc; }
+.eng-legend .sw { width: 14px; height: 14px; border-radius: 4px; align-self: center; }
+.eng-legend .v { font: 13px var(--mono); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.c-dev { background: var(--lime); }
+.c-rework { background: var(--pink); }
+.c-scope { background: #ff9cde; }
+.c-off { background: #4a424e; }
+.c-neg { background: #6f6572; }
+.c-block { background: #8f8595; }
+.c-wait { background: #b1aab9; }
+
+/* how I work and stack: detail.css .timeline rows */
+.eng-steps .timeline h3 { font: 720 20px/1.15 var(--display); letter-spacing: -0.04em; margin: 0 0 8px; }
+.eng-steps .timeline p { margin: 0; }
+.eng-steps .timeline .small { margin-top: 8px; font-family: var(--mono); }
+
+@media (max-width: 1060px) {
+  .eng-stats, .eng-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eng-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .eng-legend { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .eng-stats, .eng-index, .eng-meta { grid-template-columns: minmax(0, 1fr); }
+  .eng-meta .wide { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eng-index a.tile, .eng-index a.tile:hover, .eng-index a.tile:focus-visible { transition: none; transform: none; }
+}
