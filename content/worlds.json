@@ -1,50 +1,62 @@
 [
   {
     "id": "hughlings",
-    "head": "INDEPENDENT BRAND WORLD",
+    "head": {"en": "INDEPENDENT BRAND WORLD", "ru": "САМОСТОЯТЕЛЬНЫЙ БРЕНД", "uk": "САМОСТІЙНИЙ БРЕНД"},
     "title": "HUGHLINGS.",
-    "meta": "BRAND / WEB / VISION",
+    "meta": {"en": "BRAND / WEB / VISION", "ru": "БРЕНД / САЙТ / ВИДЕНИЕ", "uk": "БРЕНД / САЙТ / БАЧЕННЯ"},
     "url": "/hughlings/",
+    "host": "sachenkolabs.tech/hughlings",
+    "cover": "hughlings",
     "tone": "one"
   },
   {
+    "id": "engineering",
+    "head": {"en": "ENGINEERING CASE STUDIES", "ru": "ИНЖЕНЕРНЫЕ КЕЙСЫ", "uk": "ІНЖЕНЕРНІ КЕЙСИ"},
+    "title": "ENGINEERING.",
+    "meta": {"en": "PYTHON / AI SYSTEMS / AGENTS", "ru": "PYTHON / AI-СИСТЕМЫ / АГЕНТЫ", "uk": "PYTHON / AI-СИСТЕМИ / АГЕНТИ"},
+    "url": "engineering.html",
+    "host": "sachenkolabs.tech/engineering",
+    "cover": "engineering-page",
+    "tone": "two"
+  },
+  {
     "id": "document-studio",
-    "head": "B2B SERVICE POSITIONING",
-    "title": "DOCUMENT AI.",
-    "meta": "SERVICES / AI / AUTOMATION",
+    "head": {"en": "B2B SERVICE LANDING", "ru": "ЛЕНДИНГ B2B-УСЛУГИ", "uk": "ЛЕНДИНГ B2B-ПОСЛУГИ"},
+    "title": "DOCUMENT AI.",
+    "meta": {"en": "SERVICES / AI / AUTOMATION", "ru": "УСЛУГИ / AI / АВТОМАТИЗАЦИЯ", "uk": "ПОСЛУГИ / AI / АВТОМАТИЗАЦІЯ"},
     "url": "https://sachenkolabs.tech/ocr-pipelines/",
+    "host": "sachenkolabs.tech/ocr-pipelines",
+    "cover": "document-studio",
     "tone": "two"
   },
   {
     "id": "bewell",
-    "head": "LIFECYCLE EMAIL CASE",
+    "head": {"en": "LIFECYCLE EMAIL CASE", "ru": "КЕЙС EMAIL-РАССЫЛОК", "uk": "КЕЙС EMAIL-РОЗСИЛОК"},
     "title": "BEWELL ALERT.",
-    "meta": "EMAIL / KLAVIYO / CONTENT",
+    "meta": {"en": "EMAIL / KLAVIYO / CONTENT", "ru": "EMAIL / KLAVIYO / КОНТЕНТ", "uk": "EMAIL / KLAVIYO / КОНТЕНТ"},
     "url": "https://sachenkolabs.tech/BeWell-email-portofolio/index.html",
+    "host": "sachenkolabs.tech/BeWell-email-portofolio",
+    "cover": "bewell",
     "tone": "three"
   },
   {
     "id": "metaleader",
-    "head": "EDUCATION EXPERIENCE",
+    "head": {"en": "EDUCATION EXPERIENCE", "ru": "ОБРАЗОВАТЕЛЬНЫЙ ПРОЕКТ", "uk": "ОСВІТНІЙ ПРОЄКТ"},
     "title": "METALEADER.",
-    "meta": "ACADEMY / PROGRAMS / WEB",
+    "meta": {"en": "ACADEMY / PROGRAMS / WEB", "ru": "ШКОЛА / ПРОГРАММЫ / САЙТ", "uk": "ШКОЛА / ПРОГРАМИ / САЙТ"},
     "url": "https://metaleaderua.weblium.site/",
+    "host": "metaleaderua.weblium.site",
+    "cover": "metaleader",
     "tone": "one"
   },
   {
-    "id": "engineering-portfolio",
-    "head": "FIRST ENGINEERING SITE",
-    "title": "ENGINEERING v1.",
-    "meta": "BACKEND / AI / RECOVERY",
-    "url": "https://sachenkolabs.tech/yurii-engineering-portfolio/",
-    "tone": "two"
-  },
-  {
-    "id": "sachyur",
-    "head": "ARCHIVE / EARLY WORK",
-    "title": "FRONTEND ARCHIVE.",
-    "meta": "FRONTEND / 2019–2020",
-    "url": "https://sachenkolabs.tech/sachyur_portfolio/dist/",
+    "id": "consensu",
+    "head": {"en": "PRODUCT DASHBOARD DEMO", "ru": "ДЕМО ПРОДУКТОВОЙ ПАНЕЛИ", "uk": "ДЕМО ПРОДУКТОВОЇ ПАНЕЛІ"},
+    "title": "CONSENSU.",
+    "meta": {"en": "SAAS / DASHBOARD / UX", "ru": "SAAS / ПАНЕЛЬ / UX", "uk": "SAAS / ПАНЕЛЬ / UX"},
+    "url": "https://sachenkolabs.tech/consensu-dashboard-deploy/index.html",
+    "host": "sachenkolabs.tech/consensu-dashboard-deploy",
+    "cover": "consensu",
     "tone": "three"
   }
 ]

@@ -49,5 +49,7 @@
     "WACHSTUM",
     "BILDUNG"
   ],
-  "contact.bookDirect": "TERMIN BUCHEN ↗"
+  "contact.bookDirect": "TERMIN BUCHEN ↗",
+  "nav.engineering": "ENGINEERING ↗",
+  "nav.buildHtml": "GEMEINSAM GESTALTEN <span>↗</span>"
 }

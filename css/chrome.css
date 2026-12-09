@@ -1,0 +1,54 @@
+/* Shared site chrome: wordmark, language menu, cursor glow. Loaded by every page type. */
+
+/* Wordmark — the YURII. / PORTFOLIO logo of the case pages, now on every page */
+.brand.brand-word,.brand-word{display:inline-block;gap:0;white-space:nowrap;font:800 19px/1 'Syne','Space Grotesk',Arial,sans-serif;letter-spacing:-.04em;color:#f4f3f7;text-decoration:none;text-transform:uppercase}
+.brand-word .brand-dot{color:#d9ff29}
+.brand-word .brand-rest{color:inherit}
+.brand-word .brand-rest{white-space:pre}
+.brand-word:hover,.brand-word:focus-visible{color:#d9ff29}
+.brand-word:hover .brand-dot,.brand-word:focus-visible .brand-dot{color:#f4f3f7}
+.brand-word:focus-visible{outline:2px solid #d9ff29;outline-offset:6px;border-radius:2px}
+
+/* Language menu: a disclosure (details/summary) styled like the header buttons; its items are links to the same page in each language */
+.lang-menu{position:relative;flex:none;font-family:'DM Mono',ui-monospace,monospace}
+.lang-menu>summary{display:flex;align-items:center;gap:12px;box-sizing:border-box;height:46px;padding:0 14px 0 16px;border:1px solid #4b4855;border-radius:3px;background:rgba(8,8,12,.6);color:#f4f3f7;font:500 12px/1 'DM Mono',ui-monospace,monospace;letter-spacing:.08em;cursor:pointer;list-style:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:border-color .2s ease,color .2s ease,background-color .2s ease}
+.lang-menu>summary::-webkit-details-marker,.lang-menu>summary::marker{display:none;content:""}
+.lang-menu>summary:hover,.lang-menu[open]>summary{border-color:#d9ff29;background:#15141b}
+.lang-menu>summary:focus-visible{outline:2px solid #d9ff29;outline-offset:3px}
+.lang-menu__globe{width:15px;height:15px;flex:none;stroke:#8f8b9b;fill:none;stroke-width:1.4;transition:stroke .2s ease}
+.lang-menu__code{min-width:18px}
+.lang-menu__chev{width:12px;height:12px;flex:none;margin-left:2px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.lang-menu>summary:hover .lang-menu__globe,.lang-menu[open] .lang-menu__globe{stroke:#d9ff29}
+.lang-menu[open] .lang-menu__chev{transform:rotate(180deg);color:#d9ff29}
+.lang-menu__list{position:absolute;z-index:130;top:calc(100% + 10px);right:0;width:232px;margin:0;padding:6px;list-style:none;box-sizing:border-box;background:#111015;border:1px solid #2f2c38;border-radius:4px;box-shadow:0 30px 70px -24px rgba(0,0,0,.9),0 0 60px -30px rgba(135,89,242,.5);overflow:hidden}
+.lang-menu__list::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#d9ff29,#3fe0c9 50%,#8759f2)}
+.lang-menu[open] .lang-menu__list{animation:langIn .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes langIn{from{opacity:0;transform:translateY(-6px)}}
+.lang-menu__list li{margin:0}
+.lang-menu__list a{display:flex;align-items:center;gap:14px;padding:11px 12px 10px;border-radius:2px;color:#cfccd6;text-decoration:none;font:400 15px/1.2 'Space Grotesk',Arial,sans-serif;transition:background-color .15s ease,color .15s ease}
+.lang-menu__list a:lang(ru),.lang-menu__list a:lang(uk){font-family:'Inter Tight','Space Grotesk',Arial,sans-serif}
+.lang-menu__list a b{width:22px;flex:none;font:500 11px/1 'DM Mono',ui-monospace,monospace;letter-spacing:.08em;color:#73717e}
+.lang-menu__list a:hover,.lang-menu__list a:focus-visible{background:#1e1c26;color:#f4f3f7;outline:none}
+.lang-menu__list a:hover b,.lang-menu__list a:focus-visible b{color:#d9ff29}
+.lang-menu__list a[aria-current]{color:#d9ff29}
+.lang-menu__list a[aria-current] b{color:#d9ff29}
+.lang-menu__list a[aria-current]::after{content:"";width:6px;height:6px;margin-left:auto;background:#d9ff29}
+[dir="rtl"] .lang-menu__list{right:auto;left:0}
+@media (max-width:580px){.brand.brand-word,.brand-word{font-size:15px}.lang-menu>summary{height:40px}}
+@media (max-width:420px){.lang-menu>summary{gap:8px;padding:0 10px 0 12px}.lang-menu__globe{display:none}}
+@media (max-width:374px){.brand-word .brand-rest{display:none}}
+@media (prefers-reduced-motion:reduce){.lang-menu[open] .lang-menu__list{animation:none}.lang-menu__chev{transition:none}}
+
+/* Cursor glow: soft lime→violet light that follows a fine pointer */
+.cursor-glow{position:fixed;left:0;top:0;z-index:95;width:620px;height:620px;pointer-events:none;opacity:0;transition:opacity .5s ease;mix-blend-mode:screen;will-change:transform;
+  background:radial-gradient(closest-side at 38% 38%,rgba(217,255,41,.55),rgba(217,255,41,.14) 45%,rgba(217,255,41,0) 70%),radial-gradient(closest-side at 50% 50%,rgba(63,224,201,.16),rgba(63,224,201,0) 75%),radial-gradient(closest-side at 62% 62%,rgba(135,89,242,.7),rgba(135,89,242,.2) 50%,rgba(135,89,242,0));filter:blur(28px)}
+.cursor-glow.on{opacity:.42}
+@media (max-width:920px),(hover:none),(prefers-reduced-motion:reduce){.cursor-glow{display:none}}
+
+/* Case and editorial pages on phones: logo and language menu share the first row, the section nav runs below. */
+@media (max-width:550px){
+  .top,.ok .top{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand lang" "nav nav";align-items:center;row-gap:12px;column-gap:12px}
+  .top>.brand{grid-area:brand;justify-self:start}
+  .top>nav{grid-area:nav;min-width:0}
+  .top>.lang-menu{grid-area:lang}
+}

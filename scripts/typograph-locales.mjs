@@ -1,4 +1,4 @@
-// Typography for locales/ru.json and locales/uk.json, without rewording. Idempotent; run it after editing those files:
+// Typography for locales/ru.json, locales/uk.json and their .projects.json case texts, without rewording. Idempotent; run it after editing those files:
 //   node scripts/typograph-locales.mjs && node scripts/sync-locales.mjs
 // U+00A0 after short prepositions/conjunctions, before a dash and between a number and its unit;
 // spaced em dash, «ёлочки», one-character ellipsis. U+00A0 is the only non-breaking space used:
@@ -32,6 +32,14 @@ export function typographValue(value, lang) {
   if (Array.isArray(value)) return value.map(v => typographValue(v, lang));
   return value.split(/(<[^>]*>)/).map(part => part.startsWith('<') ? part : typographText(part, lang)).join('');
 }
+// Case texts (locales/<lang>.projects.json): every string except link targets and media paths.
+const RAW = new Set(['url', 'kind', 'src', 'poster', 'posterFull', 'youtube']);
+function typographDeep(value, lang) {
+  if (typeof value === 'string') return typographValue(value, lang);
+  if (Array.isArray(value)) return value.map(v => typographDeep(v, lang));
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, RAW.has(k) ? v : typographDeep(v, lang)]));
+  return value;
+}
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const lang of ['ru', 'uk']) {
     const file = path.join(root, 'locales', `${lang}.json`);
@@ -39,5 +47,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     for (const key of Object.keys(dict)) dict[key] = typographValue(dict[key], lang);
     fs.writeFileSync(file, JSON.stringify(dict, null, 2) + '\n');
     console.log(`typographed ${file}`);
+    const cases = path.join(root, 'locales', `${lang}.projects.json`);
+    fs.writeFileSync(cases, JSON.stringify(typographDeep(JSON.parse(fs.readFileSync(cases, 'utf8')), lang), null, 2) + '\n');
+    console.log(`typographed ${cases}`);
   }
 }

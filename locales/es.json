@@ -49,5 +49,7 @@
     "CRECIMIENTO",
     "FORMACIÓN"
   ],
-  "contact.bookDirect": "RESERVAR UNA REUNIÓN ↗"
+  "contact.bookDirect": "RESERVAR UNA REUNIÓN ↗",
+  "nav.engineering": "INGENIERÍA ↗",
+  "nav.buildHtml": "CREEMOS ALGO <span>↗</span>"
 }

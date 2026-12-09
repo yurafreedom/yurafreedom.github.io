@@ -1,0 +1,159 @@
+{
+ "segments": [
+  {
+   "en": "Remote NAS discovery and carefully scoped help with DSM, synchronization, family access and backups. An AI-assisted runbook exists; production delivery remains to be verified.",
+   "ru": "Удалённое обследование NAS и аккуратно ограниченная помощь с DSM, синхронизацией, семейным доступом и резервными копиями. Инструкция, подготовленная с помощью AI, есть; реальное внедрение ещё предстоит подтвердить.",
+   "uk": "Віддалене обстеження NAS і акуратно обмежена допомога з DSM, синхронізацією, сімейним доступом і резервними копіями. Інструкція, підготовлена за допомогою ШІ, є; реальне впровадження ще треба підтвердити."
+  },
+  {
+   "en": "Synology NAS — Guided Setup Pilot — Yurii Sachenko",
+   "ru": "Synology NAS — пилот настройки с сопровождением — Юрий Саченко",
+   "uk": "Synology NAS — пілот налаштування із супроводом — Юрій Саченко"
+  },
+  {
+   "en": "[ EMERGING SERVICE / HONEST DISCLOSURE ]",
+   "ru": "[ НОВАЯ УСЛУГА / ЧЕСТНО О СТАТУСЕ ]",
+   "uk": "[ НОВА ПОСЛУГА / ЧЕСНО ПРО СТАТУС ]"
+  },
+  {
+   "en": "SYNOLOGY NAS.<br/><em>GUIDED SETUP.</em>",
+   "ru": "SYNOLOGY NAS.<br/><em>НАСТРОЙКА С СОПРОВОЖДЕНИЕМ.</em>",
+   "uk": "SYNOLOGY NAS.<br/><em>НАЛАШТУВАННЯ ІЗ СУПРОВОДОМ.</em>"
+  },
+  {
+   "en": "[ 01 / PILOT SERVICE ]",
+   "ru": "[ 01 / ПИЛОТНАЯ УСЛУГА ]",
+   "uk": "[ 01 / ПІЛОТНА ПОСЛУГА ]"
+  },
+  {
+   "en": "A secure personal cloud, with careful scope.",
+   "ru": "Безопасное личное облако — с аккуратно очерченными задачами.",
+   "uk": "Безпечна особиста хмара — з акуратно окресленими завданнями."
+  },
+  {
+   "en": "For homeowners and small teams who own a Synology NAS and want help auditing the existing setup: accounts, synchronization, access from phones, photos and backups. I start by understanding what already works. I do not reset storage pools or change firewall rules simply to follow a generic checklist.",
+   "ru": "Для владельцев Synology NAS — домашних пользователей и небольших команд, — которым нужна помощь с проверкой текущей настройки: учётные записи, синхронизация, доступ с телефонов, фото и резервные копии. Я начинаю с того, что разбираюсь, что уже работает. Я не сбрасываю пулы хранения и не меняю правила файрвола только ради типового чек-листа.",
+   "uk": "Для власників Synology NAS — домашніх користувачів і невеликих команд, — яким потрібна допомога з перевіркою поточного налаштування: облікові записи, синхронізація, доступ із телефонів, фото та резервні копії. Я починаю з того, що розбираюся, що вже працює. Я не скидаю пули зберігання й не змінюю правила файрвола лише заради типового чек-листа."
+  },
+  {
+   "en": "EXPERIENCE DISCLOSURE",
+   "ru": "ЧЕСТНО ОБ ОПЫТЕ",
+   "uk": "ЧЕСНО ПРО ДОСВІД"
+  },
+  {
+   "en": "Prepared, not yet a completed client success story",
+   "ru": "Подготовлено, но это ещё не завершённая история успеха клиента",
+   "uk": "Підготовлено, але це ще не завершена історія успіху клієнта"
+  },
+  {
+   "en": "I produced a 15-page remote-setup runbook with AI assistance for a DS925+ engagement, but did not complete a verified end-to-end installation for that customer. This is an emerging, carefully scoped service, not a claim of proven NAS deployments.",
+   "ru": "Для проекта с DS925+ я подготовил с помощью AI 15-страничную инструкцию по удалённой настройке, но подтверждённую установку от начала до конца для этого клиента не завершил. Это новая, аккуратно ограниченная услуга, а не заявление о проверенных внедрениях NAS.",
+   "uk": "Для проєкту з DS925+ я підготував за допомогою ШІ 15-сторінкову інструкцію з віддаленого налаштування, але підтвердженого встановлення від початку до кінця для цього клієнта не завершив. Це нова, акуратно обмежена послуга, а не заява про перевірені впровадження NAS."
+  },
+  {
+   "en": "[ 02 / WHAT CAN BE SCOPED ]",
+   "ru": "[ 02 / ЧТО МОЖНО ВКЛЮЧИТЬ В РАБОТУ ]",
+   "uk": "[ 02 / ЩО МОЖНА ВКЛЮЧИТИ В РОБОТУ ]"
+  },
+  {
+   "en": "01 / AUDIT",
+   "ru": "01 / АУДИТ",
+   "uk": "01 / АУДИТ"
+  },
+  {
+   "en": "Understand the existing NAS",
+   "ru": "Разобраться в текущем NAS",
+   "uk": "Розібратися в поточному NAS"
+  },
+  {
+   "en": "DSM version, RAID/Btrfs state, disk health, existing copies, account permissions, router topology and current cloud connections.",
+   "ru": "Версия DSM, состояние RAID/Btrfs, здоровье дисков, существующие копии, права учётных записей, схема роутера и текущие облачные подключения.",
+   "uk": "Версія DSM, стан RAID/Btrfs, здоров’я дисків, наявні копії, права облікових записів, схема роутера та поточні хмарні підключення."
+  },
+  {
+   "en": "02 / PROTECT",
+   "ru": "02 / ЗАЩИТА",
+   "uk": "02 / ЗАХИСТ"
+  },
+  {
+   "en": "Identity &amp; backup plan",
+   "ru": "Доступы и план резервного копирования",
+   "uk": "Доступи та план резервного копіювання"
+  },
+  {
+   "en": "Admin hardening, 2FA, account permissions, snapshots and documented backup/restore checks, after approval.",
+   "ru": "Усиление защиты администратора, 2FA, права учётных записей, снимки и задокументированные проверки резервного копирования и восстановления — после согласования.",
+   "uk": "Посилення захисту адміністратора, 2FA, права облікових записів, знімки та задокументовані перевірки резервного копіювання й відновлення — після погодження."
+  },
+  {
+   "en": "03 / CONNECT",
+   "ru": "03 / ПОДКЛЮЧЕНИЕ",
+   "uk": "03 / ПІДКЛЮЧЕННЯ"
+  },
+  {
+   "en": "Family file access",
+   "ru": "Семейный доступ к файлам",
+   "uk": "Сімейний доступ до файлів"
+  },
+  {
+   "en": "Synology Drive and Photos configuration, laptops and phones, remote connections with VPN/QuickConnect-first evaluation, and a handover guide.",
+   "ru": "Настройка Synology Drive и Photos, ноутбуков и телефонов, удалённых подключений — в первую очередь с оценкой VPN/QuickConnect, — и инструкция при передаче.",
+   "uk": "Налаштування Synology Drive і Photos, ноутбуків і телефонів, віддалених підключень — насамперед з оцінкою VPN/QuickConnect, — та інструкція під час передавання."
+  },
+  {
+   "en": "[ 03 / SAFE WORK ]",
+   "ru": "[ 03 / БЕЗОПАСНАЯ РАБОТА ]",
+   "uk": "[ 03 / БЕЗПЕЧНА РОБОТА ]"
+  },
+  {
+   "en": "Remote access should not mean unnecessary exposure.",
+   "ru": "Удалённый доступ не должен означать лишнюю уязвимость.",
+   "uk": "Віддалений доступ не має означати зайвої вразливості."
+  },
+  {
+   "en": "Where appropriate, I would prioritize VPN/Tailscale or a suitable vendor-supported remote-connect option rather than publishing DSM administration directly to the Internet. Any firewall changes require a rollback plan and client approval. Localization using third-party packages is optional and only after compatibility review.",
+   "ru": "Там, где это уместно, я выбираю VPN/Tailscale или подходящий способ удалённого подключения от производителя, а не открываю администрирование DSM напрямую в интернет. Любые изменения файрвола требуют плана отката и согласия клиента. Локализация с помощью сторонних пакетов — по желанию и только после проверки совместимости.",
+   "uk": "Там, де це доречно, я обираю VPN/Tailscale або відповідний спосіб віддаленого підключення від виробника, а не відкриваю адміністрування DSM напряму в інтернет. Будь-які зміни файрвола вимагають плану відкату та згоди клієнта. Локалізація за допомогою сторонніх пакетів — за бажанням і лише після перевірки сумісності."
+  },
+  {
+   "en": "<strong>Before changes:</strong> check backup integrity, confirm who can restore, save baseline screenshots, identify existing users and shared folders. Do not proceed on a live NAS when recovery is uncertain.",
+   "ru": "<strong>Перед изменениями:</strong> проверить целостность резервных копий, уточнить, кто может восстановить данные, сохранить скриншоты исходного состояния, определить существующих пользователей и общие папки. Если восстановление под вопросом, работы на живом NAS не начинаются.",
+   "uk": "<strong>Перед змінами:</strong> перевірити цілісність резервних копій, з’ясувати, хто може відновити дані, зберегти скриншоти початкового стану, визначити наявних користувачів і спільні теки. Якщо відновлення під питанням, роботи на живому NAS не починаються."
+  },
+  {
+   "en": "[ 04 / PILOT PRICING ETHICS ]",
+   "ru": "[ 04 / ЧЕСТНАЯ ЦЕНА ПИЛОТА ]",
+   "uk": "[ 04 / ЧЕСНА ЦІНА ПІЛОТУ ]"
+  },
+  {
+   "en": "Payment tied to an agreed, verifiable scope.",
+   "ru": "Оплата привязана к согласованному и проверяемому объёму работ.",
+   "uk": "Оплата прив’язана до погодженого й перевірюваного обсягу робіт."
+  },
+  {
+   "en": "I can offer an initial audit as a small fixed-scope pilot. The written agreement should identify the NAS model, tasks, acceptance checks, exclusions and customer responsibilities.",
+   "ru": "Я могу предложить первичный аудит как небольшой пилот с фиксированным объёмом. В письменном соглашении указываются модель NAS, задачи, критерии приёмки, исключения и обязанности клиента.",
+   "uk": "Я можу запропонувати первинний аудит як невеликий пілот із фіксованим обсягом. У письмовій угоді зазначаються модель NAS, завдання, критерії приймання, винятки та обов’язки клієнта."
+  },
+  {
+   "en": "RESULT-BASED REFUND / PILOT OFFER",
+   "ru": "ВОЗВРАТ ПО РЕЗУЛЬТАТУ / ПИЛОТНОЕ ПРЕДЛОЖЕНИЕ",
+   "uk": "ПОВЕРНЕННЯ ЗА РЕЗУЛЬТАТОМ / ПІЛОТНА ПРОПОЗИЦІЯ"
+  },
+  {
+   "en": "Scope-based, not an unrealistic absolute guarantee",
+   "ru": "В рамках объёма работ, а не нереалистичная абсолютная гарантия",
+   "uk": "У межах обсягу робіт, а не нереалістична абсолютна гарантія"
+  },
+  {
+   "en": "If a defined, feasible deliverable is not achieved due to my work and cannot be corrected within the agreed remediation window, I refund my fee for that undelivered item. Hardware costs, subscriptions and external outages are outside this refund. I do not guarantee zero data loss or promise recovery of existing corrupted storage; destructive actions require separate explicit approval.",
+   "ru": "Если согласованный и выполнимый результат не достигнут по моей вине и его нельзя исправить в оговорённый срок, я возвращаю оплату за этот пункт. Стоимость оборудования, подписки и внешние сбои в возврат не входят. Я не гарантирую полное отсутствие потери данных и не обещаю восстановить уже повреждённое хранилище; действия, которые могут удалить данные, требуют отдельного явного согласия.",
+   "uk": "Якщо погоджений і здійсненний результат не досягнуто з моєї вини і його не можна виправити в обумовлений строк, я повертаю оплату за цей пункт. Вартість обладнання, підписки та зовнішні збої до повернення не входять. Я не гарантую повної відсутності втрати даних і не обіцяю відновити вже пошкоджене сховище; дії, які можуть видалити дані, потребують окремої явної згоди."
+  },
+  {
+   "en": "REQUEST A NAS AUDIT ↗",
+   "ru": "ЗАКАЗАТЬ АУДИТ NAS ↗",
+   "uk": "ЗАМОВИТИ АУДИТ NAS ↗"
+  }
+ ]
+}

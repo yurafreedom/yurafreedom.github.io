@@ -1,0 +1,172 @@
+{
+ "segments": [
+  {
+   "en": "A source-linked document question-answering system for construction paperwork. A real application repository exists; public hosting and end-to-end testing are the next stage.",
+   "ru": "Система вопросов и ответов по строительной документации со ссылками на источники. Репозиторий настоящего приложения существует; публичный хостинг и сквозное тестирование — следующий этап.",
+   "uk": "Система запитань і відповідей щодо будівельної документації з посиланнями на джерела. Репозиторій справжнього застосунку існує; публічний хостинг і наскрізне тестування — наступний етап."
+  },
+  {
+   "en": "SiteBrain — Evidence-linked Document AI — Yurii Sachenko",
+   "ru": "SiteBrain — AI для документов с привязкой к источникам — Юрий Саченко",
+   "uk": "SiteBrain — ШІ для документів із прив’язкою до джерел — Юрій Саченко"
+  },
+  {
+   "en": "[ ENGINEERING / AI / PROTOTYPE ]",
+   "ru": "[ ИНЖЕНЕРИЯ / AI / ПРОТОТИП ]",
+   "uk": "[ ІНЖЕНЕРІЯ / ШІ / ПРОТОТИП ]"
+  },
+  {
+   "en": "SITEBRAIN.<br/><em>DOCUMENT INTELLIGENCE.</em>",
+   "ru": "SITEBRAIN.<br/><em>ИНТЕЛЛЕКТ ДЛЯ ДОКУМЕНТОВ.</em>",
+   "uk": "SITEBRAIN.<br/><em>ІНТЕЛЕКТ ДЛЯ ДОКУМЕНТІВ.</em>"
+  },
+  {
+   "en": "[ 01 / WHAT IT IS ]",
+   "ru": "[ 01 / ЧТО ЭТО ]",
+   "uk": "[ 01 / ЩО ЦЕ ]"
+  },
+  {
+   "en": "Construction paperwork,<br/>made searchable.",
+   "ru": "Строительные документы,<br/>по которым можно искать.",
+   "uk": "Будівельні документи,<br/>якими можна шукати."
+  },
+  {
+   "en": "SiteBrain is an AI knowledge-base prototype for quotes, invoices, tender documents, schedules of rates and handwritten site dockets. It extracts structured details and answers questions with links to exact document pages and source passages.",
+   "ru": "SiteBrain — прототип AI-базы знаний для коммерческих предложений, счетов, тендерной документации, расценок и рукописных накладных с объекта. Он извлекает структурированные данные и отвечает на вопросы со ссылками на конкретные страницы документов и исходные фрагменты.",
+   "uk": "SiteBrain — прототип ШІ-бази знань для комерційних пропозицій, рахунків, тендерної документації, розцінок і рукописних накладних з об’єкта. Він видобуває структуровані дані й відповідає на запитання з посиланнями на конкретні сторінки документів і вихідні фрагменти."
+  },
+  {
+   "en": "STATUS / SOURCE IMPLEMENTED",
+   "ru": "СТАТУС / КОД НАПИСАН",
+   "uk": "СТАТУС / КОД НАПИСАНО"
+  },
+  {
+   "en": "Demo intended, not yet publicly deployed",
+   "ru": "Демо запланировано, публично ещё не развёрнуто",
+   "uk": "Демо заплановане, публічно ще не розгорнуте"
+  },
+  {
+   "en": "A private repository contains the backend, frontend, sample-corpus generator, database schema and Docker Compose configuration. This page documents that implementation; it does not pretend to be the live application.",
+   "ru": "В приватном репозитории лежат бэкенд, фронтенд, генератор тестового корпуса документов, схема базы данных и конфигурация Docker Compose. Эта страница описывает реализацию и не выдаёт себя за работающее приложение.",
+   "uk": "У приватному репозиторії лежать бекенд, фронтенд, генератор тестового корпусу документів, схема бази даних і конфігурація Docker Compose. Ця сторінка описує реалізацію й не видає себе за робочий застосунок."
+  },
+  {
+   "en": "[ 02 / PROCESS ]",
+   "ru": "[ 02 / ПРОЦЕСС ]",
+   "uk": "[ 02 / ПРОЦЕС ]"
+  },
+  {
+   "en": "01 / INGEST",
+   "ru": "01 / ПРИЁМ",
+   "uk": "01 / ПРИЙМАННЯ"
+  },
+  {
+   "en": "Understand the document",
+   "ru": "Понять документ",
+   "uk": "Зрозуміти документ"
+  },
+  {
+   "en": "Store originals, classify pages, process text and scans, preserve structural table rows and extract typed fields.",
+   "ru": "Хранить оригиналы, классифицировать страницы, обрабатывать текст и сканы, сохранять структуру строк таблиц и извлекать типизированные поля.",
+   "uk": "Зберігати оригінали, класифікувати сторінки, обробляти текст і скани, зберігати структуру рядків таблиць і видобувати типізовані поля."
+  },
+  {
+   "en": "02 / INDEX",
+   "ru": "02 / ИНДЕКС",
+   "uk": "02 / ІНДЕКС"
+  },
+  {
+   "en": "Keep evidence",
+   "ru": "Сохранить доказательства",
+   "uk": "Зберегти докази"
+  },
+  {
+   "en": "Attach source page and positions to chunks, combine full-text search and vector retrieval, preserve provenance.",
+   "ru": "Привязывать к фрагментам исходную страницу и координаты, сочетать полнотекстовый и векторный поиск, сохранять происхождение данных.",
+   "uk": "Прив’язувати до фрагментів вихідну сторінку та координати, поєднувати повнотекстовий і векторний пошук, зберігати походження даних."
+  },
+  {
+   "en": "03 / ANSWER",
+   "ru": "03 / ОТВЕТ",
+   "uk": "03 / ВІДПОВІДЬ"
+  },
+  {
+   "en": "Cite the source",
+   "ru": "Сослаться на источник",
+   "uk": "Послатися на джерело"
+  },
+  {
+   "en": "Answers link to document excerpts and page coordinates; missing coordinate matches remain unlinked rather than fabricated.",
+   "ru": "Ответы ссылаются на фрагменты документов и координаты на странице; если координаты не найдены, ссылка просто не ставится, а не выдумывается.",
+   "uk": "Відповіді посилаються на фрагменти документів і координати на сторінці; якщо координат не знайдено, посилання просто не ставиться, а не вигадується."
+  },
+  {
+   "en": "[ 03 / PUBLIC DEMO ARCHITECTURE ]",
+   "ru": "[ 03 / АРХИТЕКТУРА ПУБЛИЧНОГО ДЕМО ]",
+   "uk": "[ 03 / АРХІТЕКТУРА ПУБЛІЧНОГО ДЕМО ]"
+  },
+  {
+   "en": "Source code and a live demo are not the same thing.",
+   "ru": "Исходный код и работающее демо — не одно и то же.",
+   "uk": "Вихідний код і робоче демо — не одне й те саме."
+  },
+  {
+   "en": "GitHub Pages can serve a static showcase, but not this application’s Python backend, background processing or PostgreSQL. Cloudflare Pages alone is also not a drop-in host for the existing Docker Compose stack.",
+   "ru": "GitHub Pages может отдавать статичную витрину, но не Python-бэкенд приложения, фоновую обработку или PostgreSQL. Одного Cloudflare Pages тоже недостаточно, чтобы просто разместить существующий стек на Docker Compose.",
+   "uk": "GitHub Pages може віддавати статичну вітрину, але не Python-бекенд застосунку, фонову обробку чи PostgreSQL. Самого Cloudflare Pages теж недостатньо, щоб просто розмістити наявний стек на Docker Compose."
+  },
+  {
+   "en": "Visitor → FastAPI API → ingestion → PostgreSQL/pgvector<br/>↳ Anthropic / OpenAI (server-side keys)<br/>↳ source-linked answer + document viewer",
+   "ru": "Посетитель → FastAPI API → приём документов → PostgreSQL/pgvector<br/>↳ Anthropic / OpenAI (ключи на сервере)<br/>↳ ответ со ссылками на источники + просмотр документа",
+   "uk": "Відвідувач → FastAPI API → приймання документів → PostgreSQL/pgvector<br/>↳ Anthropic / OpenAI (ключі на сервері)<br/>↳ відповідь із посиланнями на джерела + перегляд документа"
+  },
+  {
+   "en": "Keep the public front-end and case documentation on GitHub Pages or Cloudflare Pages.",
+   "ru": "Публичный фронтенд и документацию кейса держать на GitHub Pages или Cloudflare Pages.",
+   "uk": "Публічний фронтенд і документацію кейсу тримати на GitHub Pages або Cloudflare Pages."
+  },
+  {
+   "en": "Deploy the existing API and worker logic in a Docker-compatible service, with a persistent database and file storage.",
+   "ru": "Развернуть существующие API и воркеры в сервисе с поддержкой Docker, с постоянной базой данных и файловым хранилищем.",
+   "uk": "Розгорнути наявні API та воркери в сервісі з підтримкою Docker, з постійною базою даних і файловим сховищем."
+  },
+  {
+   "en": "Preload fictional sample documents and restrict uploads and spending to avoid leaking user data or unexpectedly incurring API costs.",
+   "ru": "Заранее загрузить вымышленные примеры документов и ограничить загрузки и расходы, чтобы не допустить утечки пользовательских данных и неожиданных трат на API.",
+   "uk": "Заздалегідь завантажити вигадані приклади документів і обмежити завантаження та витрати, щоб не допустити витоку даних користувачів і неочікуваних витрат на API."
+  },
+  {
+   "en": "Verify HTTPS, CORS, migrations, rate limits and retention before sharing a public demo URL.",
+   "ru": "Проверить HTTPS, CORS, миграции, лимиты запросов и сроки хранения, прежде чем делиться публичной ссылкой на демо.",
+   "uk": "Перевірити HTTPS, CORS, міграції, ліміти запитів і строки зберігання, перш ніж ділитися публічним посиланням на демо."
+  },
+  {
+   "en": "<strong>Launch gate:</strong> Do not publish the private repo or live inference keys before completing a security and licensing review. Live demo URL will be added only after deployment passes real tests.",
+   "ru": "<strong>Условие запуска:</strong> приватный репозиторий и рабочие ключи не публикуются до проверки безопасности и лицензий. Ссылка на живое демо появится только после того, как развёртывание пройдёт реальные тесты.",
+   "uk": "<strong>Умова запуску:</strong> приватний репозиторій і робочі ключі не публікуються до перевірки безпеки та ліцензій. Посилання на живе демо з’явиться лише після того, як розгортання пройде реальні тести."
+  },
+  {
+   "en": "Built with AI assistance. Designed as working software.",
+   "ru": "Сделано с помощью AI. Спроектировано как рабочий софт.",
+   "uk": "Зроблено за допомогою ШІ. Спроєктовано як робочий софт."
+  },
+  {
+   "en": "I use LLM tools to help plan, implement and test software, then evaluate the resulting behavior, architecture and user experience. SiteBrain demonstrates my interest in building useful end-to-end products, not just prompting an interface mock-up.",
+   "ru": "Я использую LLM-инструменты, чтобы планировать, реализовывать и тестировать софт, а затем сам оцениваю поведение, архитектуру и пользовательский опыт. SiteBrain показывает мой интерес к полезным продуктам от начала до конца, а не к макету интерфейса, сгенерированному по промпту.",
+   "uk": "Я використовую LLM-інструменти, щоб планувати, реалізовувати й тестувати софт, а потім сам оцінюю поведінку, архітектуру та користувацький досвід. SiteBrain показує мій інтерес до корисних продуктів від початку до кінця, а не до макета інтерфейсу, згенерованого за промптом."
+  },
+  {
+   "en": "BACK TO PROJECTS ↗",
+   "ru": "НАЗАД К ПРОЕКТАМ ↗",
+   "uk": "НАЗАД ДО ПРОЄКТІВ ↗"
+  }
+ ],
+ "keep": [
+  "FASTAPI",
+  "POSTGRESQL",
+  "PGVECTOR",
+  "PDFPLUMBER",
+  "VISION OCR",
+  "DOCKER"
+ ]
+}

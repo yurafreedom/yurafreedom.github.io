@@ -1,5 +1,62 @@
 [
   {
+    "id": "ai-product-photo-test",
+    "title": "GPT Image 2.6 vs Seedream 5.5 / Product Photos",
+    "eyebrow": "AI PRODUCT PHOTO · TEST",
+    "category": "visual",
+    "tone": "lime",
+    "glyph": "ΔE / 0.2",
+    "year": "2026",
+    "featured": true,
+    "stage": "Independent demo · case study",
+    "role": "AI image production, colour measurement and code-based correction",
+    "summary": "Four e-commerce shots of activewear on one consistent AI model, checked against the brand’s own photos by numbers. GPT Image 2.6 won; fabric colour ends within ΔE 0.2–1.1 of the brand.",
+    "challenge": "An activewear brand on Upwork needed product-on-model photos that match the supplier garment down to seams, straps, trim and colour, with live skin, a clean studio template and the same model in every shot.",
+    "approach": [
+      "Took the shot template from the brand’s own product pages rather than from the client’s test generations.",
+      "Built a new consistent model instead of reusing my trained character, so the client can own the face.",
+      "Ran the key shot in both models on their best settings and compared them by measurement: fabric colour, logo size, background tone.",
+      "Found colour drifting from shot to shot because of my own prompt, and corrected fabric colour and texture with Python instead of regenerating.",
+      "Turned the checks into pqa, an automated QA tool built with Claude Code, which then found three errors in my own measurements."
+    ],
+    "outcome": "Four shots in the brand template, all 2:3 at 2336×3504: fabric colour within ΔE 0.2–1.1 of the brand’s photo of the same angle, logos within 6% of the brand’s size, matte skin.",
+    "stack": [
+      "Higgsfield",
+      "GPT Image 2.6",
+      "Seedream 5.5",
+      "Claude Opus 5.5",
+      "Python",
+      "Claude Code"
+    ],
+    "privacy": "Independent demo: the brand did not commission this work. Brand and product names are withheld, logos are blurred and the client’s Upwork materials are not shown.",
+    "links": [
+      {
+        "label": "Read the full case",
+        "url": "gpt-image-vs-seedream.html",
+        "kind": "case"
+      }
+    ],
+    "repos": [],
+    "images": [
+      "assets/ai-photo-test/final_hero.webp",
+      "assets/ai-photo-test/final_front.webp",
+      "assets/ai-photo-test/final_back.webp",
+      "assets/ai-photo-test/final_detail.webp"
+    ],
+    "gallery": [
+      "Walking shot, ΔE 1.1 from the brand photo",
+      "Front, ΔE 0.4",
+      "Back, ΔE 0.2",
+      "Back detail, ΔE 0.7"
+    ],
+    "cover": {
+      "src": "assets/covers/ai-product-photo-test-1200.webp",
+      "srcset": "assets/covers/ai-product-photo-test-640.webp 640w, assets/covers/ai-product-photo-test-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
+  },
+  {
     "id": "ai-product-campaign",
     "title": "VÉLOR / AI Product Advertising",
     "eyebrow": "AI VISUAL ART / SPEC CAMPAIGN",
@@ -123,7 +180,13 @@
       "Motion experiments",
       "Consistency QA"
     ],
-    "images": []
+    "images": [],
+    "cover": {
+      "src": "assets/covers/ai-video-workflow-1200.webp",
+      "srcset": "assets/covers/ai-video-workflow-640.webp 640w, assets/covers/ai-video-workflow-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "synology-nas-pilot",
@@ -165,31 +228,43 @@
       "Remote work plan",
       "Acceptance criteria"
     ],
-    "images": []
+    "images": [],
+    "cover": {
+      "src": "assets/covers/synology-nas-pilot-1200.webp",
+      "srcset": "assets/covers/synology-nas-pilot-640.webp 640w, assets/covers/synology-nas-pilot-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "document-ai",
     "title": "Document Intelligence Engine",
-    "eyebrow": "REAL-WORLD ENGINEERING",
+    "eyebrow": "DOCUMENT AI · OCR",
     "category": "ai",
     "featured": false,
     "year": "2026",
     "stage": "Client work · anonymized",
     "tone": "violet",
     "glyph": "OCR / AI",
-    "summary": "A multimodal processing pipeline for invoices, scans, photos and handwritten documents, with structured extraction and human review.",
-    "challenge": "Property operations needed a single workflow for documents that arrived in inconsistent formats and quality.",
+    "summary": "A multi-modal ingestion workflow for a US property-management company working with plumbing, sewer, electrical and HVAC contractors, whose service documents arrived in inconsistent formats.",
+    "challenge": "The corpus mixed clean text PDFs, image-heavy scans and phone photos of handwritten paper forms. An OCR-only strategy would waste cost on digital PDFs and still struggle with the hardest handwritten inputs.",
     "approach": [
-      "Designed a Python / FastAPI ingestion API with PDF parsing, OCR and vision-based fallbacks.",
-      "Structured classification and extracted fields for validation instead of relying on free-form text.",
-      "Added a correction/review path for uncertain results and container-based deployment."
+      "Separated direct text extraction from true OCR cases, so digital PDFs are parsed without unnecessary vision processing.",
+      "Handled sewer-inspection reports from several vendors with different document structures and data density.",
+      "Defined structured extraction for inspector and company details, property address, customer, inspection date, service type, pipe material, problem type, recommendations, estimates and video links.",
+      "Handled plumbing invoices with line-item and total extraction.",
+      "Designed the hard path for phone photos of handwritten contractor forms: image-based OCR and vision plus LLM-assisted normalization and classification.",
+      "Built a reviewer screen where an operator corrects extracted fields and confirms the document before its data is used downstream, with extraction-quality signals recorded for later confidence-based routing.",
+      "Packaged the workflow as a Python / FastAPI ingestion API with container-based deployment."
     ],
-    "outcome": "A demonstrable document-processing workflow. Internal sample accuracy reports are not presented as verified production performance.",
+    "outcome": "A document-processing approach that routes clean digital documents through lightweight extraction and reserves OCR and vision for scans and handwritten photos, with normalized structured fields for downstream use. Internal sample accuracy reports are not presented as verified production performance.",
     "stack": [
       "Python",
       "FastAPI",
+      "PDF text extraction",
       "OCR",
       "Vision AI",
+      "LLM classification",
       "PostgreSQL",
       "Docker"
     ],
@@ -202,7 +277,14 @@
       "Input formats",
       "Extraction pipeline",
       "Review & validation"
-    ]
+    ],
+    "role": "AI and document-processing engineer",
+    "cover": {
+      "src": "assets/covers/document-ai-1200.webp",
+      "srcset": "assets/covers/document-ai-640.webp 640w, assets/covers/document-ai-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "sitebrain",
@@ -245,7 +327,13 @@
       "Document classification",
       "Hybrid retrieval",
       "Cited answers"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/sitebrain-1200.webp",
+      "srcset": "assets/covers/sitebrain-640.webp 640w, assets/covers/sitebrain-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "document-studio",
@@ -293,7 +381,13 @@
       "Offer architecture",
       "UX narrative",
       "Conversion flow"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/document-studio-1200.webp",
+      "srcset": "assets/covers/document-studio-640.webp 640w, assets/covers/document-studio-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "intelligence-radar",
@@ -329,7 +423,13 @@
       "Ingestion matrix",
       "Verification stages",
       "Digest delivery"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/intelligence-radar-1200.webp",
+      "srcset": "assets/covers/intelligence-radar-640.webp 640w, assets/covers/intelligence-radar-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "copislice",
@@ -372,7 +472,13 @@
       "Calendar and records",
       "Interaction demo"
     ],
-    "role": "Web product engineering & interaction design"
+    "role": "Web product engineering & interaction design",
+    "cover": {
+      "src": "assets/covers/copislice-1200.webp",
+      "srcset": "assets/covers/copislice-640.webp 640w, assets/covers/copislice-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "copislice-swift",
@@ -406,7 +512,13 @@
       "macOS interactions",
       "Performance testing"
     ],
-    "role": "Swift/macOS implementation and performance exploration"
+    "role": "Swift/macOS implementation and performance exploration",
+    "cover": {
+      "src": "assets/covers/copislice-swift-1200.webp",
+      "srcset": "assets/covers/copislice-swift-640.webp 640w, assets/covers/copislice-swift-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "safetymap",
@@ -440,7 +552,13 @@
       "Incident detail",
       "Source attribution"
     ],
-    "role": "Separate prototype design and development"
+    "role": "Separate prototype design and development",
+    "cover": {
+      "src": "assets/covers/safetymap-1200.webp",
+      "srcset": "assets/covers/safetymap-640.webp 640w, assets/covers/safetymap-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "sorbium",
@@ -475,30 +593,43 @@
       "Submission",
       "Transcription",
       "Report output"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/sorbium-1200.webp",
+      "srcset": "assets/covers/sorbium-640.webp 640w, assets/covers/sorbium-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "sendpulse",
-    "title": "Telegram → SendPulse",
-    "eyebrow": "INTEGRATION SYSTEM",
+    "title": "Telegram → SendPulse / Automation",
+    "eyebrow": "AUTOMATION · API INTEGRATION",
     "category": "automation",
     "featured": false,
     "year": "2025–26",
     "stage": "Engineering case",
     "tone": "magenta",
     "glyph": "TG / API",
-    "summary": "An automated contact workflow integrating Telegram data processing with email-marketing synchronization.",
-    "challenge": "Replace repeated manual contact transfer with a maintainable process.",
+    "summary": "An always-on pipeline that collected email addresses from Telegram, processed and filtered the data, and synchronized eligible contacts into SendPulse.",
+    "challenge": "The client needed to replace a manual contact-transfer workflow with a server-side process that could run continuously and remain maintainable when Telegram or SendPulse credentials changed.",
     "approach": [
-      "Integrated Telegram through Telethon and persistent session handling.",
-      "Added extraction, validation and configurable filtering.",
-      "Connected SendPulse API with logging and operational documentation."
+      "Integrated Telegram through Telethon, including api_id, api_hash and persistent session handling.",
+      "Implemented user-data collection, email extraction, normalization, validation and configurable filters such as Gmail-only selection.",
+      "Integrated SendPulse API synchronization and the token refresh and maintenance flow.",
+      "Deployed the Python process on RunPod for continuous execution.",
+      "Added logging, process-state visibility and operating instructions for restarts, token updates and log inspection."
     ],
-    "outcome": "Manual synchronization was turned into a repeatable server-side workflow.",
+    "outcome": "Manual transfer of Telegram contacts into the email-marketing system was replaced with a repeatable automated workflow that runs continuously on the server and is operated with documented procedures.",
     "stack": [
       "Python",
       "Telethon",
-      "SendPulse API"
+      "Telegram API",
+      "SendPulse API",
+      "REST API",
+      "RunPod",
+      "Logging",
+      "Server deployment"
     ],
     "repos": [],
     "links": [
@@ -513,7 +644,14 @@
       "Input stream",
       "Validation",
       "Sync & observability"
-    ]
+    ],
+    "role": "Python developer — Telegram automation and API integration",
+    "cover": {
+      "src": "assets/covers/sendpulse-1200.webp",
+      "srcset": "assets/covers/sendpulse-640.webp 640w, assets/covers/sendpulse-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "meta-capi",
@@ -549,7 +687,13 @@
       "Event mapping",
       "Delivery API",
       "Diagnostics"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/meta-capi-1200.webp",
+      "srcset": "assets/covers/meta-capi-640.webp 640w, assets/covers/meta-capi-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "batch-smtp",
@@ -581,7 +725,13 @@
       "Batch setup",
       "Send workflow",
       "Operational log"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/batch-smtp-1200.webp",
+      "srcset": "assets/covers/batch-smtp-640.webp 640w, assets/covers/batch-smtp-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "play-photon",
@@ -614,7 +764,13 @@
       "Browser steps",
       "Execution loop",
       "Guardrails"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/play-photon-1200.webp",
+      "srcset": "assets/covers/play-photon-640.webp 640w, assets/covers/play-photon-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "namegen",
@@ -649,7 +805,13 @@
       "Generation",
       "Screening",
       "Shortlist"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/namegen-1200.webp",
+      "srcset": "assets/covers/namegen-640.webp 640w, assets/covers/namegen-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "allegro",
@@ -689,7 +851,13 @@
       "Inputs",
       "Calculations",
       "Results"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/allegro-1200.webp",
+      "srcset": "assets/covers/allegro-640.webp 640w, assets/covers/allegro-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "hughlings",
@@ -739,7 +907,13 @@
       "Homepage",
       "Typography system",
       "Responsive states"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/hughlings-1200.webp",
+      "srcset": "assets/covers/hughlings-640.webp 640w, assets/covers/hughlings-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "realizacje",
@@ -768,6 +942,11 @@
     ],
     "links": [
       {
+        "label": "Live demo",
+        "url": "https://sachenkolabs.tech/realizacje-demo/",
+        "kind": "live"
+      },
+      {
         "label": "Public source",
         "url": "https://github.com/yurafreedom/realizacje-demo"
       }
@@ -777,7 +956,13 @@
       "Grid system",
       "Hover behavior",
       "Responsive layout"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/realizacje-1200.webp",
+      "srcset": "assets/covers/realizacje-640.webp 640w, assets/covers/realizacje-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "novamebel",
@@ -807,6 +992,11 @@
     ],
     "links": [
       {
+        "label": "Live demo",
+        "url": "https://sachenkolabs.tech/novamebel-concept/",
+        "kind": "live"
+      },
+      {
         "label": "Public source",
         "url": "https://github.com/yurafreedom/novamebel-concept"
       }
@@ -816,7 +1006,13 @@
       "Hero / Editorial",
       "Material palette",
       "Responsive type"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/novamebel-1200.webp",
+      "srcset": "assets/covers/novamebel-640.webp 640w, assets/covers/novamebel-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "sanandr",
@@ -848,6 +1044,11 @@
     ],
     "links": [
       {
+        "label": "Live demo",
+        "url": "https://sachenkolabs.tech/sanandr-concept-preview/",
+        "kind": "live"
+      },
+      {
         "label": "Public source",
         "url": "https://github.com/yurafreedom/sanandr-concept-preview"
       }
@@ -857,7 +1058,13 @@
       "Cinematic hero",
       "CMS mapping",
       "Project showcase"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/sanandr-1200.webp",
+      "srcset": "assets/covers/sanandr-640.webp 640w, assets/covers/sanandr-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "thefemmily",
@@ -890,7 +1097,13 @@
       "Landing hero",
       "Conversion section",
       "Thank-you view"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/thefemmily-1200.webp",
+      "srcset": "assets/covers/thefemmily-640.webp 640w, assets/covers/thefemmily-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "consensu",
@@ -929,7 +1142,13 @@
       "Dashboard overview",
       "Role states",
       "Information layout"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/consensu-1200.webp",
+      "srcset": "assets/covers/consensu-640.webp 640w, assets/covers/consensu-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "bewell",
@@ -978,14 +1197,20 @@
       "Flow automation",
       "Dedicated case website"
     ],
-    "role": "Lifecycle copy, email HTML, flow logic and Klaviyo setup; original visual design supplied by client"
+    "role": "Lifecycle copy, email HTML, flow logic and Klaviyo setup; original visual design supplied by client",
+    "cover": {
+      "src": "assets/covers/bewell-1200.webp",
+      "srcset": "assets/covers/bewell-640.webp 640w, assets/covers/bewell-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "reelsremotion",
     "title": "ReelsRemotion / Motion Engine",
     "eyebrow": "GENERATIVE VIDEO SYSTEM",
     "category": "creative",
-    "featured": true,
+    "featured": false,
     "year": "2026",
     "stage": "Production tooling",
     "tone": "magenta",
@@ -1014,7 +1239,13 @@
       "Kinetic typography",
       "Timeline engine",
       "Editorial QA"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/reelsremotion-1200.webp",
+      "srcset": "assets/covers/reelsremotion-640.webp 640w, assets/covers/reelsremotion-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "lunare",
@@ -1047,7 +1278,13 @@
       "Visual language",
       "Shot list",
       "Production prompts"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/lunare-1200.webp",
+      "srcset": "assets/covers/lunare-640.webp 640w, assets/covers/lunare-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "luxury-visuals",
@@ -1095,26 +1332,33 @@
   },
   {
     "id": "google-api",
-    "title": "Google Business Profile / OAuth",
-    "eyebrow": "API ACCESS",
+    "title": "Google Business Profile API / OAuth",
+    "eyebrow": "GOOGLE APIs · OAUTH 2.0",
     "category": "automation",
     "featured": false,
     "year": "2025",
     "stage": "Engineering case",
     "tone": "blue",
     "glyph": "OAuth 2",
-    "summary": "Technical review and OAuth integration preparation for a SaaS product seeking Google Business Profile API access.",
-    "challenge": "Prepare a review-ready integration after a previous rejection without assuming account eligibility.",
+    "summary": "Helped a SaaS platform prepare a renewed Google Business Profile API application after a previous rejection.",
+    "challenge": "The platform did not manage a large portfolio of active Google Business Profile accounts, so the task needed both technical implementation and a careful reading of Google’s SaaS and agency access and verification requirements.",
     "approach": [
-      "Reviewed integration eligibility, consent screens and OAuth client configuration.",
-      "Prepared technical materials and a product demo for resubmission."
+      "Audited the SaaS platform and the previous GBP API access attempt.",
+      "Reviewed Google Business Profile API constraints and SaaS and agency scenarios.",
+      "Prepared a re-application approach that matched the client’s actual account footprint.",
+      "Configured and validated Google Cloud components, OAuth credentials and the application authorization flow.",
+      "Prepared review materials and a polished product demonstration.",
+      "Wrote detailed technical documentation and supported the client through the extended Google review process."
     ],
-    "outcome": "Prepared a review-ready OAuth integration workflow, documentation and demo for the Google API review process. A client left a verified 5.0/5 review on Upwork. Approval by Google is not claimed.",
+    "outcome": "The client received a review-ready integration, a corrected OAuth flow, a demo and the documentation needed to continue the Google API approval process. The client’s review highlighted Google API and OAuth knowledge, proactive communication, documentation quality and the polished demo (verified 5.0/5 on Upwork). Approval by Google is not claimed.",
     "stack": [
-      "Google Cloud",
+      "Google Business Profile API",
+      "Google Cloud Console",
       "OAuth 2.0",
       "Google APIs",
-      "SaaS"
+      "SaaS integration",
+      "Authentication",
+      "API compliance"
     ],
     "repos": [],
     "links": [
@@ -1147,32 +1391,46 @@
       "earned": "$80 fixed-price",
       "quote": "He delivered thorough documentation and a polished demo.",
       "source": "Upwork client review (owner-provided screenshot)"
+    },
+    "cover": {
+      "src": "assets/covers/google-api-1200.webp",
+      "srcset": "assets/covers/google-api-640.webp 640w, assets/covers/google-api-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
     }
   },
   {
     "id": "magento",
-    "title": "Magento 1.9 / Recovery",
-    "eyebrow": "LEGACY RESCUE",
+    "title": "Magento 1.9 / DEV Environment & Recovery",
+    "eyebrow": "LEGACY RECOVERY · DEVOPS",
     "category": "product",
     "featured": false,
     "year": "2026",
     "stage": "Engineering case",
     "tone": "cream",
     "glyph": "M 1.9",
-    "summary": "Recovered a damaged legacy development environment and stabilized critical application failures.",
-    "challenge": "An unstable legacy Magento stack blocked development and reliable testing.",
+    "summary": "Rebuilt a reproducible DEV environment synchronized with production and replaced manual SFTP updates with a GitHub-based deployment workflow.",
+    "challenge": "The original scope was environment setup. Once DEV was running, the legacy application exposed unrelated HTTP 500 failures, damaged core and media behaviour and infrastructure issues that made the environment unusable for testing.",
     "approach": [
-      "Configured Magento DEV with PHP 7.1, nginx, MariaDB and GitHub-based deployment.",
-      "Traced HTTP 500 failures, redirect loops and cache/OPcache issues.",
-      "Diagnosed and neutralized malicious legacy module code."
+      "Deployed Magento 1.9 on the DEV server with PHP 7.1, nginx, MariaDB and a test database synchronized with production.",
+      "Configured the DEV domain, no-index protection and a GitHub-based release and deployment process.",
+      "Stabilized PHP-FPM and nginx and fixed a critical OPcache double-loading configuration.",
+      "Diagnosed legacy failures across categories, product pages, the configurator and the admin.",
+      "Detected and neutralized malicious code in legacy modules.",
+      "Recovered Varnish, nginx, PHP and HTTPS behaviour, circular redirects, base_url configuration and URL rewrites.",
+      "Restored admin usability and implemented a safe workaround around the damaged image and media layer, so category and product pages stopped returning HTTP 500."
     ],
-    "outcome": "A reproducible DEV setup and a stabilized environment for continued remediation.",
+    "outcome": "A reproducible DEV environment with working GitHub deployment and a legacy application stable enough for continued testing and remediation. Environment setup and application-level recovery were kept as separate scopes.",
     "stack": [
-      "Magento",
-      "PHP",
+      "Magento 1.9",
+      "PHP 7.1",
       "nginx",
       "MariaDB",
-      "Linux"
+      "Varnish",
+      "GitHub",
+      "SSH",
+      "Linux",
+      "Legacy debugging"
     ],
     "repos": [],
     "links": [
@@ -1187,30 +1445,47 @@
       "Failure mapping",
       "Environment recovery",
       "Deployment flow"
-    ]
+    ],
+    "role": "Legacy environment and recovery engineer",
+    "cover": {
+      "src": "assets/covers/magento-1200.webp",
+      "srcset": "assets/covers/magento-640.webp 640w, assets/covers/magento-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "fieldapp",
-    "title": "Legacy Field App / iOS Recovery",
-    "eyebrow": "MOBILE / SYSTEMS",
+    "title": "Legacy Xamarin.Forms Field App / iOS Recovery",
+    "eyebrow": "LEGACY RECOVERY · MOBILE",
     "category": "product",
     "featured": false,
     "year": "2026",
     "stage": "Engineering case",
     "tone": "blue",
     "glyph": "iOS",
-    "summary": "Investigation and recovery work on an existing Xamarin/iOS field-work application.",
-    "challenge": "Make an older mobile build and connected service environment understandable and testable.",
+    "summary": "Recovered and validated the iOS build path of a legacy Xamarin.Forms application, deployed the matching API backend to an Azure test slot and analysed the Work Order functions and offline mode.",
+    "challenge": "The project combined repository uncertainty, old Xamarin tooling, Windows and Mac build dependencies, backend environment differences and production crashes that did not reproduce on the dev dataset.",
     "approach": [
-      "Inspected the existing Xamarin/iOS build workflow using a remote Mac.",
-      "Traced service integration and simulator behavior."
+      "Validated the OfflineSync branch and compiled and launched the iOS simulator build.",
+      "Deployed the branch API backend to Azure App Service slot 2 and validated live data loading.",
+      "Ran Work Order scenarios: listing, detail views, attachments, creation, persistence and submission.",
+      "Isolated a Work Order submit InvalidCastException to a navigation parameter type mismatch.",
+      "Traced production crashes to null Assets, Locations and Status collections combined with unhandled async-void exceptions.",
+      "Showed that Work Order offline mode was not actually implemented through the local sync store and documented the refactor it needs.",
+      "Produced a severity-ranked recovery report with concrete next steps."
     ],
-    "outcome": "A technical recovery and investigation case; production delivery details need further confirmation.",
+    "outcome": "The iOS simulator build and the Azure API path were validated; core Work Order browsing worked against slot 2; three production-critical failure classes and the non-functional offline path were isolated with actionable remediation guidance.",
     "stack": [
-      "Xamarin.iOS",
-      "Remote macOS",
-      "Azure APIs",
-      "Debugging"
+      "Xamarin.Forms",
+      "C#",
+      "iOS",
+      "Xcode",
+      "MSBuild",
+      "Azure App Service",
+      "Visual Studio",
+      "Offline sync",
+      "Root-cause analysis"
     ],
     "repos": [],
     "links": [],
@@ -1219,7 +1494,14 @@
       "Build flow",
       "Device testing",
       "Integration diagnostics"
-    ]
+    ],
+    "role": "Legacy mobile recovery and technical assessment",
+    "cover": {
+      "src": "assets/covers/fieldapp-1200.webp",
+      "srcset": "assets/covers/fieldapp-640.webp 640w, assets/covers/fieldapp-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "confidential-saas",
@@ -1231,19 +1513,27 @@
     "stage": "NDA-safe engineering case",
     "tone": "violet",
     "glyph": "ASYNC / DB",
-    "summary": "Production-oriented Python backend work across concurrency, transactions, external data and reliability boundaries.",
-    "challenge": "Make complex workflows observable and robust when several services share state and external dependencies.",
+    "summary": "Developed and maintained a production Python system built around asynchronous backend services, persistent and transient state, external API integrations and data-processing workflows.",
+    "challenge": "The work required correctness across component boundaries: multi-user isolation, transactional consistency, concurrent operations, external dependencies and failure recovery, without exposing confidential product details.",
     "approach": [
-      "Worked on async orchestration, failure recovery and transaction boundaries.",
-      "Added validation, structured API interactions and regression-oriented diagnosis."
+      "Worked with multi-user data isolation, transactional consistency, asynchronous orchestration, caching, concurrency control and idempotency.",
+      "Improved pipelines combining structured and unstructured external data with validation, normalization, trust controls and downstream persistence.",
+      "Integrated third-party AI and data services using structured outputs, retries, validation and graceful failure handling.",
+      "Built safeguards around database transactions, concurrent operations and cross-component consistency.",
+      "Expanded regression coverage and performed root-cause analysis of production defects crossing service and module boundaries.",
+      "Worked with Linux production environments, service management, schema evolution and operational troubleshooting."
     ],
-    "outcome": "Described at architecture level only; no invented uptime or financial metrics.",
+    "outcome": "A more reliable and diagnosable backend foundation for production workflows, with stronger boundaries around state, external services, transactions and failure handling. Described at architecture level only; no invented uptime or financial metrics.",
     "stack": [
       "Python",
       "FastAPI",
+      "SQLAlchemy",
       "PostgreSQL",
       "Redis",
-      "SQLAlchemy"
+      "Async I/O",
+      "REST APIs",
+      "Migrations",
+      "Linux"
     ],
     "repos": [],
     "links": [
@@ -1258,7 +1548,14 @@
       "Service boundaries",
       "Data consistency",
       "Failure recovery"
-    ]
+    ],
+    "role": "Python software engineer — confidential commercial product, contract, 2026",
+    "cover": {
+      "src": "assets/covers/confidential-saas-1200.webp",
+      "srcset": "assets/covers/confidential-saas-640.webp 640w, assets/covers/confidential-saas-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "metaleader",
@@ -1301,7 +1598,13 @@
       "Project overview",
       "Implementation details",
       "Selected deliverables"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/metaleader-1200.webp",
+      "srcset": "assets/covers/metaleader-640.webp 640w, assets/covers/metaleader-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "metaleader-nlp",
@@ -1344,7 +1647,13 @@
       "Project overview",
       "Implementation details",
       "Selected deliverables"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/metaleader-nlp-1200.webp",
+      "srcset": "assets/covers/metaleader-nlp-640.webp 640w, assets/covers/metaleader-nlp-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "metaleader-coach",
@@ -1387,47 +1696,44 @@
       "Project overview",
       "Implementation details",
       "Selected deliverables"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/metaleader-coach-1200.webp",
+      "srcset": "assets/covers/metaleader-coach-640.webp 640w, assets/covers/metaleader-coach-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
-    "id": "sachyur",
-    "title": "Early Frontend Portfolio",
-    "eyebrow": "ARCHIVE · PUBLISHED DEMO",
+    "id": "english-surfer",
+    "title": "English Surfer / Landing Layout",
+    "eyebrow": "ARCHIVE · LANDING LAYOUT",
     "category": "web",
-    "featured": false,
-    "year": "2019–2020",
-    "stage": "Archive · published demo",
-    "role": "Frontend implementation",
     "tone": "blue",
-    "glyph": "WEB / ARCHIVE",
-    "summary": "An earlier personal frontend portfolio documenting the beginning of the web development practice.",
-    "challenge": "Organize early work into a personal presentation.",
+    "glyph": "ENGLISH / SURFER",
+    "year": "2019–20",
+    "stage": "Archive · build offline",
+    "summary": "Landing page layout for English Surfer, an English-learning project, from the early frontend archive.",
+    "challenge": "Translate the supplied design into a responsive landing page.",
     "approach": [
-      "Implemented and deployed the frontend portfolio.",
-      "Preserved it as a historical chapter in the progression toward larger products."
+      "Hand-coded the page layout and responsive behaviour from the design.",
+      "Published the build for review together with the other early frontend works."
     ],
-    "outcome": "Archive / demo. The original deliverables and role can be reviewed via the linked materials.",
+    "outcome": "The original public build is no longer online; the project stays here as part of the early frontend archive.",
     "stack": [
       "HTML",
       "CSS",
       "JavaScript"
     ],
-    "repos": [
-      "sachyur_portfolio"
-    ],
-    "links": [
-      {
-        "label": "Open archived portfolio",
-        "url": "https://sachenkolabs.tech/sachyur_portfolio/dist/",
-        "kind": "live"
-      }
-    ],
-    "privacy": "Use only materials and deliverables approved for public sharing.",
-    "gallery": [
-      "Project overview",
-      "Implementation details",
-      "Selected deliverables"
-    ]
+    "privacy": "Archive record: only the project artwork from the original portfolio is shown.",
+    "links": [],
+    "repos": [],
+    "cover": {
+      "src": "assets/covers/english-surfer-1200.webp",
+      "srcset": "assets/covers/english-surfer-640.webp 640w, assets/covers/english-surfer-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "upskill",
@@ -1472,7 +1778,13 @@
       "Project overview",
       "Implementation details",
       "Selected deliverables"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/upskill-1200.webp",
+      "srcset": "assets/covers/upskill-640.webp 640w, assets/covers/upskill-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "colease",
@@ -1518,7 +1830,13 @@
       "Project overview",
       "Implementation details",
       "Selected deliverables"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/colease-1200.webp",
+      "srcset": "assets/covers/colease-640.webp 640w, assets/covers/colease-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "forsa",
@@ -1563,7 +1881,13 @@
       "Project overview",
       "Implementation details",
       "Selected deliverables"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/forsa-1200.webp",
+      "srcset": "assets/covers/forsa-640.webp 640w, assets/covers/forsa-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "feminamed",
@@ -1608,7 +1932,13 @@
       "Project overview",
       "Implementation details",
       "Selected deliverables"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/feminamed-1200.webp",
+      "srcset": "assets/covers/feminamed-640.webp 640w, assets/covers/feminamed-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "avangard",
@@ -1653,7 +1983,13 @@
       "Project overview",
       "Implementation details",
       "Selected deliverables"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/avangard-1200.webp",
+      "srcset": "assets/covers/avangard-640.webp 640w, assets/covers/avangard-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "cinarta",
@@ -1698,7 +2034,13 @@
       "Project overview",
       "Implementation details",
       "Selected deliverables"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/cinarta-1200.webp",
+      "srcset": "assets/covers/cinarta-640.webp 640w, assets/covers/cinarta-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "topline",
@@ -1737,54 +2079,13 @@
       "Project overview",
       "Implementation details",
       "Selected deliverables"
-    ]
-  },
-  {
-    "id": "engineering-portfolio",
-    "title": "Engineering Portfolio / v1",
-    "eyebrow": "PUBLIC SITE · ARCHIVE",
-    "category": "web",
-    "featured": false,
-    "year": "2026",
-    "stage": "Public site · archive",
-    "role": "Design / engineering / technical writing",
-    "tone": "lime",
-    "glyph": "v1 / CODE",
-    "summary": "Original dedicated portfolio for Python, backend, automation and technical recovery, preserving six detailed engineering case studies.",
-    "challenge": "Present technical work in a credible, detailed, NDA-conscious way.",
-    "approach": [
-      "Designed a focused technical narrative.",
-      "Built category filters and detailed case drawers.",
-      "Prepared anonymized engineering case studies."
     ],
-    "outcome": "Archive / demo. The original deliverables and role can be reviewed via the linked materials.",
-    "stack": [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Portfolio UX"
-    ],
-    "repos": [
-      "yurii-engineering-portfolio"
-    ],
-    "links": [
-      {
-        "label": "Open original website",
-        "url": "https://sachenkolabs.tech/yurii-engineering-portfolio/",
-        "kind": "live"
-      },
-      {
-        "label": "Freelancehunt case",
-        "url": "https://freelancehunt.com/showcase/work/engineering-portfolio-sayt-python-inzhenera/2092928.html",
-        "kind": "proof"
-      }
-    ],
-    "privacy": "Use only materials and deliverables approved for public sharing.",
-    "gallery": [
-      "Project overview",
-      "Implementation details",
-      "Selected deliverables"
-    ]
+    "cover": {
+      "src": "assets/covers/topline-1200.webp",
+      "srcset": "assets/covers/topline-640.webp 640w, assets/covers/topline-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "lead-tracking",
@@ -1826,7 +2127,13 @@
       "Project overview",
       "Implementation details",
       "Selected deliverables"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/lead-tracking-1200.webp",
+      "srcset": "assets/covers/lead-tracking-640.webp 640w, assets/covers/lead-tracking-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "gnb-pitch",
@@ -1871,7 +2178,13 @@
       "Project overview",
       "Implementation details",
       "Selected deliverables"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/gnb-pitch-1200.webp",
+      "srcset": "assets/covers/gnb-pitch-640.webp 640w, assets/covers/gnb-pitch-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "oksana-launch",
@@ -1908,7 +2221,13 @@
       }
     ],
     "privacy": "Client names, handles, avatars and contacts are blurred; the expert's personal finances are not shown.",
-    "gallery": []
+    "gallery": [],
+    "cover": {
+      "src": "assets/covers/oksana-launch-1200.webp",
+      "srcset": "assets/covers/oksana-launch-640.webp 640w, assets/covers/oksana-launch-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "launch-1500",
@@ -1947,7 +2266,13 @@
       "Project overview",
       "Implementation details",
       "Selected deliverables"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/launch-1500-1200.webp",
+      "srcset": "assets/covers/launch-1500-640.webp 640w, assets/covers/launch-1500-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "launch-fundamentals",
@@ -1985,7 +2310,13 @@
       "Project overview",
       "Implementation details",
       "Selected deliverables"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/launch-fundamentals-1200.webp",
+      "srcset": "assets/covers/launch-fundamentals-640.webp 640w, assets/covers/launch-fundamentals-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "blog-consultation",
@@ -2023,7 +2354,13 @@
       "Project overview",
       "Implementation details",
       "Selected deliverables"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/blog-consultation-1200.webp",
+      "srcset": "assets/covers/blog-consultation-640.webp 640w, assets/covers/blog-consultation-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "creative-direction",
@@ -2057,7 +2394,13 @@
       "Project overview",
       "Implementation details",
       "Selected deliverables"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/creative-direction-1200.webp",
+      "srcset": "assets/covers/creative-direction-640.webp 640w, assets/covers/creative-direction-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   },
   {
     "id": "the-burger",
@@ -2143,6 +2486,12 @@
       "Project overview",
       "Implementation details",
       "Selected deliverables"
-    ]
+    ],
+    "cover": {
+      "src": "assets/covers/drive-creatives-1200.webp",
+      "srcset": "assets/covers/drive-creatives-640.webp 640w, assets/covers/drive-creatives-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
   }
 ]

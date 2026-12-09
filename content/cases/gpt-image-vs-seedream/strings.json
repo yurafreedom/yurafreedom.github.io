@@ -1,0 +1,727 @@
+{
+ "s001": {
+  "en": "Case study · AI product photos · December 2026",
+  "ru": "Кейс · AI-фото товара · декабрь 2026",
+  "uk": "Кейс · ШІ-фото товару · грудень 2026"
+ },
+ "s002": {
+  "en": "Four apparel shots on an AI model, checked against the brand’s photos by the numbers",
+  "ru": "Четыре кадра одежды на AI-модели, сверенные с фото бренда по цифрам",
+  "uk": "Чотири кадри одягу на ШІ-моделі, звірені з фото бренду за цифрами"
+ },
+ "s003": {
+  "en": "I made a set of product-page photos on one consistent AI model and used it to compare Seedream 5.5 and GPT Image 2.6. GPT won. Seedream did not lose on resolution: it darkens brown, and next to the other shots of the set it looks like a different woman. The hardest problem turned out to be not the seams but colour that drifted from shot to shot, and it drifted because of my own prompt. After corrections in code, the fabric colour differs from the brand’s photos by ΔE 0.2–1.1, about the threshold the eye notices. And when I turned my scripts into an automated check, it found three errors in my own measurements.",
+  "ru": "Я сделал набор фото для карточки товара на одной постоянной AI-модели и сравнил на нём Seedream 5.5 и GPT Image 2.6. Выиграл GPT. Seedream проиграл не из-за разрешения: он темнит коричневый, а рядом с другими кадрами набора выглядит как другая девушка. Серьёзнее всего оказались не швы, а цвет, который уплывал от кадра к кадру, и уплывал он из-за моего же промпта. После правок кодом цвет ткани отличается от фото бренда на ΔE 0,2–1,1, это около порога, который замечает глаз. А когда я собрал из скриптов автоматическую проверку, она нашла три ошибки в моих собственных замерах.",
+  "uk": "Я зробив набір фото для картки товару на одній постійній ШІ-моделі й порівняв на ньому Seedream 5.5 і GPT Image 2.6. Переміг GPT. Seedream програв не через роздільність: він затемнює коричневий, а поруч з іншими кадрами набору виглядає як інша дівчина. Найсерйознішими виявилися не шви, а колір, який плив від кадру до кадру, і плив він через мій же промпт. Після правок кодом колір тканини відрізняється від фото бренду на ΔE 0,2–1,1, це приблизно поріг, який помічає око. А коли я зібрав зі скриптів автоматичну перевірку, вона знайшла три помилки в моїх власних замірах."
+ },
+ "s004": {
+  "en": "Generation",
+  "ru": "Генерация",
+  "uk": "Генерація"
+ },
+ "s005": {
+  "en": "Analysis and measurements",
+  "ru": "Анализ и замеры",
+  "uk": "Аналіз і заміри"
+ },
+ "s006": {
+  "en": "Corrections",
+  "ru": "Правки",
+  "uk": "Правки"
+ },
+ "s007": {
+  "en": "Automated check",
+  "ru": "Автопроверка",
+  "uk": "Автоперевірка"
+ },
+ "s008": {
+  "en": " pqa, built with Claude Code",
+  "ru": " pqa, собран в Claude Code",
+  "uk": " pqa, зібраний у Claude Code"
+ },
+ "s009": {
+  "en": "This is an independent demo.",
+  "ru": "Это независимое демо.",
+  "uk": "Це незалежне демо."
+ },
+ "s010": {
+  "en": " The brand did not commission this work. I don’t name the brand or the product, logos in the images are blurred, and in the prompts they are replaced with BRAND and [COLOUR]. Many fashion brands don’t advertise AI photography, and the Upwork client’s materials stay with the client.",
+  "ru": " Бренд не заказывал эту работу. Названия бренда и товара я не указываю, логотипы на картинках размыты, а в промптах заменены на BRAND и [COLOUR]. В fashion многие не афишируют AI-съёмку, а материалы клиента с Upwork остаются у клиента.",
+  "uk": " Бренд не замовляв цю роботу. Назв бренду й товару я не вказую, логотипи на зображеннях розмиті, а в промптах замінені на BRAND і [COLOUR]. У fashion багато хто не афішує ШІ-зйомку, а матеріали клієнта з Upwork залишаються в клієнта."
+ },
+ "s011": {
+  "en": "The brief came from Upwork",
+  "ru": "Задача пришла с Upwork",
+  "uk": "Задача прийшла з Upwork"
+ },
+ "s012": {
+  "en": "A pilates apparel brand was looking for someone to make on-model product photos from the supplier’s shots. The requirements were strict. The garment had to match the source down to seams, straps, waistband, trim and colour. Live skin, nothing plastic, a clean studio background, 2:3 format. Only the angles the supplier had shot.",
+  "ru": "Бренд одежды для пилатеса искал исполнителя, который будет делать фото товара на модели из снимков поставщика. Требования жёсткие. Вещь должна совпадать с исходником до швов, бретелей, пояса, отделки и цвета. Кожа живая, без пластика, фон чистый студийный, формат 2:3. Ракурсы только те, что снял поставщик.",
+  "uk": "Бренд одягу для пілатесу шукав виконавця, який робитиме фото товару на моделі зі знімків постачальника. Вимоги жорсткі. Річ має збігатися з оригіналом до швів, бретелей, пояса, оздоблення й кольору. Шкіра жива, без пластику, фон чистий студійний, формат 2:3. Ракурси лише ті, що зняв постачальник."
+ },
+ "s013": {
+  "en": "The client attached five of his own Higgsfield generations to the post: the bar he wanted to reach. I went through them with Claude Opus 5.5. The framing and light already worked. What gave the tests away was a wet shine on the legs and shoulders and a background tone that changed from shot to shot. And every shot showed a new woman.",
+  "ru": "К посту клиент приложил пять своих генераций из Higgsfield, это планка, которой он хотел добиться. Я разобрал их вместе с Claude Opus 5.5. Кадрирование и свет там уже работали. Выдавали пробы мокрый блеск кожи на ногах и плечах и тон фона, который менялся от кадра к кадру. А в каждом кадре была новая девушка.",
+  "uk": "До допису клієнт додав п’ять своїх генерацій із Higgsfield, це планка, якої він хотів досягти. Я розібрав їх разом із Claude Opus 5.5. Кадрування і світло там уже працювали. Проби видавали мокрий блиск шкіри на ногах і плечах та тон фону, який змінювався від кадру до кадру. А в кожному кадрі була нова дівчина."
+ },
+ "s014": {
+  "en": "We also listed the details generators usually get wrong: the bow and picot edging on the romper neckline, lace scallops, twisted straps, the waistband fold, the V-seam on the shorts. I’m not showing the tests themselves here.",
+  "ru": "Отдельно мы выписали детали, на которых генераторы обычно ошибаются: бантик и пико по вырезу ромпера, кружевные фестоны, витые бретели, отворот пояса, V-шов на шортах. Сами пробы я здесь не показываю.",
+  "uk": "Окремо ми виписали деталі, на яких генератори зазвичай помиляються: бантик і піко по вирізу ромпера, мереживні фестони, кручені бретелі, відворот пояса, V-шов на шортах. Самих проб я тут не показую."
+ },
+ "s015": {
+  "en": "I took the template from the brand’s site, not from the tests",
+  "ru": "Шаблон я взял с сайта бренда, а не из проб",
+  "uk": "Шаблон я взяв із сайту бренду, а не з проб"
+ },
+ "s016": {
+  "en": "The tests show what the client wants, and the product pages on his site show how things are already done there. Claude downloaded the product pages and extracted the template from them.",
+  "ru": "Пробы показывают, чего клиент хочет, а карточки на сайте показывают, как у него уже принято. Claude скачал карточки товаров и вытащил из них шаблон.",
+  "uk": "Проби показують, чого клієнт хоче, а картки на сайті показують, як у нього вже прийнято. Claude завантажив картки товарів і витягнув із них шаблон."
+ },
+ "s017": {
+  "en": "Background",
+  "ru": "Фон",
+  "uk": "Фон"
+ },
+ "s018": {
+  "en": "warm off-white, about #EAE6E3 at the top and #F8F4F1 at the floor",
+  "ru": "тёплый офф-уайт, около #EAE6E3 сверху и #F8F4F1 у пола",
+  "uk": "теплий офвайт, близько #EAE6E3 угорі й #F8F4F1 біля підлоги"
+ },
+ "s019": {
+  "en": "Light and framing",
+  "ru": "Свет и кадр",
+  "uk": "Світло й кадр"
+ },
+ "s020": {
+  "en": "soft frontal light, full-length figure, 2336×3504 pixels",
+  "ru": "мягкий фронтальный свет, фигура в полный рост, 2336×3504 пикселей",
+  "uk": "м’яке фронтальне світло, фігура на повний зріст, 2336×3504 пікселів"
+ },
+ "s021": {
+  "en": "Shoes",
+  "ru": "Обувь",
+  "uk": "Взуття"
+ },
+ "s022": {
+  "en": "the same black mesh ballet flats on every model",
+  "ru": "на всех моделях одни и те же чёрные сетчатые балетки",
+  "uk": "на всіх моделях ті самі чорні сітчасті балетки"
+ },
+ "s023": {
+  "en": "Shots per colour",
+  "ru": "Кадры на цвет",
+  "uk": "Кадри на колір"
+ },
+ "s024": {
+  "en": "three-quarter walk, front, back with a head turn, back close-up",
+  "ru": "шаг в три четверти, прямо, спиной с поворотом головы, спина крупно",
+  "uk": "крок у три чверті, прямо, спиною з поворотом голови, спина крупно"
+ },
+ "s025": {
+  "en": "For the demo I picked the hardest item in the range: a halter top and fold-over shorts in chocolate brown. On the top, two pale sage stitch lines run from the strap across the bust to the hem. The halter fastens at the neck with a small slider. The shorts have a wide fold-over waistband, side stitching and two tiny logos. Plus a brown that generators like to push into red or espresso.",
+  "ru": "Для демо я выбрал самый трудный товар линейки: топ с халтером и шорты с отворотом в шоколадном цвете. На топе две светлые шалфейные строчки идут от бретели через грудь к низу. Халтер застёгивается на шее маленьким регулятором. На шортах широкий отворот пояса, строчки по бокам и два крошечных логотипа. Плюс коричневый, который генераторы любят уводить в красное или в эспрессо.",
+  "uk": "Для демо я вибрав найскладніший товар лінійки: топ з халтером і шорти з відворотом у шоколадному кольорі. На топі дві світлі шавлієві строчки йдуть від бретелі через груди донизу. Халтер застібається на шиї маленьким регулятором. На шортах широкий відворот пояса, строчки з боків і два крихітні логотипи. Плюс коричневий, який генератори люблять відводити в червоне або в еспресо."
+ },
+ "s026": {
+  "en": "The model: why not my own Iris",
+  "ru": "Модель: почему не моя Iris",
+  "uk": "Модель: чому не моя Iris"
+ },
+ "s027": {
+  "en": "I have my own trained model in Higgsfield, Iris. Claude talked me out of using her, and rightly so. Soul ID only works in Soul 2.0 and Soul Cinema; in Seedream 5.5 and GPT Image 2.6 it reduces to plain reference images. Iris is pale, very thin, with a severe face, while the brand uses warm, tanned models with their hair down. And if the client likes the demo, he will want that face for himself, and I can’t sell exclusivity on a character I use myself.",
+  "ru": "У меня есть своя обученная модель в Higgsfield, Iris. Claude отговорил её брать, и по делу. Soul ID работает только в Soul 2.0 и Soul Cinema, а в Seedream 5.5 и GPT Image 2.6 от него остаются просто картинки-референсы. Iris бледная, очень худая, со строгим лицом, а у бренда тёплые загорелые модели с распущенными волосами. И если демо понравится, клиент захочет это лицо себе, а эксклюзив на персонажа, которого я использую сам, я продать не могу.",
+  "uk": "У мене є своя натренована модель у Higgsfield, Iris. Claude відрадив її брати, і по ділу. Soul ID працює лише в Soul 2.0 і Soul Cinema, а в Seedream 5.5 і GPT Image 2.6 від нього залишаються просто картинки-референси. Iris бліда, дуже худа, зі строгим обличчям, а в бренду теплі засмаглі моделі з розпущеним волоссям. І якщо демо сподобається, клієнт захоче це обличчя собі, а ексклюзив на персонажа, якого я використовую сам, я продати не можу."
+ },
+ "s028": {
+  "en": "I built a new model from scratch, in a neutral grey tank and those same ballet flats:",
+  "ru": "Новую модель я собрал с нуля, в нейтральной серой майке и тех самых балетках:",
+  "uk": "Нову модель я зібрав з нуля, у нейтральній сірій майці й тих самих балетках:"
+ },
+ "s029": {
+  "en": "Prompt · model, Seedream 5.5 and GPT Image 2.6",
+  "ru": "Промпт · модель, Seedream 5.5 и GPT Image 2.6",
+  "uk": "Промпт · модель, Seedream 5.5 і GPT Image 2.6"
+ },
+ "s030": {
+  "en": "Copy",
+  "ru": "Копировать",
+  "uk": "Копіювати"
+ },
+ "s031": {
+  "en": "Of the four variants I took the fourth. The second was livelier, but its ballet flats had a strap across the instep. This shot becomes the reference for all the next ones, and the strap would have moved into every product shot.",
+  "ru": "Из четырёх вариантов я взял четвёртый. Второй был живее, но на нём балетки с ремешком через подъём. Этот кадр становится референсом для всех следующих, и ремешок переехал бы в каждый товарный кадр.",
+  "uk": "З чотирьох варіантів я взяв четвертий. Другий був живішим, але на ньому балетки з ремінцем через підйом. Цей кадр стає референсом для всіх наступних, і ремінець переїхав би в кожен товарний кадр."
+ },
+ "s032": {
+  "en": "I made the face portrait in both models. GPT reproduced the features most accurately, but its skin came out smoother, with an orange cast, at 1360×2048. Seedream shows pores on zoom, the colour is neutral, and it gave a second angle, three-quarter. For product photography skin matters more, so I took the face from Seedream.",
+  "ru": "Портрет лица я сделал в обеих моделях. GPT повторил черты точнее всех, но кожа у него вышла глаже, с оранжевым оттенком, и разрешение 1360×2048. У Seedream на увеличении видны поры, цвет нейтральный, и он дал второй ракурс, три четверти. Для товарной съёмки кожа важнее, поэтому лицо я взял из Seedream.",
+  "uk": "Портрет обличчя я зробив в обох моделях. GPT повторив риси найточніше, але шкіра в нього вийшла гладшою, з помаранчевим відтінком, і роздільність 1360×2048. У Seedream при збільшенні видно пори, колір нейтральний, і він дав другий ракурс, три чверті. Для товарної зйомки шкіра важливіша, тому обличчя я взяв із Seedream."
+ },
+ "s033": {
+  "en": "Model, Seedream 5.5",
+  "ru": "Модель, Seedream 5.5",
+  "uk": "Модель, Seedream 5.5"
+ },
+ "s034": {
+  "en": "reference for every shot",
+  "ru": "референс для всех кадров",
+  "uk": "референс для всіх кадрів"
+ },
+ "s035": {
+  "en": "Face, Seedream 5.5",
+  "ru": "Лицо, Seedream 5.5",
+  "uk": "Обличчя, Seedream 5.5"
+ },
+ "s036": {
+  "en": "second angle",
+  "ru": "второй ракурс",
+  "uk": "другий ракурс"
+ },
+ "s037": {
+  "en": "The key shot: both models on their best settings",
+  "ru": "Ключевой кадр: обе модели на лучших настройках",
+  "uk": "Ключовий кадр: обидві моделі на найкращих налаштуваннях"
+ },
+ "s038": {
+  "en": "A mistake in the first product shot costs the most, because it then becomes the reference. So I ran it in both models with one prompt. GPT Image 2.6 was on its top quality, Max (28 credits for four variants), Seedream 5.5 on 2K.",
+  "ru": "Ошибка в первом товарном кадре стоит дороже всего, дальше он становится референсом. Поэтому я запустил его в обеих моделях с одним промптом. GPT Image 2.6 стоял на максимальном качестве Max (28 кредитов за четыре варианта), Seedream 5.5 на 2K.",
+  "uk": "Помилка в першому товарному кадрі коштує найдорожче, далі він стає референсом. Тому я запустив його в обох моделях з одним промптом. GPT Image 2.6 стояв на максимальній якості Max (28 кредитів за чотири варіанти), Seedream 5.5 на 2K."
+ },
+ "s039": {
+  "en": "Prompt · front key shot · Image 1 model, Image 2 face, Image 3 the product on another model",
+  "ru": "Промпт · ключевой кадр спереди · Image 1 модель, Image 2 лицо, Image 3 товар на чужой модели",
+  "uk": "Промпт · ключовий кадр спереду · Image 1 модель, Image 2 обличчя, Image 3 товар на чужій моделі"
+ },
+ "s040": {
+  "en": "Copy",
+  "ru": "Копировать",
+  "uk": "Копіювати"
+ },
+ "s041": {
+  "en": "I compared by measurement, not by eye, at the same scale as the brand’s photo. Colour decided it. On the same patch of the top I got this:",
+  "ru": "Сравнивал я не на глаз, а замерами, в одном масштабе с фото бренда. Решил дело цвет. На одном и том же участке топа получилось так:",
+  "uk": "Порівнював я не на око, а замірами, в одному масштабі з фото бренду. Вирішив справу колір. На одній і тій самій ділянці топу вийшло так:"
+ },
+ "s042": {
+  "en": "brand photo",
+  "ru": "фото бренда",
+  "uk": "фото бренду"
+ },
+ "s043": {
+  "en": "Seedream 5.5, all 4 variants",
+  "ru": "Seedream 5.5, все 4 варианта",
+  "uk": "Seedream 5.5, усі 4 варіанти"
+ },
+ "s044": {
+  "en": "Seedream’s fabric is a quarter darker: chocolate turned into espresso, and “colour not as pictured” is one of the main reasons clothes get returned. GPT reproduced the ballet flats with a large open mesh; Seedream made almost solid black slippers. Each model got the logo wrong in its own way. Seedream got the size right (6.6% of the waistband width against the brand’s 6.7%) but broke the letters. GPT spelled everything correctly but too large: 1.6 times by my measurement, 1.4 by the automated check’s exact one. Seedream’s background came out grey-beige and darkened toward the left edge.",
+  "ru": "У Seedream ткань на четверть темнее, шоколад превратился в эспрессо, а «цвет не как на фото» входит в главные причины возвратов одежды. Балетки GPT повторил с крупной открытой сеткой, у Seedream вышли почти глухие чёрные тапочки. С логотипом у каждого своя ошибка. Seedream попал в размер (6,6% ширины пояса против 6,7% у бренда), но сломал буквы. GPT написал всё правильно, но крупнее: по моему замеру в 1,6 раза, по точному замеру автопроверки в 1,4. Фон у Seedream вышел серо-бежевым и темнел к левому краю.",
+  "uk": "У Seedream тканина на чверть темніша, шоколад перетворився на еспресо, а «колір не як на фото» входить до головних причин повернень одягу. Балетки GPT повторив із великою відкритою сіткою, у Seedream вийшли майже глухі чорні капці. З логотипом у кожного своя помилка. Seedream влучив у розмір (6,6% ширини пояса проти 6,7% у бренду), але зламав літери. GPT написав усе правильно, але більше: за моїм заміром у 1,6 раза, за точним заміром автоперевірки в 1,4. Фон у Seedream вийшов сіро-бежевим і темнішав до лівого краю."
+ },
+ "s045": {
+  "en": "chosen",
+  "ru": "выбран",
+  "uk": "обраний"
+ },
+ "s046": {
+  "en": "a quarter darker",
+  "ru": "темнее на четверть",
+  "uk": "темніший на чверть"
+ },
+ "s047": {
+  "en": "Each model’s best variant, unretouched. Logos blurred.",
+  "ru": "Лучшие варианты каждой модели без правок. Логотипы размыты.",
+  "uk": "Найкращі варіанти кожної моделі без правок. Логотипи розмиті."
+ },
+ "s048": {
+  "en": "In the chosen GPT shot I reduced the logo in code and pulled the background toward the site’s values with a curve that leaves dark tones alone. Later the logo on this shot had to be replaced entirely; more on that in section 08.",
+  "ru": "В выбранном кадре GPT я кодом уменьшил логотип и подтянул фон к значениям сайта кривой, которая не трогает тёмные тона. Позже логотип на этом кадре пришлось заменить целиком, об этом в разделе 08.",
+  "uk": "У вибраному кадрі GPT я кодом зменшив логотип і підтягнув фон до значень сайту кривою, яка не чіпає темні тони. Пізніше логотип на цьому кадрі довелося замінити повністю, про це в розділі 08."
+ },
+ "s049": {
+  "en": "“What if Seedream gets 4K?”",
+  "ru": "«А если дать Seedream 4K?»",
+  "uk": "«А якщо дати Seedream 4K?»"
+ },
+ "s050": {
+  "en": "That was the first question I asked. The answer was no. In pixels Seedream even had more: 1664×2496 against GPT’s 1360×2048. But in a diffusion model the average tone of the fabric is set in the first, coarse steps of generation, when the image still looks like a mosaic. 4K adds fibres, pores and letter edges, but it no longer changes the tone.",
+  "ru": "Этот вопрос я задал первым. Ответ оказался «нет». По пикселям у Seedream было даже больше: 1664×2496 против 1360×2048 у GPT. А средний тон ткани в диффузионной модели складывается на первых, грубых шагах генерации, когда картинка ещё похожа на мозаику. 4K добавляет волокна, поры и края букв, но тон уже не меняет.",
+  "uk": "Це питання я поставив першим. Відповідь виявилася «ні». За пікселями в Seedream було навіть більше: 1664×2496 проти 1360×2048 у GPT. А середній тон тканини в дифузійній моделі складається на перших, грубих кроках генерації, коли картинка ще схожа на мозаїку. 4K додає волокна, пори й краї літер, але тон уже не змінює."
+ },
+ "s051": {
+  "en": "What Claude did find was where our own prompt had given GPT a head start. It said “the same background and light as Image 1”, and Image 1 was a Seedream shot with a dark background that darkened toward the left edge. Seedream copied that light almost one to one; GPT lightened the background toward the product photo. The second culprit was in the colour description: the word deep. Seedream follows text more literally and added extra darkness.",
+  "ru": "Зато Claude нашёл, где фору GPT дал наш же промпт. В нём стояло «тот же фон и свет, что на Image 1», а Image 1 был кадром самого Seedream с тёмным фоном, который темнел к левому краю. Seedream скопировал этот свет почти один в один, GPT осветлил фон в сторону фото товара. Второй виноватый нашёлся в описании цвета: слово deep. Seedream следует тексту буквальнее и добавил лишней темноты.",
+  "uk": "Зате Claude знайшов, де фору GPT дав наш же промпт. У ньому стояло «той самий фон і світло, що на Image 1», а Image 1 був кадром самого Seedream з темним фоном, який темнішав до лівого краю. Seedream скопіював це світло майже один в один, GPT освітлив фон у бік фото товару. Другий винуватець знайшовся в описі кольору: слово deep. Seedream виконує текст буквальніше й додав зайвої темряви."
+ },
+ "s052": {
+  "en": "So I ran the next shot, the three-quarter walk, in both models again, on equal terms: Seedream on 4K (10 credits for four variants), GPT on Max, one and the same corrected prompt. The word deep was gone, the ballet flats were described precisely, and the logo got a size rule. It also fixed my mistake from the first prompt: the stitch lines on the top run outward, like princess seams, not inward.",
+  "ru": "Поэтому следующий кадр, шаг в три четверти, я запустил в обеих моделях заново, на равных: Seedream на 4K (10 кредитов за четыре варианта), GPT на Max, один и тот же исправленный промпт. Слово deep ушло, балетки описаны точно, у логотипа появилась норма размера. Заодно исправилась моя ошибка из первого промпта: строчки на топе идут не внутрь, а наружу, как рельефный шов.",
+  "uk": "Тому наступний кадр, крок у три чверті, я запустив в обох моделях наново, на рівних: Seedream на 4K (10 кредитів за чотири варіанти), GPT на Max, один і той самий виправлений промпт. Слово deep зникло, балетки описані точно, у логотипа з’явилася норма розміру. Заодно виправилася моя помилка з першого промпту: строчки на топі йдуть не всередину, а назовні, як рельєфний шов."
+ },
+ "s053": {
+  "en": "Prompt · three-quarter walk · Image 1 approved front, Image 2 face, Image 3 the brand’s shot without the head",
+  "ru": "Промпт · шаг в три четверти · Image 1 одобренный фронт, Image 2 лицо, Image 3 кадр бренда без головы",
+  "uk": "Промпт · крок у три чверті · Image 1 схвалений фронт, Image 2 обличчя, Image 3 кадр бренду без голови"
+ },
+ "s054": {
+  "en": "Copy",
+  "ru": "Копировать",
+  "uk": "Копіювати"
+ },
+ "s055": {
+  "en": "Seedream improved noticeably. The background was almost like the site’s, the flats had an open mesh, and on 4K it spelled the logo without errors, so resolution does help small text after all. Its fabric texture was even closer to the brand. But next to our front its shot looked like a different product on a different woman: darker fabric (lightness 17.8 against 23.8), a thinner figure, a logo without serifs and 1.3–1.7 times larger, and in one variant it slid to the middle of the stomach. GPT’s lettering has serifs like the brand’s, at 1.03 to 1.23 of the original size. The set stayed with GPT, and from then on I worked only in it.",
+  "ru": "Seedream подтянулся заметно. Фон почти как на сайте, балетки с открытой сеткой, а логотип на 4K он написал без ошибок, так что мелкому тексту разрешение всё же помогает. Фактура ткани у него даже ближе к бренду. Но рядом с нашим фронтом его кадр выглядел другим товаром на другой девушке: ткань темнее (светлота 17,8 против 23,8), фигура тоньше, логотип без засечек и в 1,3–1,7 раза крупнее, а в одном варианте он съехал на середину живота. У GPT шрифт с засечками, как у бренда, размер от 1,03 до 1,23 от оригинала. Набор остался за GPT, и дальше я работал только в нём.",
+  "uk": "Seedream помітно підтягнувся. Фон майже як на сайті, балетки з відкритою сіткою, а логотип на 4K він написав без помилок, тож дрібному тексту роздільність усе ж допомагає. Фактура тканини в нього навіть ближча до бренду. Але поруч із нашим фронтом його кадр виглядав іншим товаром на іншій дівчині: тканина темніша (світлота 17,8 проти 23,8), фігура тонша, логотип без засічок і в 1,3–1,7 раза більший, а в одному варіанті він з’їхав на середину живота. У GPT шрифт із засічками, як у бренду, розмір від 1,03 до 1,23 від оригіналу. Набір залишився за GPT, і далі я працював лише в ньому."
+ },
+ "s056": {
+  "en": "GPT Image 2.6: front + walk",
+  "ru": "GPT Image 2.6: фронт + шаг",
+  "uk": "GPT Image 2.6: фронт + крок"
+ },
+ "s057": {
+  "en": "Seedream 5.5, 4K: front + walk",
+  "ru": "Seedream 5.5, 4K: фронт + шаг",
+  "uk": "Seedream 5.5, 4K: фронт + крок"
+ },
+ "s058": {
+  "en": "The same front next to each model’s shot. Logos blurred.",
+  "ru": "Один и тот же фронт рядом с кадром каждой модели. Логотипы размыты.",
+  "uk": "Той самий фронт поруч із кадром кожної моделі. Логотипи розмиті."
+ },
+ "s059": {
+  "en": "The back, the detail and the colour that drifted",
+  "ru": "Спина, деталь и цвет, который уплывал",
+  "uk": "Спина, деталь і колір, який плив"
+ },
+ "s060": {
+  "en": "GPT made the back view cleanly in all four variants: the slider at the neck, the logo centred on the back of the top, no logo on the back of the waistband, the centre seam on the shorts in place.",
+  "ru": "Кадр спиной GPT сделал чисто во всех четырёх вариантах: регулятор на шее, логотип по центру спины топа, сзади на поясе логотипа нет, центральный шов на шортах на месте.",
+  "uk": "Кадр спиною GPT зробив чисто в усіх чотирьох варіантах: регулятор на шиї, логотип по центру спини топу, ззаду на поясі логотипа немає, центральний шов на шортах на місці."
+ },
+ "s061": {
+  "en": "Prompt · back · Image 1 walk, Image 2 front, Image 3 the brand’s shot without the head",
+  "ru": "Промпт · спина · Image 1 шаг, Image 2 фронт, Image 3 кадр бренда без головы",
+  "uk": "Промпт · спина · Image 1 крок, Image 2 фронт, Image 3 кадр бренду без голови"
+ },
+ "s062": {
+  "en": "Copy",
+  "ru": "Копировать",
+  "uk": "Копіювати"
+ },
+ "s063": {
+  "en": "But the colour measurement showed a problem more serious than any detail. Each new shot was based on the previous generated one, and GPT added lightness and saturation every time. Fabric lightness grew 23.1 → 26.2 → 29.5, saturation 13.2 → 15.7 → 17.4. The front and the back drifted apart by ΔE 5.5, which is already a different shade of the product. The brand’s own full-length shots differ from one another by 1.2–1.7.",
+  "ru": "А замер цвета показал проблему серьёзнее любой детали. Каждый новый кадр опирался на предыдущий сгенерированный, и GPT каждый раз добавлял светлоты и насыщенности. Светлота ткани росла 23,1 → 26,2 → 29,5, насыщенность 13,2 → 15,7 → 17,4. Фронт и спина разошлись на ΔE 5,5, а это уже другой оттенок товара. Кадры бренда в полный рост расходятся между собой на 1,2–1,7.",
+  "uk": "А замір кольору показав проблему серйознішу за будь-яку деталь. Кожен новий кадр спирався на попередній згенерований, і GPT щоразу додавав світлоти й насиченості. Світлота тканини зростала 23,1 → 26,2 → 29,5, насиченість 13,2 → 15,7 → 17,4. Фронт і спина розійшлися на ΔE 5,5, а це вже інший відтінок товару. Кадри бренду на повний зріст розходяться між собою на 1,2–1,7."
+ },
+ "s064": {
+  "en": "That was my mistake. In the back prompt I tied the colour to our own shots (“exactly the shade of Images 1 and 2”), and each generation copied the previous colour with a slight overshoot. Even earlier I had rated the front–walk match at ΔE 1.1, but I measured a single spot on the top. Across the whole garment it was 2.4.",
+  "ru": "Это моя ошибка. В промпте спины я привязал цвет к нашим же кадрам («exactly the shade of Images 1 and 2»), и каждая генерация копировала цвет предыдущей с небольшим перебором. А ещё раньше я оценил совпадение фронта и шага в ΔE 1,1, но мерил по одному пятну на топе. По всей одежде там было 2,4.",
+  "uk": "Це моя помилка. У промпті спини я прив’язав колір до наших же кадрів («exactly the shade of Images 1 and 2»), і кожна генерація копіювала колір попередньої з невеликим перебором. А ще раніше я оцінив збіг фронту й кроку в ΔE 1,1, але міряв по одній плямі на топі. По всьому одягу там було 2,4."
+ },
+ "s065": {
+  "en": "I fixed it in code, not with a new generation. The script finds garment pixels by hue and lightness inside the silhouette and fits their lightness and saturation to the brand’s photo of the same angle. Skin, hair, stitching and logo stay unchanged; I checked the edges at 3–4× zoom.",
+  "ru": "Исправлял я кодом, а не новой генерацией. Скрипт находит пиксели одежды по оттенку и светлоте внутри силуэта и подгоняет их светлоту и насыщенность под фото бренда с тем же ракурсом. Кожа, волосы, строчки и логотип не меняются, края я проверял при увеличении в 3–4 раза.",
+  "uk": "Виправляв я кодом, а не новою генерацією. Скрипт знаходить пікселі одягу за відтінком і світлотою всередині силуету й підганяє їхню світлоту та насиченість під фото бренду з тим самим ракурсом. Шкіра, волосся, строчки й логотип не змінюються, краї я перевіряв при збільшенні в 3–4 рази."
+ },
+ "s066": {
+  "en": "Shot",
+  "ru": "Кадр",
+  "uk": "Кадр"
+ },
+ "s067": {
+  "en": "Before: lightness / sat.",
+  "ru": "До: светлота / насыщ.",
+  "uk": "До: світлота / насич."
+ },
+ "s068": {
+  "en": "After",
+  "ru": "После",
+  "uk": "Після"
+ },
+ "s069": {
+  "en": "Brand photo",
+  "ru": "Фото бренда",
+  "uk": "Фото бренду"
+ },
+ "s070": {
+  "en": "ΔE to brand",
+  "ru": "ΔE с брендом",
+  "uk": "ΔE з брендом"
+ },
+ "s071": {
+  "en": "Front",
+  "ru": "Спереди",
+  "uk": "Спереду"
+ },
+ "s072": {
+  "en": "Walk",
+  "ru": "Шаг",
+  "uk": "Крок"
+ },
+ "s073": {
+  "en": "Back",
+  "ru": "Спина",
+  "uk": "Спина"
+ },
+ "s074": {
+  "en": "The figures in the table were recalculated with the automated check’s mask (section 09): the first mask was missing part of the fabric. Within the set our shots differ by ΔE 0.5–2.2, the brand’s by 1.2–3.0. The brand’s close-up differs most, as it is shot darker, and after correction our detail repeats that.",
+  "ru": "Цифры в таблице пересчитаны маской из автопроверки (раздел 09): первая маска теряла часть ткани. Внутри набора наши кадры расходятся на ΔE 0,5–2,2, у бренда 1,2–3,0. Сильнее всего у бренда отличается крупный план, он снят темнее, и после правки наша деталь повторяет это.",
+  "uk": "Цифри в таблиці перераховані маскою з автоперевірки (розділ 09): перша маска втрачала частину тканини. Усередині набору наші кадри розходяться на ΔE 0,5–2,2, у бренду 1,2–3,0. Найсильніше в бренду відрізняється великий план, він знятий темніше, і після правки наша деталь повторює це."
+ },
+ "s075": {
+  "en": "Front",
+  "ru": "Спереди",
+  "uk": "Спереду"
+ },
+ "s076": {
+  "en": "Walk",
+  "ru": "Шаг",
+  "uk": "Крок"
+ },
+ "s077": {
+  "en": "Back",
+  "ru": "Спина",
+  "uk": "Спина"
+ },
+ "s078": {
+  "en": "In each pair, left is the shot as generated, right is the final shot after colour and texture correction.",
+  "ru": "Слева в каждой паре кадр как сгенерирован, справа финальный кадр после правки цвета и фактуры.",
+  "uk": "Ліворуч у кожній парі кадр як згенерований, праворуч фінальний кадр після правки кольору й фактури."
+ },
+ "s079": {
+  "en": "To keep the drift out of the last shot, I wrote the colour straight from the brand’s photo into the detail prompt: “no lighter and no redder”. Saturation came out close to the brand, and I decided the colour needed no correction. That was a measurement error, which the automated check later found (section 09). The second mistake here is also mine: I made the detail in 3:4, as on the brand’s site, although every shot in the client’s brief is 2:3. The prompt below already has the corrected format.",
+  "ru": "Чтобы дрейф не повторился в последнем кадре, в промпт детали я вписал цвет прямо с фото бренда: «no lighter and no redder». Насыщенность вышла близкой к бренду, и я решил, что цвет править не нужно. Это была ошибка замера, её потом нашла автопроверка (раздел 09). Вторая ошибка здесь тоже моя: деталь я сделал в 3:4, как на сайте бренда, хотя в брифе клиента все кадры 2:3. В промпте ниже формат уже исправлен.",
+  "uk": "Щоб дрейф не повторився в останньому кадрі, у промпт деталі я вписав колір прямо з фото бренду: «no lighter and no redder». Насиченість вийшла близькою до бренду, і я вирішив, що колір правити не треба. Це була помилка заміру, її потім знайшла автоперевірка (розділ 09). Друга помилка тут теж моя: деталь я зробив у 3:4, як на сайті бренду, хоча в брифі клієнта всі кадри 2:3. У промпті нижче формат уже виправлено."
+ },
+ "s080": {
+  "en": "Prompt · back detail, 2:3 · Image 1 approved back, Image 2 the brand’s detail",
+  "ru": "Промпт · деталь спины, 2:3 · Image 1 одобренная спина, Image 2 деталь бренда",
+  "uk": "Промпт · деталь спини, 2:3 · Image 1 схвалена спина, Image 2 деталь бренду"
+ },
+ "s081": {
+  "en": "Copy",
+  "ru": "Копировать",
+  "uk": "Копіювати"
+ },
+ "s082": {
+  "en": "Heather and the strap: code instead of a prompt",
+  "ru": "Меланж и ремешок: код вместо промпта",
+  "uk": "Меланж і ремінець: код замість промпту"
+ },
+ "s083": {
+  "en": "Two small things were left. GPT drew the fabric with visible heather stripes, while the brand’s is smooth. The cause was again my prompt, the word heathered. And on the back shot the thin strap at the neck kept its old, too-red colour: it lies next to hair of the same shade, and the general garment mask didn’t catch it.",
+  "ru": "Остались две мелочи. GPT рисовал ткань с заметными меланжевыми полосами, а у бренда она гладкая. Причина снова в моём промпте, в слове heathered. А на кадре спины тонкий ремешок на шее остался старого, слишком красного цвета: он лежит рядом с волосами того же оттенка, и общая маска одежды его не брала.",
+  "uk": "Залишилися дві дрібниці. GPT малював тканину з помітними меланжевими смугами, а в бренду вона гладка. Причина знову в моєму промпті, у слові heathered. А на кадрі спини тонкий ремінець на шиї залишився старого, надто червоного кольору: він лежить поруч із волоссям того самого відтінку, і загальна маска одягу його не брала."
+ },
+ "s084": {
+  "en": "My first idea was a correction prompt. Claude talked me out of it: in edit mode GPT redraws the whole frame. The colour correction would be lost, the logo and stitching could drift, and that means four shots for credits plus a new round of checks. So, code again.",
+  "ru": "Сначала я хотел промпт на правку. Claude отговорил: в режиме редактирования GPT перерисовывает весь кадр. Слетела бы цветокоррекция, могли поплыть логотип и строчки, а это четыре кадра за кредиты и новая проверка. Поэтому снова код.",
+  "uk": "Спочатку я хотів промпт на правку. Claude відрадив: у режимі редагування GPT перемальовує весь кадр. Злетіла б кольорокорекція, могли попливти логотип і строчки, а це чотири кадри за кредити й нова перевірка. Тому знову код."
+ },
+ "s085": {
+  "en": "The script measures texture contrast by lightness variation inside the garment: ours was 1.4–1.8 times higher than the brand’s. Only details from a couple of pixels to six pixels in size are softened, which is where the stripes live. Fabric grain, seams, the fold edge, stitching and logo remain. The strength is fitted to the brand for each shot: on the walk the contrast was 0.79 and became 0.45; the brand’s is 0.45. The code finds the strap as a dark band with skin both above and below it. Hair never lies like that, so the mask leaves it alone.",
+  "ru": "Контраст фактуры скрипт меряет по перепадам светлоты внутри одежды: у нас он был в 1,4–1,8 раза выше, чем у бренда. Ослабляются только детали размером от пары пикселей до шести, где и живут полосы. Зерно ткани, швы, край отворота, строчки и логотип остаются. Сила подбирается под бренд для каждого кадра: на шаге контраст был 0,79, стал 0,45, у бренда 0,45. Ремешок код ищет как тёмную полосу, у которой и сверху, и снизу кожа. Волосы так не лежат никогда, поэтому их маска не трогает.",
+  "uk": "Контраст фактури скрипт міряє за перепадами світлоти всередині одягу: у нас він був у 1,4–1,8 раза вищим, ніж у бренду. Послаблюються лише деталі розміром від кількох пікселів до шести, де й живуть смуги. Зерно тканини, шви, край відвороту, строчки й логотип залишаються. Сила підбирається під бренд для кожного кадру: на кроці контраст був 0,79, став 0,45, у бренду 0,45. Ремінець код шукає як темну смугу, у якої і зверху, і знизу шкіра. Волосся так не лягає ніколи, тому їх маска не чіпає."
+ },
+ "s086": {
+  "en": "Top: the fabric of the top, zoomed in. Bottom: the neck strap in the back shot.",
+  "ru": "Сверху ткань топа при увеличении, снизу ремешок на шее в кадре спиной.",
+  "uk": "Угорі тканина топу при збільшенні, внизу ремінець на шиї в кадрі спиною."
+ },
+ "s087": {
+  "en": "Final fixes before sending",
+  "ru": "Последние правки перед отправкой",
+  "uk": "Останні правки перед відправкою"
+ },
+ "s088": {
+  "en": "The front was the only shot at 1360×2048. I upscaled it to 4K with the Higgsfield upscaler, which cost 2 credits, and cropped it to the brand’s framing: the figure now fills 93% of the frame height, as on the site, instead of 90%. After the upscale the fabric darkened, and I brought the colour back with the same script: ΔE 0.4 from the brand’s photo.",
+  "ru": "Фронт был единственным кадром в 1360×2048. Я увеличил его апскейлом Higgsfield до 4K, это стоило 2 кредита, и обрезал под кадрирование бренда: фигура теперь занимает 93% высоты кадра, как на сайте, а было 90%. После апскейла ткань потемнела, и цвет я вернул тем же скриптом, ΔE с фото бренда 0,4.",
+  "uk": "Фронт був єдиним кадром у 1360×2048. Я збільшив його апскейлом Higgsfield до 4K, це коштувало 2 кредити, і обрізав під кадрування бренду: фігура тепер займає 93% висоти кадру, як на сайті, а було 90%. Після апскейлу тканина потемніла, і колір я повернув тим самим скриптом, ΔE з фото бренду 0,4."
+ },
+ "s089": {
+  "en": "The upscaler ruined the logo on the waistband. In the source the lettering was 21 pixels wide, and from that blur the upscaler invented foreign letters. Regenerating something like that makes no sense. I covered the broken lettering with fabric texture from the same fold and put the real logo from the brand’s front photo in its place, scaled to the waistband: 7% of its width, as on the brand’s shot.",
+  "ru": "Логотип на поясе апскейлер испортил. В исходнике надпись была шириной 21 пиксель, и из этого пятна апскейлер дорисовал чужие буквы. Перерисовывать такое генерацией бессмысленно. Я затёр испорченную надпись фактурой ткани с того же отворота и поставил на её место настоящий логотип с фото бренда спереди, в масштабе по ширине пояса: 7% ширины, как у бренда.",
+  "uk": "Логотип на поясі апскейлер зіпсував. В оригіналі напис був шириною 21 піксель, і з цієї плями апскейлер домалював чужі літери. Перемальовувати таке генерацією безглуздо. Я затер зіпсований напис фактурою тканини з того самого відвороту й поставив на його місце справжній логотип із фото бренду спереду, у масштабі за шириною пояса: 7% ширини, як у бренду."
+ },
+ "s090": {
+  "en": "Left: what the upscaler made of the tiny logo. Right: the brand’s logo transferred from its photo, blurred in this article.",
+  "ru": "Слева то, что апскейлер сделал из крошечного логотипа. Справа логотип бренда, перенесённый с его фото, в статье он размыт.",
+  "uk": "Ліворуч те, що апскейлер зробив із крихітного логотипа. Праворуч логотип бренду, перенесений з його фото, у статті він розмитий."
+ },
+ "s091": {
+  "en": "On the back and the detail the logo came out 18% and 15% larger than the brand’s. Here I managed without foreign pixels: I removed the lettering, covered the spot with texture from the same row of fabric and placed a reduced copy of our own lettering on the same centre. The deviation is now +6% and −5%, within tolerance.",
+  "ru": "На спине и детали логотип вышел крупнее бренда на 18% и 15%. Здесь я обошёлся без чужих пикселей: убрал надпись, закрыл место фактурой с той же строки ткани и поставил уменьшенную копию нашей же надписи по тому же центру. Теперь отклонение +6% и −5%, в пределах допуска.",
+  "uk": "На спині й деталі логотип вийшов більшим за бренд на 18% і 15%. Тут я обійшовся без чужих пікселів: прибрав напис, закрив місце фактурою з того самого рядка тканини й поставив зменшену копію нашого ж напису по тому самому центру. Тепер відхилення +6% і −5%, у межах допуску."
+ },
+ "s092": {
+  "en": "I cropped the detail to 2:3, as the brief requires: I cut the background strips at the sides, and the garment and both hands stayed in frame. I matched its colour to the brand’s close-up, the fabric’s lightness, saturation and hue, without touching skin, logo and stitching. ΔE was 3.0 and became 0.7.",
+  "ru": "Деталь я обрезал до 2:3, как требует бриф: срезал полосы фона по бокам, вещь и обе руки остались в кадре. Её цвет я привёл к крупному плану бренда, светлоту, насыщенность и цветовой тон ткани, не трогая кожу, логотип и строчки. ΔE было 3,0, стало 0,7.",
+  "uk": "Деталь я обрізав до 2:3, як вимагає бриф: зрізав смуги фону з боків, річ і обидві руки залишилися в кадрі. Її колір я привів до великого плану бренду, світлоту, насиченість і колірний тон тканини, не чіпаючи шкіру, логотип і строчки. ΔE було 3,0, стало 0,7."
+ },
+ "s093": {
+  "en": "The detail before and after colour correction to the brand’s close-up. Logo blurred.",
+  "ru": "Деталь до и после правки цвета по крупному плану бренда. Логотип размыт.",
+  "uk": "Деталь до і після правки кольору за великим планом бренду. Логотип розмитий."
+ },
+ "s094": {
+  "en": "The automated check found three of my mistakes",
+  "ru": "Автопроверка нашла три моих ошибки",
+  "uk": "Автоперевірка знайшла три мої помилки"
+ },
+ "s095": {
+  "en": "Checking each batch by hand took me about 10 minutes, so I asked Claude Code to turn this case’s scripts into a separate tool, pqa. It compares every variant with the brand’s photo by fabric and background colour in ΔE, logo size and position, texture, framing and format, and then ranks the batch. I gave the task as a master prompt in English together with reference measurements for all 24 variants.",
+  "ru": "Ручная проверка каждого батча занимала у меня около 10 минут, поэтому из скриптов этого кейса я заказал Claude Code отдельный инструмент, pqa. Он сверяет каждый вариант с фото бренда по цвету ткани и фона в ΔE, размеру и месту логотипа, фактуре, кадрированию и формату, а потом ранжирует батч. Задание я отдал мастер-промптом на английском вместе с эталонными замерами по всем 24 вариантам.",
+  "uk": "Ручна перевірка кожного батчу забирала в мене близько 10 хвилин, тому зі скриптів цього кейсу я замовив у Claude Code окремий інструмент, pqa. Він звіряє кожен варіант із фото бренду за кольором тканини й фону в ΔE, розміром і місцем логотипа, фактурою, кадруванням і форматом, а потім ранжує батч. Завдання я віддав майстер-промптом англійською разом з еталонними замірами за всіма 24 варіантами."
+ },
+ "s096": {
+  "en": "In 41 minutes of active work Claude Code built the core. It checked its CIEDE2000 formula against the 34 Sharma test pairs, and all of them matched. A full frame is checked in 2–4 seconds. On the first version of the code my best variants came first in every batch. And along the way it found three errors in my reference measurements.",
+  "ru": "За 41 минуту активной работы Claude Code собрал ядро. Формулу CIEDE2000 он сверил на 34 тестовых парах Sharma, все сошлись. Полный кадр проверяется за 2–4 секунды. На первой версии кода мои лучшие варианты вышли первыми во всех батчах. А по дороге он нашёл три ошибки в моих эталонах.",
+  "uk": "За 41 хвилину активної роботи Claude Code зібрав ядро. Формулу CIEDE2000 він звірив на 34 тестових парах Sharma, усі зійшлися. Повний кадр перевіряється за 2–4 секунди. На першій версії коду мої найкращі варіанти вийшли першими в усіх батчах. А дорогою він знайшов три помилки в моїх еталонах."
+ },
+ "s097": {
+  "en": "The first was in the fabric mask. I cut the fabric off by hue at 53° so as not to catch the hair. On the detail the fabric shifted into yellow, and the mask took seven times less fabric than the frame has, and precisely the part that looks like the brand. Hence my conclusion: “the colour matches, no correction needed”. With a mask that takes all the fabric, it came out at ΔE 3.0. The automated check separated the hair differently: hair is twice as saturated as the fabric.",
+  "ru": "Первая в маске ткани. Я отсекал ткань по цветовому тону до 53°, чтобы не цеплять волосы. На детали ткань ушла в жёлтый, и маска взяла в семь раз меньше ткани, чем есть в кадре, причём именно ту часть, что похожа на бренд. Отсюда мой вывод «цвет совпал, править не нужно». С маской, которая берёт всю ткань, вышло ΔE 3,0. Волосы автомат отсёк по-другому: они вдвое насыщеннее ткани.",
+  "uk": "Перша в масці тканини. Я відсікав тканину за колірним тоном до 53°, щоб не чіпляти волосся. На деталі тканина пішла в жовтий, і маска взяла в сім разів менше тканини, ніж є в кадрі, причому саме ту частину, що схожа на бренд. Звідси мій висновок «колір збігся, правити не треба». З маскою, яка бере всю тканину, вийшло ΔE 3,0. Волосся автомат відсік інакше: воно вдвічі насиченіше за тканину."
+ },
+ "s098": {
+  "en": "The second was in the logo size. I measured the width of the panel under the logo too close to the lettering, where a seam cuts it. The automated check takes the widest clean section within the lettering’s height below it. By that measurement the GPT key shot was larger than the brand’s not 1.6 times but 1.4. The logo figures in section 05 would shift by 5–10%; the conclusion there stays the same.",
+  "ru": "Вторая в размере логотипа. Ширину панели под логотипом я мерил слишком близко к надписи, где её обрезает шов. Автомат берёт самый широкий чистый участок в пределах высоты надписи под ней. По этому замеру ключевой кадр GPT был крупнее бренда не в 1,6 раза, а в 1,4. Цифры логотипа в разделе 05 сдвинулись бы на 5–10%, вывод там тот же.",
+  "uk": "Друга в розмірі логотипа. Ширину панелі під логотипом я міряв надто близько до напису, де її обрізає шов. Автомат бере найширшу чисту ділянку в межах висоти напису під ним. За цим заміром ключовий кадр GPT був більшим за бренд не в 1,6 раза, а в 1,4. Цифри логотипа в розділі 05 зсунулися б на 5–10%, висновок там той самий."
+ },
+ "s099": {
+  "en": "The third was in the threshold for the set. I set a warning for when the shots of a set differ in colour by more than 2. But the brand’s own shots differ by up to 3.0, because the close-up is shot darker than the back, and the threshold would have complained about the brand itself. Now each pair of our shots is compared with the same pair of the brand’s.",
+  "ru": "Третья в пороге для набора. Я поставил предупреждение на случай, если кадры набора расходятся по цвету больше чем на 2. Но собственные кадры бренда расходятся до 3,0, потому что крупный план снят темнее спины, и порог ругался бы на сам бренд. Теперь каждая пара наших кадров сравнивается с той же парой у бренда.",
+  "uk": "Третя в порозі для набору. Я поставив попередження на випадок, якщо кадри набору розходяться за кольором більше ніж на 2. Але власні кадри бренду розходяться до 3,0, бо великий план знятий темніше за спину, і поріг лаявся б на сам бренд. Тепер кожна пара наших кадрів порівнюється з тією самою парою в бренду."
+ },
+ "s100": {
+  "en": "Every colour figure in this article was recalculated with the new mask.",
+  "ru": "Все цифры цвета в этой статье пересчитаны новой маской.",
+  "uk": "Усі цифри кольору в цій статті перераховані новою маскою."
+ },
+ "s101": {
+  "en": "What came out and what goes to the client",
+  "ru": "Что получилось и что уходит клиенту",
+  "uk": "Що вийшло і що йде клієнту"
+ },
+ "s102": {
+  "en": "Four shots in the brand’s template on one model, all 2:3 at 2336×3504. Fabric colour differs from the brand’s photo of the same angle by ΔE 0.2–1.1, the logos sit in their places and match the brand’s size within 6%, the skin is matte.",
+  "ru": "Четыре кадра в шаблоне бренда на одной модели, все в 2:3 и 2336×3504. Цвет ткани отличается от фото бренда того же ракурса на ΔE 0,2–1,1, логотипы стоят на своих местах и совпадают с брендом по размеру в пределах 6%, кожа матовая.",
+  "uk": "Чотири кадри в шаблоні бренду на одній моделі, усі у 2:3 і 2336×3504. Колір тканини відрізняється від фото бренду того самого ракурсу на ΔE 0,2–1,1, логотипи стоять на своїх місцях і збігаються з брендом за розміром у межах 6%, шкіра матова."
+ },
+ "s103": {
+  "en": "Walk",
+  "ru": "Шаг",
+  "uk": "Крок"
+ },
+ "s104": {
+  "en": "Front",
+  "ru": "Спереди",
+  "uk": "Спереду"
+ },
+ "s105": {
+  "en": "Back",
+  "ru": "Спина",
+  "uk": "Спина"
+ },
+ "s106": {
+  "en": "Detail",
+  "ru": "Деталь",
+  "uk": "Деталь"
+ },
+ "s107": {
+  "en": "The final set in product-page order, every shot 2336×3504. ΔE from the brand’s photo of the same angle. Logos are blurred only for this article.",
+  "ru": "Финальный набор в порядке карточки товара, все кадры 2336×3504. ΔE с фото бренда того же ракурса. Логотипы размыты только для этой статьи.",
+  "uk": "Фінальний набір у порядку картки товару, усі кадри 2336×3504. ΔE з фото бренду того самого ракурсу. Логотипи розмиті лише для цієї статті."
+ },
+ "s108": {
+  "en": "The proposal includes these four photos and a board where they sit next to the product pages from the brand’s site. I don’t show the board here because it contains the brand’s photos. In the letter I answer the three questions from the job post, go through the client’s five tests from section 01 and describe the system: two or three consistent models in Soul ID, so the shop looks like one photo shoot, and background and framing templates for each category. I name the riskiest spot in their palette directly: two close browns that a generator quietly mixes up. That’s why I check every shot against a colour sample from the supplier’s photo, and if the supplier shot only the front, I say there is no back view instead of inventing one. The letter ends with an offer: the supplier’s photos of one product, and I deliver its set as a paid test.",
+  "ru": "В отклик идут эти четыре фото и доска, где они стоят рядом с карточками с сайта бренда. Доску я здесь не показываю: на ней фото бренда. В письме я отвечаю на три вопроса из вакансии, разбираю пять проб клиента из раздела 01 и описываю систему: две-три постоянные модели в Soul ID, чтобы магазин выглядел как одна съёмка, и шаблоны фона и кадрирования для каждой категории. Самое рискованное место их палитры я называю прямо: два близких коричневых, которые генератор незаметно путает. Поэтому каждый кадр я сверяю с образцом цвета с фото поставщика, а если поставщик снял только перед, сообщаю, что спинки нет, вместо того чтобы её дорисовать. Заканчивается письмо предложением: фото поставщика одного товара, и я сдаю его набор как платный тест.",
+  "uk": "У відгук ідуть ці чотири фото й дошка, де вони стоять поруч із картками із сайту бренду. Дошку я тут не показую: на ній фото бренду. У листі я відповідаю на три питання з вакансії, розбираю п’ять проб клієнта з розділу 01 і описую систему: дві-три постійні моделі в Soul ID, щоб магазин виглядав як одна зйомка, і шаблони фону й кадрування для кожної категорії. Найризикованіше місце їхньої палітри я називаю прямо: два близькі коричневі, які генератор непомітно плутає. Тому кожен кадр я звіряю зі зразком кольору з фото постачальника, а якщо постачальник зняв лише перед, повідомляю, що спинки немає, замість того щоб її домалювати. Закінчується лист пропозицією: фото постачальника одного товару, і я здаю його набір як платний тест."
+ },
+ "s109": {
+  "en": "This set shaped my process for working with brands. I take the template from their site. I measure every batch: fabric and background colour in ΔE, logo size and position, texture contrast. In prompts I tie colour to the brand’s photos, and I fix local defects in code. Batch checks are now done by pqa: a few seconds per shot instead of ten minutes by hand.",
+  "ru": "Из этого набора сложился мой порядок работы с брендами. Шаблон я беру с их сайта. Каждый батч меряю: цвет ткани и фона в ΔE, размер и место логотипа, контраст фактуры. Цвет в промптах привязываю к фото бренда, а локальные дефекты правлю кодом. Проверку батча теперь делает pqa, несколько секунд на кадр вместо десяти минут вручную.",
+  "uk": "З цього набору склався мій порядок роботи з брендами. Шаблон я беру з їхнього сайту. Кожен батч міряю: колір тканини й фону в ΔE, розмір і місце логотипа, контраст фактури. Колір у промптах прив’язую до фото бренду, а локальні дефекти правлю кодом. Перевірку батчу тепер робить pqa, кілька секунд на кадр замість десяти хвилин вручну."
+ },
+ "s110": {
+  "en": "Need the same kind of set for your brand?",
+  "ru": "Нужен такой же набор для вашего бренда?",
+  "uk": "Потрібен такий самий набір для вашого бренду?"
+ },
+ "s111": {
+  "en": "Send photos of one product, and I’ll produce its product-page shots as a paid test: in your template, on a consistent model and with colour checked against your photos.",
+  "ru": "Пришлите фото одного товара, и я соберу его кадры для карточки как платный тест: в вашем шаблоне, на постоянной модели и со сверкой цвета по вашим фото.",
+  "uk": "Надішліть фото одного товару, і я зберу його кадри для картки як платний тест: у вашому шаблоні, на постійній моделі та зі звіркою кольору за вашими фото."
+ },
+ "s112": {
+  "en": "Email",
+  "ru": "Почта",
+  "uk": "Пошта"
+ },
+ "s113": {
+  "en": "Copy",
+  "ru": "Копировать",
+  "uk": "Копіювати"
+ },
+ "s114": {
+  "en": "Portfolio",
+  "ru": "Портфолио",
+  "uk": "Портфоліо"
+ },
+ "s115": {
+  "en": "Upwork profile",
+  "ru": "Профиль на Upwork",
+  "uk": "Профіль на Upwork"
+ },
+ "s116": {
+  "en": "Yura Sachenko · AI visuals for fashion and e-commerce · All images in this article are generated; the brand took no part in the work.",
+  "ru": "Юра Саченко · AI-визуал для fashion и e-commerce · Все изображения в статье сгенерированы, бренд в работе не участвовал.",
+  "uk": "Юра Саченко · ШІ-візуал для fashion і e-commerce · Усі зображення в статті згенеровані, бренд у роботі участі не брав."
+ },
+ "s117": {
+  "en": "Copy prompt",
+  "ru": "Копировать промпт",
+  "uk": "Копіювати промпт"
+ },
+ "s118": {
+  "en": "Full-length AI model in a grey tank and mesh ballet flats on a warm light background",
+  "ru": "AI-модель в полный рост в серой майке и сетчатых балетках на тёплом светлом фоне",
+  "uk": "ШІ-модель на повний зріст у сірій майці й сітчастих балетках на теплому світлому фоні"
+ },
+ "s119": {
+  "en": "Three-quarter portrait of the same model",
+  "ru": "Портрет той же модели в три четверти",
+  "uk": "Портрет тієї самої моделі в три чверті"
+ },
+ "s120": {
+  "en": "Copy prompt",
+  "ru": "Копировать промпт",
+  "uk": "Копіювати промпт"
+ },
+ "s121": {
+  "en": "GPT Image 2.6 key shot: the model in the chocolate set, front view",
+  "ru": "Ключевой кадр GPT Image 2.6: модель в шоколадном комплекте спереди",
+  "uk": "Ключовий кадр GPT Image 2.6: модель у шоколадному комплекті спереду"
+ },
+ "s122": {
+  "en": "Seedream 5.5 key shot: the same model, the fabric noticeably darker",
+  "ru": "Ключевой кадр Seedream 5.5: та же модель, ткань заметно темнее",
+  "uk": "Ключовий кадр Seedream 5.5: та сама модель, тканина помітно темніша"
+ },
+ "s123": {
+  "en": "Copy prompt",
+  "ru": "Копировать промпт",
+  "uk": "Копіювати промпт"
+ },
+ "s124": {
+  "en": "Front of the set",
+  "ru": "Фронт набора",
+  "uk": "Фронт набору"
+ },
+ "s125": {
+  "en": "GPT three-quarter walk; the colour matches the front",
+  "ru": "Шаг в три четверти от GPT, цвет совпадает с фронтом",
+  "uk": "Крок у три чверті від GPT, колір збігається з фронтом"
+ },
+ "s126": {
+  "en": "The same front of the set",
+  "ru": "Тот же фронт набора",
+  "uk": "Той самий фронт набору"
+ },
+ "s127": {
+  "en": "Seedream walk: darker fabric, thinner figure",
+  "ru": "Шаг от Seedream: ткань темнее, фигура тоньше",
+  "uk": "Крок від Seedream: тканина темніша, фігура тонша"
+ },
+ "s128": {
+  "en": "Copy prompt",
+  "ru": "Копировать промпт",
+  "uk": "Копіювати промпт"
+ },
+ "s129": {
+  "en": "Front before and after colour correction",
+  "ru": "Фронт до и после цветокоррекции",
+  "uk": "Фронт до і після кольорокорекції"
+ },
+ "s130": {
+  "en": "Walk before and after colour correction",
+  "ru": "Шаг до и после цветокоррекции",
+  "uk": "Крок до і після кольорокорекції"
+ },
+ "s131": {
+  "en": "Back before and after: the reddish brown became chocolate",
+  "ru": "Спина до и после: красноватый коричневый стал шоколадным",
+  "uk": "Спина до і після: червонуватий коричневий став шоколадним"
+ },
+ "s132": {
+  "en": "Copy prompt",
+  "ru": "Копировать промпт",
+  "uk": "Копіювати промпт"
+ },
+ "s133": {
+  "en": "Top fabric before and after: heather stripes softened, the grain kept",
+  "ru": "Ткань топа до и после: полосы меланжа ослаблены, зерно сохранилось",
+  "uk": "Тканина топу до і після: смуги меланжу послаблені, зерно збереглося"
+ },
+ "s134": {
+  "en": "Neck strap before and after: reddish became chocolate, like the top",
+  "ru": "Ремешок на шее до и после: красноватый стал шоколадным, как топ",
+  "uk": "Ремінець на шиї до і після: червонуватий став шоколадним, як топ"
+ },
+ "s135": {
+  "en": "After the upscale the waistband logo turned into a set of foreign letters; on the right, in its place, the brand’s logo, blurred for the article",
+  "ru": "Логотип на поясе после апскейла превратился в набор чужих букв; справа на его месте логотип бренда, размытый для статьи",
+  "uk": "Логотип на поясі після апскейлу перетворився на набір чужих літер; праворуч на його місці логотип бренду, розмитий для статті"
+ },
+ "s136": {
+  "en": "Back detail before and after colour correction: the fabric became darker and moved from yellow to chocolate",
+  "ru": "Деталь спины до и после правки цвета: ткань стала темнее и ушла из жёлтого в шоколадный",
+  "uk": "Деталь спини до і після правки кольору: тканина стала темнішою й пішла з жовтого в шоколадний"
+ },
+ "s137": {
+  "en": "Final shot: three-quarter walk",
+  "ru": "Финальный кадр: шаг в три четверти",
+  "uk": "Фінальний кадр: крок у три чверті"
+ },
+ "s138": {
+  "en": "Final shot: front",
+  "ru": "Финальный кадр: спереди",
+  "uk": "Фінальний кадр: спереду"
+ },
+ "s139": {
+  "en": "Final shot: back",
+  "ru": "Финальный кадр: спиной",
+  "uk": "Фінальний кадр: спиною"
+ },
+ "s140": {
+  "en": "Final shot: back detail",
+  "ru": "Финальный кадр: деталь спины",
+  "uk": "Фінальний кадр: деталь спини"
+ },
+ "s141": {
+  "en": "Copy the email address",
+  "ru": "Скопировать адрес почты",
+  "uk": "Скопіювати адресу пошти"
+ },
+ "copy.done": {
+  "en": "Copied",
+  "ru": "Скопировано",
+  "uk": "Скопійовано"
+ },
+ "copy.fail": {
+  "en": "Selected, press Ctrl+C",
+  "ru": "Выделено, нажмите Ctrl+C",
+  "uk": "Виділено, натисніть Ctrl+C"
+ },
+ "meta.title": {
+  "en": "GPT Image 2.6 vs Seedream 5.5 — AI product photo case study",
+  "ru": "GPT Image 2.6 против Seedream 5.5 — кейс AI-фото товара",
+  "uk": "GPT Image 2.6 проти Seedream 5.5 — кейс ШІ-фото товару"
+ },
+ "meta.desc": {
+  "en": "Case study: four apparel shots on an AI model, checked against the brand’s photos by colour, logo and texture measurements.",
+  "ru": "Кейс: четыре кадра одежды на AI-модели, сверенные с фото бренда по замерам цвета, логотипа и фактуры.",
+  "uk": "Кейс: чотири кадри одягу на ШІ-моделі, звірені з фото бренду за замірами кольору, логотипа й фактури."
+ }
+}

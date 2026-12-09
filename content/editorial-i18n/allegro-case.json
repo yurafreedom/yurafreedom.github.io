@@ -1,0 +1,209 @@
+{
+ "segments": [
+  {
+   "en": "A transparent case study of a private-company take-home assignment, the financial logic behind it and how I used AI to learn the analysis.",
+   "ru": "Прозрачный разбор тестового задания частной компании: финансовая логика за ним и то, как я использовал AI, чтобы разобраться в анализе.",
+   "uk": "Прозорий розбір тестового завдання приватної компанії: фінансова логіка за ним і те, як я використав ШІ, щоб розібратися в аналізі."
+  },
+  {
+   "en": "Allegro Analyst Challenge — Yurii Sachenko",
+   "ru": "Тестовое задание аналитика Allegro — Юрий Саченко",
+   "uk": "Тестове завдання аналітика Allegro — Юрій Саченко"
+  },
+  {
+   "en": "[ ANALYTICS / JOB EXERCISE / 2026 ]",
+   "ru": "[ АНАЛИТИКА / ТЕСТОВОЕ ЗАДАНИЕ / 2026 ]",
+   "uk": "[ АНАЛІТИКА / ТЕСТОВЕ ЗАВДАННЯ / 2026 ]"
+  },
+  {
+   "en": "MARKETPLACE<br/><em>ANALYST CHALLENGE.</em>",
+   "ru": "ЗАДАНИЕ<br/><em>АНАЛИТИКА МАРКЕТПЛЕЙСА.</em>",
+   "uk": "ЗАВДАННЯ<br/><em>АНАЛІТИКА МАРКЕТПЛЕЙСУ.</em>"
+  },
+  {
+   "en": "[ 01 / CONTEXT ]",
+   "ru": "[ 01 / КОНТЕКСТ ]",
+   "uk": "[ 01 / КОНТЕКСТ ]"
+  },
+  {
+   "en": "A hiring exercise, not a client deployment.",
+   "ru": "Задание при найме, а не внедрение у клиента.",
+   "uk": "Завдання під час найму, а не впровадження в клієнта."
+  },
+  {
+   "en": "I completed an analytical take-home challenge related to Allegro marketplace sales, advertising and SKU performance as part of an application to a private business. It was a learning experience; I do not claim that I was employed by Allegro or that recommendations were implemented in production.",
+   "ru": "Я выполнил аналитическое тестовое задание о продажах, рекламе и эффективности SKU на маркетплейсе Allegro в рамках отклика на вакансию частной компании. Это был учебный опыт: я не утверждаю, что работал в Allegro или что мои рекомендации внедрили в работу.",
+   "uk": "Я виконав аналітичне тестове завдання про продажі, рекламу та ефективність SKU на маркетплейсі Allegro в межах відгуку на вакансію приватної компанії. Це був навчальний досвід: я не стверджую, що працював в Allegro чи що мої рекомендації впровадили в роботу."
+  },
+  {
+   "en": "DISCLOSURE / AI-ASSISTED",
+   "ru": "ОГОВОРКА / С ПОМОЩЬЮ AI",
+   "uk": "ЗАСТЕРЕЖЕННЯ / ЗА ДОПОМОГОЮ ШІ"
+  },
+  {
+   "en": "How Claude helped",
+   "ru": "Как помог Claude",
+   "uk": "Як допоміг Claude"
+  },
+  {
+   "en": "I worked with Claude Fable 5.1 (as named in my own project notes) to interpret the tasks, understand the mathematics and formulas, challenge assumptions and organize the analysis. The value I demonstrate is understanding and communicating the reasoning, not completing this test unaided.",
+   "ru": "Я работал с Claude Fable 5.1 (так модель названа в моих заметках по проекту), чтобы разобрать задания, понять математику и формулы, проверить допущения и упорядочить анализ. Я показываю умение понимать и объяснять логику решения, а не то, что прошёл тест без посторонней помощи.",
+   "uk": "Я працював із Claude Fable 5.1 (так модель названо в моїх нотатках до проєкту), щоб розібрати завдання, зрозуміти математику й формули, перевірити припущення та впорядкувати аналіз. Я показую вміння розуміти й пояснювати логіку рішення, а не те, що пройшов тест без сторонньої допомоги."
+  },
+  {
+   "en": "[ 02 / ANALYTICAL FRAMEWORK ]",
+   "ru": "[ 02 / АНАЛИТИЧЕСКАЯ РАМКА ]",
+   "uk": "[ 02 / АНАЛІТИЧНА РАМКА ]"
+  },
+  {
+   "en": "TASK 01",
+   "ru": "ЗАДАЧА 01",
+   "uk": "ЗАВДАННЯ 01"
+  },
+  {
+   "en": "Where is sales plan slipping?",
+   "ru": "Где проседает план продаж?",
+   "uk": "Де провисає план продажів?"
+  },
+  {
+   "en": "Decompose monthly shortfalls into product categories and SKU-level drivers: traffic, CTR, conversion, pricing, stock availability and ad delivery.",
+   "ru": "Разложить месячное отставание по категориям товаров и факторам на уровне SKU: трафик, CTR, конверсия, цена, наличие на складе и показы рекламы.",
+   "uk": "Розкласти місячне відставання за категоріями товарів і чинниками на рівні SKU: трафік, CTR, конверсія, ціна, наявність на складі та покази реклами."
+  },
+  {
+   "en": "TASK 02",
+   "ru": "ЗАДАЧА 02",
+   "uk": "ЗАВДАННЯ 02"
+  },
+  {
+   "en": "Is turnover profitable?",
+   "ru": "Приносит ли оборот прибыль?",
+   "uk": "Чи приносить обіг прибуток?"
+  },
+  {
+   "en": "Separate revenue from contribution profit, include product costs and fees, calculate advertising break-even points and prioritize actions by expected margin.",
+   "ru": "Отделить выручку от маржинальной прибыли, учесть себестоимость и комиссии, рассчитать точки безубыточности рекламы и расставить приоритеты действий по ожидаемой марже.",
+   "uk": "Відокремити виручку від маржинального прибутку, урахувати собівартість і комісії, розрахувати точки беззбитковості реклами та розставити пріоритети дій за очікуваною маржею."
+  },
+  {
+   "en": "TASK 03",
+   "ru": "ЗАДАЧА 03",
+   "uk": "ЗАВДАННЯ 03"
+  },
+  {
+   "en": "What action changes the outcome?",
+   "ru": "Какое действие меняет результат?",
+   "uk": "Яка дія змінює результат?"
+  },
+  {
+   "en": "Use data to propose testable next steps, define success metrics and revisit forecasts rather than choosing actions from intuition alone.",
+   "ru": "На основе данных предложить проверяемые следующие шаги, задать метрики успеха и пересматривать прогнозы, а не выбирать действия по одной интуиции.",
+   "uk": "На основі даних запропонувати перевірювані наступні кроки, визначити метрики успіху й переглядати прогнози, а не обирати дії лише за інтуїцією."
+  },
+  {
+   "en": "[ 03 / FORMULAS &amp; REASONING ]",
+   "ru": "[ 03 / ФОРМУЛЫ И ЛОГИКА ]",
+   "uk": "[ 03 / ФОРМУЛИ Й ЛОГІКА ]"
+  },
+  {
+   "en": "Numbers should drive decisions.",
+   "ru": "Решения должны опираться на цифры.",
+   "uk": "Рішення мають спиратися на цифри."
+  },
+  {
+   "en": "Revenue = Views × CTR × Conversion × Price<br/>Contribution = Revenue − COGS − Fees − Delivery − Ads<br/>Break-even ROAS = 1 / Pre-ad Contribution Margin",
+   "ru": "Выручка = Просмотры × CTR × Конверсия × Цена<br/>Маржинальная прибыль = Выручка − Себестоимость − Комиссии − Доставка − Реклама<br/>ROAS безубыточности = 1 / Маржинальность до рекламы",
+   "uk": "Виручка = Перегляди × CTR × Конверсія × Ціна<br/>Маржинальний прибуток = Виручка − Собівартість − Комісії − Доставка − Реклама<br/>ROAS беззбитковості = 1 / Маржинальність до реклами"
+  },
+  {
+   "en": "These are analytical frameworks, not evidence of realized client revenue. The original company dataset is not published here without confirmation of permission.",
+   "ru": "Это аналитические рамки, а не подтверждение реальной выручки клиента. Исходный набор данных компании здесь не публикуется без подтверждённого разрешения.",
+   "uk": "Це аналітичні рамки, а не підтвердження реальної виручки клієнта. Вихідний набір даних компанії тут не публікується без підтвердженого дозволу."
+  },
+  {
+   "en": "Prioritize the causes",
+   "ru": "Ранжировать причины",
+   "uk": "Ранжувати причини"
+  },
+  {
+   "en": "In the exercise, different SKU shortfalls suggested different hypotheses: price competitiveness, advertising reach, and unavailable stock. Each requires different verification before changing prices, bids or purchasing plans.",
+   "ru": "В задании отставание по разным SKU указывало на разные гипотезы: конкурентоспособность цены, охват рекламы и отсутствие товара на складе. Каждую нужно проверять по-своему, прежде чем менять цены, ставки или планы закупок.",
+   "uk": "У завданні відставання за різними SKU вказувало на різні гіпотези: конкурентоспроможність ціни, охоплення реклами та відсутність товару на складі. Кожну треба перевіряти по-своєму, перш ніж змінювати ціни, ставки чи плани закупівель."
+  },
+  {
+   "en": "Estimate the recoverable future",
+   "ru": "Оценить, что ещё можно вернуть",
+   "uk": "Оцінити, що ще можна повернути"
+  },
+  {
+   "en": "The challenge required distinguishing lost historical sales from sales that might still be influenced during the remaining month, and explicitly stating assumptions behind each scenario.",
+   "ru": "Задание требовало отличать уже потерянные продажи от тех, на которые ещё можно повлиять до конца месяца, и явно проговаривать допущения за каждым сценарием.",
+   "uk": "Завдання вимагало відрізняти вже втрачені продажі від тих, на які ще можна вплинути до кінця місяця, і явно проговорювати припущення за кожним сценарієм."
+  },
+  {
+   "en": "[ 04 / FIRST 30 DAYS PLAN ]",
+   "ru": "[ 04 / ПЛАН НА ПЕРВЫЕ 30 ДНЕЙ ]",
+   "uk": "[ 04 / ПЛАН НА ПЕРШІ 30 ДНІВ ]"
+  },
+  {
+   "en": "How I would set up the rhythm.",
+   "ru": "Как бы я выстроил ритм работы.",
+   "uk": "Як би я вибудував ритм роботи."
+  },
+  {
+   "en": "DAYS 01–05",
+   "ru": "ДНИ 01–05",
+   "uk": "ДНІ 01–05"
+  },
+  {
+   "en": "Audit data access, reconcile top SKUs, define baseline, build a daily plan-versus-actual view.",
+   "ru": "Проверить доступ к данным, сверить топовые SKU, зафиксировать базовый уровень, собрать ежедневный отчёт «план — факт».",
+   "uk": "Перевірити доступ до даних, звірити топові SKU, зафіксувати базовий рівень, зібрати щоденний звіт «план — факт»."
+  },
+  {
+   "en": "DAYS 06–12",
+   "ru": "ДНИ 06–12",
+   "uk": "ДНІ 06–12"
+  },
+  {
+   "en": "Introduce daily exception detection and a weekly unit-economics report; investigate the highest-value losses.",
+   "ru": "Ввести ежедневный поиск отклонений и еженедельный отчёт по юнит-экономике; разобрать самые дорогие потери.",
+   "uk": "Запровадити щоденний пошук відхилень і щотижневий звіт із юніт-економіки; розібрати найдорожчі втрати."
+  },
+  {
+   "en": "DAYS 13–20",
+   "ru": "ДНИ 13–20",
+   "uk": "ДНІ 13–20"
+  },
+  {
+   "en": "Track actions as experiments; measure actual profit and cohort-level SKU launch performance.",
+   "ru": "Вести действия как эксперименты; измерять фактическую прибыль и результаты запуска SKU по когортам.",
+   "uk": "Вести дії як експерименти; вимірювати фактичний прибуток і результати запуску SKU за когортами."
+  },
+  {
+   "en": "DAYS 21–30",
+   "ru": "ДНИ 21–30",
+   "uk": "ДНІ 21–30"
+  },
+  {
+   "en": "Stabilize reporting cadence, review sourcing opportunities and prepare next-month priorities.",
+   "ru": "Стабилизировать ритм отчётности, пересмотреть возможности закупок и подготовить приоритеты на следующий месяц.",
+   "uk": "Стабілізувати ритм звітності, переглянути можливості закупівель і підготувати пріоритети на наступний місяць."
+  },
+  {
+   "en": "<strong>Publication note:</strong> The uploaded original CSV includes the private hiring exercise and my filled answers. It remains outside this public prototype pending sanitization; the 30-day plan is summarized rather than silently published in full.",
+   "ru": "<strong>О публикации:</strong> исходный CSV содержит закрытое тестовое задание и мои заполненные ответы. До очистки от конфиденциальных данных он не входит в публичную версию, поэтому план на 30 дней приведён кратко, а не опубликован целиком.",
+   "uk": "<strong>Про публікацію:</strong> вихідний CSV містить закрите тестове завдання та мої заповнені відповіді. До очищення від конфіденційних даних він не входить до публічної версії, тому план на 30 днів наведено стисло, а не опубліковано повністю."
+  },
+  {
+   "en": "What this reveals.",
+   "ru": "Что это показывает.",
+   "uk": "Що це показує."
+  },
+  {
+   "en": "My ability to learn through AI-assisted problem solving, understand how marketing metrics affect profit and communicate an operational plan. It complements practical work with Meta CAPI, GA4/GTM, campaign production and marketing automation.",
+   "ru": "Умение учиться, решая задачи с помощью AI, понимать, как маркетинговые метрики влияют на прибыль, и доносить операционный план. Это дополняет мою практическую работу с Meta CAPI, GA4/GTM, производством рекламных кампаний и автоматизацией маркетинга.",
+   "uk": "Уміння навчатися, розв’язуючи задачі за допомогою ШІ, розуміти, як маркетингові метрики впливають на прибуток, і доносити операційний план. Це доповнює мою практичну роботу з Meta CAPI, GA4/GTM, виробництвом рекламних кампаній і автоматизацією маркетингу."
+  }
+ ]
+}

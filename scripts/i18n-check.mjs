@@ -10,6 +10,7 @@ for(const c of locales){
  const copy=JSON.parse(fs.readFileSync(path.join(root,`locales/${c}.projects.json`)));
  for(const p of projects){
   for(const key of ['title','eyebrow','summary','challenge','approach','outcome','stage','privacy']){
+   if(!p[key]||(Array.isArray(p[key])&&!p[key].length))continue; // nothing to translate where the EN record has no text
    const value=copy[p.id]?.[key];if(!value||(Array.isArray(value)&&value.length!==p[key]?.length))missing.push(`${c}: project ${p.id}.${key}`);
   }
  }

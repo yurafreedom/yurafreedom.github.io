@@ -1,0 +1,126 @@
+{
+  "en": {
+    "hintDesk": "Move along the keys. Click a card to open it.",
+    "hintMob": "Swipe the cards or drag along the keys.",
+    "label": "Timeline of projects",
+    "now": "NOW · DEC 2026",
+    "cards": "Project cards",
+    "prev": "Previous project",
+    "next": "Next project",
+    "close": "Close",
+    "challenge": "Challenge",
+    "approach": "Approach",
+    "outcome": "Outcome",
+    "browse": "Browse projects",
+    "open": "Open details",
+    "case": "Open the case page",
+    "projects": {
+      "one": "project",
+      "other": "projects"
+    },
+    "in": "in",
+    "band": {
+      "title": "Optical-Mechanical College",
+      "eyebrow": "EDUCATION · PERIOD",
+      "stage": "Specialty: Software Development",
+      "summary": "Four years of the Software Development specialty, the start of the path.",
+      "band": "College · Software Development",
+      "short": "College · Software Dev",
+      "bandShort": "College"
+    },
+    "cats": {
+      "visual": "AI visual",
+      "ai": "AI / data",
+      "automation": "Automation",
+      "web": "Web",
+      "creative": "Creative",
+      "product": "Products",
+      "growth": "Growth",
+      "education": "Education"
+    }
+  },
+  "ru": {
+    "hintDesk": "Ведите курсором по клавишам. Нажмите на карточку, чтобы открыть её.",
+    "hintMob": "Листайте карточки или ведите пальцем по клавишам.",
+    "label": "Таймлайн проектов",
+    "now": "СЕЙЧАС · ДЕК 2026",
+    "cards": "Карточки проектов",
+    "prev": "Предыдущий проект",
+    "next": "Следующий проект",
+    "close": "Закрыть",
+    "challenge": "Задача",
+    "approach": "Подход",
+    "outcome": "Результат",
+    "browse": "Листать проекты",
+    "open": "Открыть подробности",
+    "case": "Открыть страницу кейса",
+    "projects": {
+      "one": "проект",
+      "few": "проекта",
+      "many": "проектов",
+      "other": "проекта"
+    },
+    "in": "в",
+    "band": {
+      "title": "Оптико-механический колледж",
+      "eyebrow": "ОБРАЗОВАНИЕ · ПЕРИОД",
+      "stage": "Специальность: разработка программного обеспечения",
+      "summary": "Четыре года специальности «Разработка программного обеспечения», начало пути.",
+      "band": "Колледж · Разработка ПО",
+      "short": "Колледж · Разработка ПО",
+      "bandShort": "Колледж"
+    },
+    "cats": {
+      "visual": "AI-визуал",
+      "ai": "AI / данные",
+      "automation": "Автоматизация",
+      "web": "Веб",
+      "creative": "Креатив",
+      "product": "Продукты",
+      "growth": "Маркетинг",
+      "education": "Обучение"
+    }
+  },
+  "uk": {
+    "hintDesk": "Ведіть курсором по клавішах. Натисніть на картку, щоб відкрити її.",
+    "hintMob": "Гортайте картки або ведіть пальцем по клавішах.",
+    "label": "Таймлайн проєктів",
+    "now": "ЗАРАЗ · ГРУД 2026",
+    "cards": "Картки проєктів",
+    "prev": "Попередній проєкт",
+    "next": "Наступний проєкт",
+    "close": "Закрити",
+    "challenge": "Задача",
+    "approach": "Підхід",
+    "outcome": "Результат",
+    "browse": "Гортати проєкти",
+    "open": "Відкрити деталі",
+    "case": "Відкрити сторінку кейсу",
+    "projects": {
+      "one": "проєкт",
+      "few": "проєкти",
+      "many": "проєктів",
+      "other": "проєкту"
+    },
+    "in": "у",
+    "band": {
+      "title": "Оптико-механічний коледж",
+      "eyebrow": "ОСВІТА · ПЕРІОД",
+      "stage": "Спеціальність: розробка програмного забезпечення",
+      "summary": "Чотири роки спеціальності «Розробка програмного забезпечення», початок шляху.",
+      "band": "Коледж · Розробка ПЗ",
+      "short": "Коледж · Розробка ПЗ",
+      "bandShort": "Коледж"
+    },
+    "cats": {
+      "visual": "ШІ-візуал",
+      "ai": "ШІ / дані",
+      "automation": "Автоматизація",
+      "web": "Веб",
+      "creative": "Креатив",
+      "product": "Продукти",
+      "growth": "Маркетинг",
+      "education": "Навчання"
+    }
+  }
+}

@@ -49,5 +49,7 @@
     "CROISSANCE",
     "FORMATION"
   ],
-  "contact.bookDirect": "PRENDRE RENDEZ-VOUS ↗"
+  "contact.bookDirect": "PRENDRE RENDEZ-VOUS ↗",
+  "nav.engineering": "INGÉNIERIE ↗",
+  "nav.buildHtml": "CRÉONS ENSEMBLE <span>↗</span>"
 }

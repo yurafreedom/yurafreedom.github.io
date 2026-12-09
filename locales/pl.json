@@ -49,5 +49,7 @@
     "WZROST",
     "EDUKACJA"
   ],
-  "contact.bookDirect": "UMÓW SPOTKANIE ↗"
+  "contact.bookDirect": "UMÓW SPOTKANIE ↗",
+  "nav.engineering": "INŻYNIERIA ↗",
+  "nav.buildHtml": "STWÓRZMY COŚ <span>↗</span>"
 }

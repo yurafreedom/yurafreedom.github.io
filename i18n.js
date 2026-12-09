@@ -20,11 +20,13 @@
  function apply(code,{push=false}={}){
    if(!codes.includes(code))return;
    lang=code;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-   document.querySelectorAll('[data-i18n]').forEach(node=>{const key=node.getAttribute('data-i18n');if(locales[code]?.[key])node.textContent=t(key)});
-   document.querySelectorAll('[data-i18n-lang]').forEach(node=>node.lang=code);  // translated text inside an English island
-   document.querySelectorAll('[data-i18n-html]').forEach(node=>{const key=node.getAttribute('data-i18n-html');if(locales[code]?.[key])node.innerHTML=t(key)});
+   // A translated element takes the language it is shown in (it may sit inside an English island: lang="en" or data-i18n-lang).
+   const own=node=>{if(node.hasAttribute('lang')||node.hasAttribute('data-i18n-lang'))node.lang=code};
+   document.querySelectorAll('[data-i18n]').forEach(node=>{const key=node.getAttribute('data-i18n');if(locales[code]?.[key]){node.textContent=t(key);own(node)}});
+   document.querySelectorAll('[data-i18n-html]').forEach(node=>{const key=node.getAttribute('data-i18n-html');if(locales[code]?.[key]){node.innerHTML=t(key);own(node)}});
    document.querySelectorAll('[data-i18n-placeholder]').forEach(node=>node.placeholder=t(node.dataset.i18nPlaceholder));
    document.querySelectorAll('[data-i18n-aria]').forEach(node=>node.setAttribute('aria-label',t(node.dataset.i18nAria)));
+   document.querySelectorAll('[data-i18n-alt]').forEach(node=>node.alt=t(node.dataset.i18nAlt));
    document.querySelectorAll('select[data-language-switch]').forEach(node=>{node.value=lang;node.setAttribute('aria-label',t('ui.language'))});
    const message=document.querySelector('[data-english-content-notice]');if(message){message.hidden=lang==='en';message.textContent=t('ui.moreEnglish');message.lang=lang}
    if(push){const next=changeUrl(code)+location.search+location.hash;if(next!==location.pathname+location.search+location.hash)history.pushState({locale:code},'',next);}
@@ -39,7 +41,7 @@
    // Editorial pages have individually authored SEO metadata: do not overwrite it
    // with the generic homepage title while initializing or switching chrome locale.
    if(projectTitle || homeHero){
-     document.title=projectTitle?`${projectTitle.textContent.trim()} — Yurii Sachenko`:(lang==='en'?'Yurii Sachenko — AI Visual Production & Software Engineering':`${t('hero.line1').replace(/<[^>]*>/g,'')} — Yurii Sachenko`);
+     document.title=projectTitle?`${projectTitle.textContent.trim()} — ${locales[lang]?.['meta.name']||'Yurii Sachenko'}`:(locales[lang]?.['meta.title']||`${t('hero.line1').replace(/<[^>]*>/g,'')} — Yurii Sachenko`);
      meta('meta[name="description"]',projectTitle?(document.querySelector('.lede')?.textContent||projectTitle.textContent):(lang==='en'?'AI visual production, software engineering and selected case studies by Yurii Sachenko.':t('hero.statement').replace(/<[^>]+>/g,'')));
      meta('meta[property="og:description"]',document.querySelector('meta[name="description"]')?.content||'');
      meta('meta[property="og:title"]',document.title);

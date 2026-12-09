@@ -231,3 +231,16 @@
   .about-main h2:lang(ru), .about-main h2:lang(uk) {font-size:75px;line-height:85px}
 }
 /* END GENERATED RU STEPS */
+
+/* Labels marked up as <p> keep their interface role instead of the running-text Literata above:
+   overlines and side notes are Inter Tight (Space Grotesk on EN), the Linked Worlds note is JetBrains Mono (DM Mono on EN). */
+.overline:lang(ru), .overline:lang(uk), .small-note:lang(ru), .small-note:lang(uk) {--font:'Inter Tight',Arial,sans-serif;font-family:'Inter Tight',Arial,sans-serif}
+.worlds-note:lang(ru), .worlds-note:lang(uk) {font-family:var(--mono)}
+
+/* Case headings that used to stay English (featured cards, journey tiles, the case dialog): once translated they take
+   the Inter Tight heading treatment. Same px steps as EN: Inter Tight's cap (0.728 em) is 114% of Syne's (0.640 em),
+   inside the 90–115% band; line-height floors 1.156 sentence case, 1.126 uppercase. */
+.featured-bottom h3:lang(ru), .featured-bottom h3:lang(uk),
+.case-hero h2:lang(ru), .case-hero h2:lang(uk),
+.case-detail-grid h3:lang(ru), .case-detail-grid h3:lang(uk) {font-weight:700;letter-spacing:0;line-height:1.16}
+.journey-tile strong:lang(ru), .journey-tile strong:lang(uk) {font-weight:700;letter-spacing:0;line-height:1.13}

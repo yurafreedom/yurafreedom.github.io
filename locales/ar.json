@@ -49,5 +49,7 @@
     "النمو",
     "التعليم"
   ],
-  "contact.bookDirect": "احجز اجتماعًا ↗"
+  "contact.bookDirect": "احجز اجتماعًا ↗",
+  "nav.engineering": "الهندسة ↗",
+  "nav.buildHtml": "لنعمل معًا <span>↗</span>"
 }

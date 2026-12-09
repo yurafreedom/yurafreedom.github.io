@@ -1,0 +1,204 @@
+{
+ "segments": [
+  {
+   "en": "Why I built a treatment-history documentation concept, pitched it in English and learned from an unsuccessful startup application.",
+   "ru": "Зачем я придумал концепт документирования истории лечения, презентовал его на английском и чему научился на неудачной заявке в стартап-программу.",
+   "uk": "Навіщо я придумав концепт документування історії лікування, презентував його англійською і чого навчився на невдалій заявці до стартап-програми."
+  },
+  {
+   "en": "Hughlings / GNB Startup Story — Yurii Sachenko",
+   "ru": "Hughlings / История стартапа и GNB — Юрий Саченко",
+   "uk": "Hughlings / Історія стартапу та GNB — Юрій Саченко"
+  },
+  {
+   "en": "[ STARTUP / HEALTH TECH / 2026 ]",
+   "ru": "[ СТАРТАП / HEALTH TECH / 2026 ]",
+   "uk": "[ СТАРТАП / HEALTH TECH / 2026 ]"
+  },
+  {
+   "en": "HUGHLINGS.<br/><em>THE GNB PITCH.</em>",
+   "ru": "HUGHLINGS.<br/><em>ПИТЧ ДЛЯ GNB.</em>",
+   "uk": "HUGHLINGS.<br/><em>ПІТЧ ДЛЯ GNB.</em>"
+  },
+  {
+   "en": "[ 01 / THE THREE QUESTIONS ]",
+   "ru": "[ 01 / ТРИ ВОПРОСА ]",
+   "uk": "[ 01 / ТРИ ЗАПИТАННЯ ]"
+  },
+  {
+   "en": "What was I trying to build?",
+   "ru": "Что я пытался построить?",
+   "uk": "Що я намагався побудувати?"
+  },
+  {
+   "en": "01 / THE PROBLEM",
+   "ru": "01 / ПРОБЛЕМА",
+   "uk": "01 / ПРОБЛЕМА"
+  },
+  {
+   "en": "Why this matters",
+   "ru": "Почему это важно",
+   "uk": "Чому це важливо"
+  },
+  {
+   "en": "“Escalation in TRD already requires a documented treatment history. Today it is assembled by hand.”",
+   "ru": "«Для эскалации лечения при ТРД уже нужна задокументированная история лечения. Сегодня её собирают вручную».",
+   "uk": "«Для ескалації лікування при ТРД уже потрібна задокументована історія лікування. Сьогодні її збирають вручну»."
+  },
+  {
+   "en": "Slide 02. The concept addresses manual review of treatment history before escalation decisions in treatment-resistant depression.",
+   "ru": "Слайд 02. Концепт решает проблему ручного разбора истории лечения перед решением об эскалации терапии при терапевтически резистентной депрессии (ТРД).",
+   "uk": "Слайд 02. Концепт розв’язує проблему ручного розбору історії лікування перед рішенням про ескалацію терапії при терапевтично резистентній депресії (ТРД)."
+  },
+  {
+   "en": "02 / THE APPROACH",
+   "ru": "02 / ПОДХОД",
+   "uk": "02 / ПІДХІД"
+  },
+  {
+   "en": "What the product would do",
+   "ru": "Что делал бы продукт",
+   "uk": "Що робив би продукт"
+  },
+  {
+   "en": "“Input: the chart. Output an auditable review and the document the system requires.”",
+   "ru": "«На входе — медкарта. На выходе — проверяемый разбор и документ, которого требует система».",
+   "uk": "«На вході — медкартка. На виході — перевірюваний розбір і документ, якого вимагає система»."
+  },
+  {
+   "en": "Slide 05. A proposed evidence-linked documentation layer for clinicians, not autonomous diagnosis or prescribing.",
+   "ru": "Слайд 05. Предлагаемый слой документации для врачей с привязкой к первоисточникам, а не автономная постановка диагноза или назначение лечения.",
+   "uk": "Слайд 05. Запропонований шар документації для лікарів із прив’язкою до першоджерел, а не автономна постановка діагнозу чи призначення лікування."
+  },
+  {
+   "en": "03 / THE ASK",
+   "ru": "03 / ЗАПРОС",
+   "uk": "03 / ЗАПИТ"
+  },
+  {
+   "en": "What I sought from GNB",
+   "ru": "Что я просил у GNB",
+   "uk": "Що я просив у GNB"
+  },
+  {
+   "en": "Slide 14 asks for access to 3–5 psychiatric units or private providers, introductions to Medbase and Doodex, and an MDR regulatory mentor. The deck explicitly says a clinical partner is the next key addition.",
+   "ru": "На слайде 14 — запрос на доступ к 3–5 психиатрическим отделениям или частным клиникам, знакомство с Medbase и Doodex и ментора по регулированию MDR. В презентации прямо сказано, что следующий ключевой шаг — клинический партнёр.",
+   "uk": "На слайді 14 — запит на доступ до 3–5 психіатричних відділень або приватних клінік, знайомство з Medbase і Doodex та ментора з регулювання MDR. У презентації прямо сказано, що наступний ключовий крок — клінічний партнер."
+  },
+  {
+   "en": "[ 02 / MY STORY ]",
+   "ru": "[ 02 / МОЯ ИСТОРИЯ ]",
+   "uk": "[ 02 / МОЯ ІСТОРІЯ ]"
+  },
+  {
+   "en": "Not selected.<br/>Still worth making.",
+   "ru": "Не отобрали.<br/>Но сделать стоило.",
+   "uk": "Не відібрали.<br/>Але зробити варто було."
+  },
+  {
+   "en": "I applied to GNB with a project outside my core professional background. I developed the concept, studied the treatment-history documentation problem, built a separate product website, prepared a 14-slide English pitch and recorded a short video. My application was unsuccessful, but the work expanded my understanding of medical technology, regulation and startup communication.",
+   "ru": "Я подал заявку в GNB с проектом за пределами своей основной профессиональной области. Разработал концепт, изучил проблему документирования истории лечения, сделал отдельный сайт продукта, подготовил питч на английском из 14 слайдов и записал короткое видео. Заявку не приняли, но эта работа расширила моё понимание медицинских технологий, регулирования и того, как говорить о стартапе.",
+   "uk": "Я подав заявку до GNB із проєктом поза межами своєї основної професійної галузі. Розробив концепт, вивчив проблему документування історії лікування, зробив окремий сайт продукту, підготував пітч англійською на 14 слайдів і записав коротке відео. Заявку не прийняли, але ця робота розширила моє розуміння медичних технологій, регулювання та того, як говорити про стартап."
+  },
+  {
+   "en": "That attempt matters to my portfolio because it shows the initiative to explore a difficult domain, assemble an informed hypothesis, and communicate it to people beyond the software industry.",
+   "ru": "Эта попытка важна для портфолио: она показывает готовность разбираться в сложной области, формулировать обоснованную гипотезу и доносить её до людей за пределами IT.",
+   "uk": "Ця спроба важлива для портфоліо: вона показує готовність розбиратися в складній галузі, формулювати обґрунтовану гіпотезу й доносити її до людей поза межами IT."
+  },
+  {
+   "en": "PROJECT WEBSITE ↗",
+   "ru": "САЙТ ПРОЕКТА ↗",
+   "uk": "САЙТ ПРОЄКТУ ↗"
+  },
+  {
+   "en": "WATCH MY GNB PITCH ↗",
+   "ru": "СМОТРЕТЬ МОЙ ПИТЧ ДЛЯ GNB ↗",
+   "uk": "ДИВИТИСЯ МІЙ ПІТЧ ДЛЯ GNB ↗"
+  },
+  {
+   "en": "STARTUP HEALTHTECH / CONCEPT STAGE",
+   "ru": "СТАРТАП В HEALTHTECH / СТАДИЯ КОНЦЕПТА",
+   "uk": "СТАРТАП У HEALTHTECH / СТАДІЯ КОНЦЕПТУ"
+  },
+  {
+   "en": "A proposed audit trail for treatment-resistant depression care escalation: reconstruct medication history, identify adequacy questions, flag exposure considerations and produce structured review evidence for a clinician.",
+   "ru": "Предлагаемый журнал проверки для эскалации лечения терапевтически резистентной депрессии: восстановить историю приёма препаратов, выявить вопросы об адекватности курсов, отметить важные моменты в длительности и дозах и подготовить для врача структурированные материалы для разбора.",
+   "uk": "Запропонований журнал перевірки для ескалації лікування терапевтично резистентної депресії: відновити історію приймання препаратів, виявити питання щодо адекватності курсів, позначити важливі моменти в тривалості й дозах і підготувати для лікаря структуровані матеріали для розбору."
+  },
+  {
+   "en": "This was a founder concept and pitch, not clinical deployment or evidence that a regulated medical device was approved or trialed.",
+   "ru": "Это был концепт и питч основателя, а не клиническое внедрение и не подтверждение того, что регулируемое медицинское изделие было одобрено или прошло испытания.",
+   "uk": "Це був концепт і пітч засновника, а не клінічне впровадження і не підтвердження того, що регульований медичний виріб було схвалено чи випробувано."
+  },
+  {
+   "en": "[ 03 / THE PITCH DECK ]",
+   "ru": "[ 03 / ПИТЧ-ДЕК ]",
+   "uk": "[ 03 / ПІТЧ-ДЕК ]"
+  },
+  {
+   "en": "14 slides.<br/>One considered hypothesis.",
+   "ru": "14 слайдов.<br/>Одна продуманная гипотеза.",
+   "uk": "14 слайдів.<br/>Одна продумана гіпотеза."
+  },
+  {
+   "en": "Explore the actual pitch presentation. Slides include medical workflow positioning, proposed system architecture, market assumptions, regulatory planning and the request to the GNB program. Commercial figures in the deck are forecasts/hypotheses, not achieved ARR.",
+   "ru": "Посмотрите настоящую презентацию питча. В слайдах — позиционирование в медицинском процессе, предлагаемая архитектура системы, рыночные допущения, план по регулированию и запрос к программе GNB. Коммерческие цифры в презентации — прогнозы и гипотезы, а не достигнутый ARR.",
+   "uk": "Перегляньте справжню презентацію пітчу. У слайдах — позиціонування в медичному процесі, запропонована архітектура системи, ринкові припущення, план щодо регулювання та запит до програми GNB. Комерційні цифри в презентації — прогнози й гіпотези, а не досягнутий ARR."
+  },
+  {
+   "en": "DOWNLOAD THE PITCH PDF ↓",
+   "ru": "СКАЧАТЬ ПИТЧ В PDF ↓",
+   "uk": "ЗАВАНТАЖИТИ ПІТЧ У PDF ↓"
+  },
+  {
+   "en": "Hughlings / GNB Pitch — 14 slides",
+   "ru": "Hughlings / Питч для GNB — 14 слайдов",
+   "uk": "Hughlings / Пітч для GNB — 14 слайдів"
+  },
+  {
+   "en": "Hughlings and GNB pitch deck — cover slide",
+   "ru": "Питч-дек Hughlings для GNB — обложка",
+   "uk": "Пітч-дек Hughlings для GNB — обкладинка"
+  },
+  {
+   "en": "EXPLORE THE 14-SLIDE PRESENTATION ↗",
+   "ru": "СМОТРЕТЬ ПРЕЗЕНТАЦИЮ ИЗ 14 СЛАЙДОВ ↗",
+   "uk": "ПЕРЕГЛЯНУТИ ПРЕЗЕНТАЦІЮ НА 14 СЛАЙДІВ ↗"
+  },
+  {
+   "en": "<strong>Clinical and professional disclosure:</strong> Hughlings is a proposal, not an approved medical device, validated clinical decision tool or existing psychiatric service. I am a software engineer and independent founder, not a licensed clinician. The deck was prepared for an unsuccessful application; all regulatory and research claims would require independent review before product development.",
+   "ru": "<strong>Клиническая и профессиональная оговорка:</strong> Hughlings — это предложение, а не одобренное медицинское изделие, не проверенный инструмент для клинических решений и не действующий психиатрический сервис. Я инженер-программист и независимый основатель, а не лицензированный врач. Презентация готовилась для заявки, которую не приняли; все утверждения о регулировании и исследованиях потребуют независимой проверки до начала разработки продукта.",
+   "uk": "<strong>Клінічне та професійне застереження:</strong> Hughlings — це пропозиція, а не схвалений медичний виріб, не перевірений інструмент для клінічних рішень і не чинний психіатричний сервіс. Я інженер-програміст і незалежний засновник, а не ліцензований лікар. Презентацію готували для заявки, яку не прийняли; усі твердження щодо регулювання й досліджень потребуватимуть незалежної перевірки до початку розробки продукту."
+  },
+  {
+   "en": "[ 04 / ETHICAL CONTEXT ]",
+   "ru": "[ 04 / ЭТИЧЕСКИЙ КОНТЕКСТ ]",
+   "uk": "[ 04 / ЕТИЧНИЙ КОНТЕКСТ ]"
+  }
+ ],
+ "keep": [
+  "Hughlings"
+ ],
+ "patterns": [
+  {
+   "re": "View pitch slide (\\d+) of 14",
+   "ru": "Открыть слайд {1} из 14",
+   "uk": "Відкрити слайд {1} із 14"
+  },
+  {
+   "re": "Hughlings / GNB pitch · Slide (\\d+) of 14",
+   "ru": "Питч Hughlings для GNB · слайд {1} из 14",
+   "uk": "Пітч Hughlings для GNB · слайд {1} із 14"
+  },
+  {
+   "re": "Hughlings / GNB pitch presentation — slide (\\d+) of 14",
+   "ru": "Презентация питча Hughlings для GNB — слайд {1} из 14",
+   "uk": "Презентація пітчу Hughlings для GNB — слайд {1} із 14"
+  },
+  {
+   "re": "(\\d+) / 14 — VIEW SLIDE",
+   "ru": "{1} / 14 — ОТКРЫТЬ СЛАЙД",
+   "uk": "{1} / 14 — ВІДКРИТИ СЛАЙД"
+  }
+ ]
+}

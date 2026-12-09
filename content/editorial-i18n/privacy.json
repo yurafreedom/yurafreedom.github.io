@@ -1,0 +1,64 @@
+{
+ "segments": [
+  {
+   "en": "Privacy and external services information for Yurii Sachenko's portfolio.",
+   "ru": "Конфиденциальность и внешние сервисы в портфолио Юрия Саченко.",
+   "uk": "Конфіденційність і зовнішні сервіси в портфоліо Юрія Саченка."
+  },
+  {
+   "en": "Privacy and site usage — Yurii Sachenko",
+   "ru": "Конфиденциальность и использование сайта — Юрий Саченко",
+   "uk": "Конфіденційність і використання сайту — Юрій Саченко"
+  },
+  {
+   "en": "[ PRIVACY / SITE USAGE ]",
+   "ru": "[ КОНФИДЕНЦИАЛЬНОСТЬ / ИСПОЛЬЗОВАНИЕ САЙТА ]",
+   "uk": "[ КОНФІДЕНЦІЙНІСТЬ / ВИКОРИСТАННЯ САЙТУ ]"
+  },
+  {
+   "en": "PRIVACY &amp;<br><em>YOUR VISIT.</em>",
+   "ru": "КОНФИДЕНЦИАЛЬНОСТЬ<br><em>И ВАШ ВИЗИТ.</em>",
+   "uk": "КОНФІДЕНЦІЙНІСТЬ<br><em>І ВАШ ВІЗИТ.</em>"
+  },
+  {
+   "en": "What this static portfolio does and does not collect, based on its included source code.",
+   "ru": "Что этот статичный сайт-портфолио собирает и чего не собирает — по его исходному коду.",
+   "uk": "Що цей статичний сайт-портфоліо збирає і чого не збирає — за його вихідним кодом."
+  },
+  {
+   "en": "Information you choose to share",
+   "ru": "Информация, которой вы решили поделиться",
+   "uk": "Інформація, якою ви вирішили поділитися"
+  },
+  {
+   "en": "This site has no account registration or built-in contact form. If you choose to contact me through email or Telegram, your message is handled by the service you use and the applicable service privacy terms. Please do not send confidential materials unless a secure workflow is agreed in advance.",
+   "ru": "На сайте нет регистрации и встроенной формы обратной связи. Если вы пишете мне на почту или в Telegram, ваше сообщение обрабатывает выбранный вами сервис по своим правилам конфиденциальности. Пожалуйста, не присылайте конфиденциальные материалы, пока мы заранее не договоримся о защищённом способе обмена.",
+   "uk": "На сайті немає реєстрації та вбудованої форми зворотного зв’язку. Якщо ви пишете мені на пошту чи в Telegram, ваше повідомлення обробляє обраний вами сервіс за своїми правилами конфіденційності. Будь ласка, не надсилайте конфіденційні матеріали, доки ми заздалегідь не домовимося про захищений спосіб обміну."
+  },
+  {
+   "en": "Local settings and third-party services",
+   "ru": "Локальные настройки и сторонние сервисы",
+   "uk": "Локальні налаштування та сторонні сервіси"
+  },
+  {
+   "en": "The language selector may store your selected language in your browser's localStorage under <code>portfolio.locale</code>. The included site code does not install first-party analytics or advertising trackers. The site loads Google Fonts from Google's servers; your browser may connect directly to that provider. Other external links open websites whose own privacy practices apply.",
+   "ru": "Переключатель языка может сохранять выбранный язык в localStorage вашего браузера под ключом <code>portfolio.locale</code>. Код сайта не устанавливает собственную аналитику и рекламные трекеры. Сайт загружает Google Fonts с серверов Google, поэтому ваш браузер может напрямую обращаться к этому сервису. Внешние ссылки ведут на сайты, где действуют их собственные правила конфиденциальности.",
+   "uk": "Перемикач мови може зберігати вибрану мову в localStorage вашого браузера під ключем <code>portfolio.locale</code>. Код сайту не встановлює власної аналітики та рекламних трекерів. Сайт завантажує Google Fonts із серверів Google, тож ваш браузер може напряму звертатися до цього сервісу. Зовнішні посилання ведуть на сайти, де діють їхні власні правила конфіденційності."
+  },
+  {
+   "en": "Hosting providers may process technical request logs even though this portfolio does not expose them or use them for analytics. This page is a description of this site's provided implementation, not a representation about every infrastructure provider.",
+   "ru": "Хостинг-провайдеры могут обрабатывать технические журналы запросов, хотя портфолио их не показывает и не использует для аналитики. Эта страница описывает реализацию самого сайта, а не практики каждого поставщика инфраструктуры.",
+   "uk": "Хостинг-провайдери можуть обробляти технічні журнали запитів, хоча портфоліо їх не показує й не використовує для аналітики. Ця сторінка описує реалізацію самого сайту, а не практики кожного постачальника інфраструктури."
+  },
+  {
+   "en": "Contact",
+   "ru": "Связь",
+   "uk": "Зв’язок"
+  },
+  {
+   "en": "For questions about this portfolio or a request concerning information you shared directly with me, email <a href=\"mailto:yura@sachenkolabs.tech\">yura@sachenkolabs.tech</a>.",
+   "ru": "С вопросами о портфолио или о данных, которые вы передали мне напрямую, пишите на <a href=\"mailto:yura@sachenkolabs.tech\">yura@sachenkolabs.tech</a>.",
+   "uk": "Із запитаннями про портфоліо чи про дані, які ви передали мені напряму, пишіть на <a href=\"mailto:yura@sachenkolabs.tech\">yura@sachenkolabs.tech</a>."
+  }
+ ]
+}
