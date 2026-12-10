@@ -267,7 +267,7 @@ html.sheet-open { overflow: hidden; }
 @media (min-width: 1024px) and (max-width: 1279px) { #path .tl-title { font-size: 46px; } #path .intro { max-width: 360px; } }
 @media (max-width: 1023px) { #path .tl-title { font-size: 52px; } #path .intro { max-width: none; } }
 @media (max-width: 819px) { #path .tl-title { font-size: 40px; letter-spacing: -.055em; } #path .tl-title .tl-break { display: none; } #path .head { gap: 18px; } }
-@media (max-width: 379px) { #path .tl-title { font-size: 34px; } }
+@media (max-width: 379px) { #path .tl-title { font-size: 36px; } }  /* rule 3f: the hero title is at least 36 px at every width */
 /* ES, FR and DE: the title's longest word (HISTORIAS., HISTOIRES., GESCHICHTEN.) must fit its column on phones (rule 3a;
    the 3f minimum is EN's). Above these widths the EN steps fit. */
 @media (max-width: 379px) { #path:lang(es) .tl-title, #path:lang(fr) .tl-title { font-size: 32px; } #path:lang(de) .tl-title { font-size: 23px; } }
@@ -277,6 +277,13 @@ html.sheet-open { overflow: hidden; }
 @media (min-width: 520px) and (max-width: 599px) { #path:lang(de) .tl-title { font-size: 34px; } }
 /* RU / UK: Inter Tight for display and interface text, Literata for running text, JetBrains Mono for labels */
 #path:lang(ru) .tl-title, #path:lang(uk) .tl-title { font-family: 'Inter Tight', 'Space Grotesk', Arial, sans-serif; font-weight: 700; letter-spacing: -.035em; line-height: 1.13; }
+/* the hero title's cap height is 130–140% of EN's (rule 3d): each EN step x 1.19 */
+#path:lang(ru) .tl-title, #path:lang(uk) .tl-title { font-size: 69px; }
+@media (min-width: 1280px) and (max-width: 1439px) { #path:lang(ru) .tl-title, #path:lang(uk) .tl-title { font-size: 62px; } }
+@media (min-width: 1024px) and (max-width: 1279px) { #path:lang(ru) .tl-title, #path:lang(uk) .tl-title { font-size: 55px; } }
+@media (max-width: 1023px) { #path:lang(ru) .tl-title, #path:lang(uk) .tl-title { font-size: 62px; } }
+@media (max-width: 819px) { #path:lang(ru) .tl-title, #path:lang(uk) .tl-title { font-size: 48px; } }
+@media (max-width: 379px) { #path:lang(ru) .tl-title, #path:lang(uk) .tl-title { font-size: 43px; } }
 #path:lang(ru) :is(.lede, .sh-summary, .sh-sec p, .sh-sec li, .sh-note), #path:lang(uk) :is(.lede, .sh-summary, .sh-sec p, .sh-sec li, .sh-note) { font-family: 'Literata', Georgia, serif; }
 #path:lang(ru) :is(.face-title, .sh-title, .hud-year, .m-year), #path:lang(uk) :is(.face-title, .sh-title, .hud-year, .m-year) { font-family: 'Inter Tight', 'Space Grotesk', Arial, sans-serif; }
 #path:lang(ru) :is(.eyebrow, .hint, .hud-meta, .m-meta, .face-eyebrow, .spine, .sh-eyebrow, .sh-meta, .sh-sec h3, .sh-chips span, .sh-links a, .sh-count, .band, .period-label, .yr, .now), #path:lang(uk) :is(.eyebrow, .hint, .hud-meta, .m-meta, .face-eyebrow, .spine, .sh-eyebrow, .sh-meta, .sh-sec h3, .sh-chips span, .sh-links a, .sh-count, .band, .period-label, .yr, .now) { font-family: 'JetBrains Mono', ui-monospace, monospace; }

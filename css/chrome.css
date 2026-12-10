@@ -1,5 +1,15 @@
 /* Shared site chrome: wordmark, language menu, cursor glow. Loaded by every page type. */
 
+/* Δ (ΔE, colour difference): Space Grotesk and DM Mono have no Greek, so the browser drew it in Arial / DejaVu.
+   These faces add Syne's Δ, and only Δ (unicode-range), to both families; their weights match the Google Fonts
+   faces, so each weight's composite face takes Latin from Google and Δ from Syne's Greek subset. */
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm2NL9Hz_.woff2) format('woff2');unicode-range:U+0394}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm2NL9Hz_.woff2) format('woff2');unicode-range:U+0394}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm2NL9Hz_.woff2) format('woff2');unicode-range:U+0394}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm2NL9Hz_.woff2) format('woff2');unicode-range:U+0394}
+@font-face{font-family:'DM Mono';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm2NL9Hz_.woff2) format('woff2');unicode-range:U+0394}
+@font-face{font-family:'DM Mono';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm2NL9Hz_.woff2) format('woff2');unicode-range:U+0394}
+
 /* Wordmark — the YURII. / PORTFOLIO logo of the case pages, now on every page */
 .brand.brand-word,.brand-word{display:inline-block;gap:0;white-space:nowrap;font:800 19px/1 'Syne','Space Grotesk',Arial,sans-serif;letter-spacing:-.04em;color:#f4f3f7;text-decoration:none;text-transform:uppercase}
 .brand-word .brand-dot{color:#d9ff29}

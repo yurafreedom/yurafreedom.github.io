@@ -1,7 +1,9 @@
 /* Homepage additions (Dec 2026): compact linked worlds with previews. Fixed px sizes, as in the rest of the site. */
 .worlds-section{padding:110px 0 104px}
-.worlds-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.world-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #ffffff24;border-radius:10px;background:#100e15;color:inherit;text-decoration:none;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+/* Rule 3f: from 768 px a card title is at least 40 px. At 40 px the longest title (ENGINEERING.) is 468 px wide, which
+   two columns hold from 1120 px; below that the cards stand in one column, and on phones in a swipe row. */
+.worlds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.world-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #ffffff24;border-radius:10px;background:#100e15;color:inherit;text-decoration:none;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,background-color .25s ease,color .25s ease}
 .world-card:hover,.world-card:focus-visible{transform:translateY(-4px);border-color:#d9ff2980;box-shadow:0 26px 60px -30px #000,0 0 0 1px #d9ff2922}
 .world-card:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
 .world-shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0c0b10}
@@ -9,11 +11,13 @@
 .world-card:hover .world-shot img{transform:scale(1.035)}
 .world-info{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:16px 20px 19px;border-top:1px solid #ffffff14}
 .world-idx{grid-column:1;grid-row:1;margin-bottom:12px;font:12px/1.3 var(--mono);letter-spacing:.08em;color:#a19cab}
-.world-info h3{grid-column:1/-1;margin:0 0 9px;font:800 27px/.95 var(--display);letter-spacing:-.06em;color:var(--ink);text-transform:uppercase}
+.world-info h3{grid-column:1/-1;margin:0 0 9px;font:800 40px/.95 var(--display);letter-spacing:-.06em;color:var(--ink);text-transform:uppercase}
 .world-info p{grid-column:1/-1;margin:0;font:12px/1.3 var(--mono);letter-spacing:.1em;color:#cbc5d1}
 .world-go{grid-column:2;grid-row:1;align-self:start;font:12px/1.3 var(--mono);letter-spacing:.06em;color:var(--acid);white-space:nowrap}
+.world-go-end{white-space:nowrap}
 .worlds-note{margin-top:22px}
-@media (max-width:1100px){.worlds-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1119px){.worlds-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:767px){.world-info h3{font-size:27px}}
 @media (max-width:640px){
   .worlds-section{padding:76px 0}
   /* phones: a swipeable row instead of six stacked cards */
@@ -21,8 +25,20 @@
   .worlds-grid::-webkit-scrollbar{display:none}
   .world-card{flex:0 0 84%;scroll-snap-align:start}
   .world-card:hover,.world-card:focus-visible{transform:none}
+  /* a long label wraps the link text («ВНЕШНИЙ / САЙТ ↗», the arrow stays with its word) before it squeezes the
+     label's longest word out of its column */
+  .world-info{grid-template-columns:1fr auto}
+  .world-go{white-space:normal;text-align:end}
   .world-info h3{font-size:22px}
 }
-@media (prefers-reduced-motion:reduce){.world-card,.world-shot img{transition:none}.world-card:hover,.world-card:hover .world-shot img{transform:none}}
+/* the swipe card is 84% of the row: below 390 px ENGINEERING. fits only a smaller step (rule 3a) */
+@media (max-width:389px){.world-info h3{font-size:21px}}
+@media (max-width:375px){.world-info h3{font-size:20px}}
+@media (max-width:361px){.world-info h3{font-size:19px}}
+@media (max-width:347px){.world-info h3{font-size:18px}}
+@media (max-width:333px){.world-info h3{font-size:17px}}
+/* narrowest phones: САМОСТОЯТЕЛЬНЫЙ and «ОТКРЫТЬ ↗» share the top line only with a tighter gap and tracking */
+@media (max-width:332px){.world-info{column-gap:12px}.world-idx{letter-spacing:.04em}}
+@media (prefers-reduced-motion:reduce){.world-card,.world-shot img{transition:none}.world-card:hover,.world-card:focus-visible,.world-card:hover .world-shot img{transform:none}}
 /* Archive cards: the preview fills the media area */
 .project-card .visual-real img{object-position:50% 40%}
