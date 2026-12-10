@@ -47,7 +47,9 @@ def fill(lang):
     if lang != 'ru':
         out = re.sub(r'assets/ai-photo-test/(detail_color|drift_front|drift_hero|drift_back|texture|strap)\.webp', lambda m: f'assets/ai-photo-test/{m.group(1)}-{lang}.webp', out)
     out = out.replace('<main>', '<div class="gv-main">').replace('</main>', '</div>')
-    out = out.replace('<footer>', '<p class="gv-byline">').replace('</footer>', '</p>')
+    out = out.replace('<footer>', '<div class="gv-byline">').replace('</footer>', '</div>')
+    # a hyphenated compound in the title (AI-модели, ШІ-моделі) stays on one line: the title's words never split (rule 3a)
+    out = re.sub(r'(<h1[^>]*>)(.*?)(</h1>)', lambda m: m.group(1) + re.sub(r'(\S+-\S+)', r'<span class="nw">\1</span>', m.group(2)) + m.group(3), out, count=1, flags=re.S)
     out = out.replace('href="https://sachenkolabs.tech/en/" rel="noopener noreferrer" target="_blank"', 'href="index.html"')
     return out
 

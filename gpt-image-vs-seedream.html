@@ -25,13 +25,13 @@
 </header>
 <div class="gv-main">
 <section class="col">
-<h2><span class="n">01</span>The brief came from Upwork</h2>
+<div class="n" aria-hidden="true">01</div><h2>The brief came from Upwork</h2>
 <p>A pilates apparel brand was looking for someone to make on-model product photos from the supplier’s shots. The requirements were strict. The garment had to match the source down to seams, straps, waistband, trim and colour. Live skin, nothing plastic, a clean studio background, 2:3 format. Only the angles the supplier had shot.</p>
 <p>The client attached five of his own Higgsfield generations to the post: the bar he wanted to reach. I went through them with Claude Opus 5.5. The framing and light already worked. What gave the tests away was a wet shine on the legs and shoulders and a background tone that changed from shot to shot. And every shot showed a new woman.</p>
 <p>We also listed the details generators usually get wrong: the bow and picot edging on the romper neckline, lace scallops, twisted straps, the waistband fold, the V-seam on the shorts. I’m not showing the tests themselves here.</p>
 </section>
 <section class="col">
-<h2><span class="n">02</span>I took the template from the brand’s site, not from the tests</h2>
+<div class="n" aria-hidden="true">02</div><h2>I took the template from the brand’s site, not from the tests</h2>
 <p>The tests show what the client wants, and the product pages on his site show how things are already done there. Claude downloaded the product pages and extracted the template from them.</p>
 <dl class="kv">
 <dt>Background</dt><dd>warm off-white, about #EAE6E3 at the top and #F8F4F1 at the floor</dd>
@@ -42,7 +42,7 @@
 <p>For the demo I picked the hardest item in the range: a halter top and fold-over shorts in chocolate brown. On the top, two pale sage stitch lines run from the strap across the bust to the hem. The halter fastens at the neck with a small slider. The shorts have a wide fold-over waistband, side stitching and two tiny logos. Plus a brown that generators like to push into red or espresso.</p>
 </section>
 <section class="col">
-<h2><span class="n">03</span>The model: why not my own Iris</h2>
+<div class="n" aria-hidden="true">03</div><h2>The model: why not my own Iris</h2>
 <p>I have my own trained model in Higgsfield, Iris. Claude talked me out of using her, and rightly so. Soul ID only works in Soul 2.0 and Soul Cinema; in Seedream 5.5 and GPT Image 2.6 it reduces to plain reference images. Iris is pale, very thin, with a severe face, while the brand uses warm, tanned models with their hair down. And if the client likes the demo, he will want that face for himself, and I can’t sell exclusivity on a character I use myself.</p>
 <p>I built a new model from scratch, in a neutral grey tank and those same ballet flats:</p>
 <div class="code"><div class="code-head"><span>Prompt · model, Seedream 5.5 and GPT Image 2.6</span><button aria-label="Copy prompt" class="copy" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="lbl">Copy</span></button></div><pre>Studio e-commerce photograph for a European pilates activewear brand. A woman in her mid-twenties stands facing the camera at full length, weight evenly on both feet, feet hip-width apart, arms relaxed at her sides with a small gap between arms and waist, hands soft. She has a lean pilates build with long legs and softly toned arms, light golden skin with natural texture, visible pores and a few faint freckles across the nose and shoulders, warm hazel eyes, straight brows and long light-brown hair with soft loose waves falling behind her shoulders. Calm, softly friendly expression, lips closed. She wears a plain heather-grey scoop-neck tank, plain heather-grey bike shorts with no logos and black mesh ballet flats.
@@ -60,7 +60,7 @@ Vertical 2:3, the whole figure centred with a small margin above the head and be
 </figure>
 </div>
 <section class="col">
-<h2><span class="n">04</span>The key shot: both models on their best settings</h2>
+<div class="n" aria-hidden="true">04</div><h2>The key shot: both models on their best settings</h2>
 <p>A mistake in the first product shot costs the most, because it then becomes the reference. So I ran it in both models with one prompt. GPT Image 2.6 was on its top quality, Max (28 credits for four variants), Seedream 5.5 on 2K.</p>
 <div class="code"><div class="code-head"><span>Prompt · front key shot · Image 1 model, Image 2 face, Image 3 the product on another model</span><button aria-label="Copy prompt" class="copy" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="lbl">Copy</span></button></div><pre>E-commerce product photograph for an activewear webshop. Dress the woman from Images 1 and 2 in the exact two-piece set from Image 3, keeping her face, hair, skin tone and body. Image 3 shows the garments on another model: use it only for the clothes and the black mesh ballet flats.
 Copy the garments exactly from Image 3. The cropped halter tank is deep chocolate brown with a soft heathered, washed matte surface, a scoop neckline and a thin halter strap that runs from the neckline around the back of the neck. Two pale sage contrast stitch lines start at each underarm, curve inward over the bust and run straight down to the cropped hem. The low-rise shorts have a wide fold-over waistband folded at the hips along a horizontal line, a small white BRAND logo print on the wearer's left hip (right side of the frame), twin pale sage stitch lines down each outer side seam and a hem at the upper thigh. Add nothing that is not in Image 3: no extra seams, piping, pockets, drawcords or logos.
@@ -87,7 +87,7 @@ Same seamless warm off-white background and soft frontal light as Image 1: matte
 <p>In the chosen GPT shot I reduced the logo in code and pulled the background toward the site’s values with a curve that leaves dark tones alone. Later the logo on this shot had to be replaced entirely; more on that in section 08.</p>
 </section>
 <section class="col">
-<h2><span class="n">05</span>“What if Seedream gets 4K?”</h2>
+<div class="n" aria-hidden="true">05</div><h2>“What if Seedream gets 4K?”</h2>
 <p>That was the first question I asked. The answer was no. In pixels Seedream even had more: 1664×2496 against GPT’s 1360×2048. But in a diffusion model the average tone of the fabric is set in the first, coarse steps of generation, when the image still looks like a mosaic. 4K adds fibres, pores and letter edges, but it no longer changes the tone.</p>
 <p>What Claude did find was where our own prompt had given GPT a head start. It said “the same background and light as Image 1”, and Image 1 was a Seedream shot with a dark background that darkened toward the left edge. Seedream copied that light almost one to one; GPT lightened the background toward the product photo. The second culprit was in the colour description: the word deep. Seedream follows text more literally and added extra darkness.</p>
 <p>So I ran the next shot, the three-quarter walk, in both models again, on equal terms: Seedream on 4K (10 credits for four variants), GPT on Max, one and the same corrected prompt. The word deep was gone, the ballet flats were described precisely, and the logo got a size rule. It also fixed my mistake from the first prompt: the stitch lines on the top run outward, like princess seams, not inward.</p>
@@ -109,7 +109,7 @@ Vertical 2:3, the whole figure from head to toe with a small margin above the he
 </figure>
 </div>
 <section class="col">
-<h2><span class="n">06</span>The back, the detail and the colour that drifted</h2>
+<div class="n" aria-hidden="true">06</div><h2>The back, the detail and the colour that drifted</h2>
 <p>GPT made the back view cleanly in all four variants: the slider at the neck, the logo centred on the back of the top, no logo on the back of the waistband, the centre seam on the shorts in place.</p>
 <div class="code"><div class="code-head"><span>Prompt · back · Image 1 walk, Image 2 front, Image 3 the brand’s shot without the head</span><button aria-label="Copy prompt" class="copy" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="lbl">Copy</span></button></div><pre>E-commerce product photograph for an activewear webshop, the back view of a product page.
 Images 1 and 2 are approved photos of our model in the set: keep her hair, skin tone and body exactly, and keep the garments, background and light exactly as they look there. Image 3 is the brand's own back view on another model, cropped below the head: use it only for the pose, the camera angle, the full-length framing and the back of the garments. Do not copy that crop: show our model's whole head, and keep her body proportions from Images 1 and 2.
@@ -151,7 +151,7 @@ Garment details, copied from Image 2: the thin halter strap fastens at the back 
 Her long hair falls down on the right of the frame and leaves the nape, the strap and the slider in view. Same seamless bright warm off-white background and soft light as Image 1. Matte skin with natural texture, visible shoulder blades and spine, no oily shine. Vertical 2:3, sharp throughout, 85 mm lens at mid-back height.</pre></div>
 </section>
 <section class="col">
-<h2><span class="n">07</span>Heather and the strap: code instead of a prompt</h2>
+<div class="n" aria-hidden="true">07</div><h2>Heather and the strap: code instead of a prompt</h2>
 <p>Two small things were left. GPT drew the fabric with visible heather stripes, while the brand’s is smooth. The cause was again my prompt, the word heathered. And on the back shot the thin strap at the neck kept its old, too-red colour: it lies next to hair of the same shade, and the general garment mask didn’t catch it.</p>
 <p>My first idea was a correction prompt. Claude talked me out of it: in edit mode GPT redraws the whole frame. The colour correction would be lost, the logo and stitching could drift, and that means four shots for credits plus a new round of checks. So, code again.</p>
 <p>The script measures texture contrast by lightness variation inside the garment: ours was 1.4–1.8 times higher than the brand’s. Only details from a couple of pixels to six pixels in size are softened, which is where the stripes live. Fabric grain, seams, the fold edge, stitching and logo remain. The strength is fitted to the brand for each shot: on the walk the contrast was 0.79 and became 0.45; the brand’s is 0.45. The code finds the strap as a dark band with skin both above and below it. Hair never lies like that, so the mask leaves it alone.</p>
@@ -166,7 +166,7 @@ Her long hair falls down on the right of the frame and leaves the nape, the stra
 </figure>
 </div>
 <section class="col">
-<h2><span class="n">08</span>Final fixes before sending</h2>
+<div class="n" aria-hidden="true">08</div><h2>Final fixes before sending</h2>
 <p>The front was the only shot at 1360×2048. I upscaled it to 4K with the Higgsfield upscaler, which cost 2 credits, and cropped it to the brand’s framing: the figure now fills 93% of the frame height, as on the site, instead of 90%. After the upscale the fabric darkened, and I brought the colour back with the same script: ΔE 0.4 from the brand’s photo.</p>
 <p>The upscaler ruined the logo on the waistband. In the source the lettering was 21 pixels wide, and from that blur the upscaler invented foreign letters. Regenerating something like that makes no sense. I covered the broken lettering with fabric texture from the same fold and put the real logo from the brand’s front photo in its place, scaled to the waistband: 7% of its width, as on the brand’s shot.</p>
 </section>
@@ -187,7 +187,7 @@ Her long hair falls down on the right of the frame and leaves the nape, the stra
 </figure>
 </div>
 <section class="col">
-<h2><span class="n">09</span>The automated check found three of my mistakes</h2>
+<div class="n" aria-hidden="true">09</div><h2>The automated check found three of my mistakes</h2>
 <p>Checking each batch by hand took me about 10 minutes, so I asked Claude Code to turn this case’s scripts into a separate tool, pqa. It compares every variant with the brand’s photo by fabric and background colour in ΔE, logo size and position, texture, framing and format, and then ranks the batch. I gave the task as a master prompt in English together with reference measurements for all 24 variants.</p>
 <p>In 41 minutes of active work Claude Code built the core. It checked its CIEDE2000 formula against the 34 Sharma test pairs, and all of them matched. A full frame is checked in 2–4 seconds. On the first version of the code my best variants came first in every batch. And along the way it found three errors in my reference measurements.</p>
 <p>The first was in the fabric mask. I cut the fabric off by hue at 53° so as not to catch the hair. On the detail the fabric shifted into yellow, and the mask took seven times less fabric than the frame has, and precisely the part that looks like the brand. Hence my conclusion: “the colour matches, no correction needed”. With a mask that takes all the fabric, it came out at ΔE 3.0. The automated check separated the hair differently: hair is twice as saturated as the fabric.</p>
@@ -196,7 +196,7 @@ Her long hair falls down on the right of the frame and leaves the nape, the stra
 <p>Every colour figure in this article was recalculated with the new mask.</p>
 </section>
 <section class="col">
-<h2><span class="n">10</span>What came out and what goes to the client</h2>
+<div class="n" aria-hidden="true">10</div><h2>What came out and what goes to the client</h2>
 <p>Four shots in the brand’s template on one model, all 2:3 at 2336×3504. Fabric colour differs from the brand’s photo of the same angle by ΔE 0.2–1.1, the logos sit in their places and match the brand’s size within 6%, the skin is matte.</p>
 </section>
 <div class="wrap">
@@ -224,7 +224,7 @@ Her long hair falls down on the right of the frame and leaves the nape, the stra
 <a class="ct" href="https://www.linkedin.com/in/yura-sachenko-23a4152b0/" rel="noopener noreferrer" target="_blank"><small>LinkedIn</small><span>Yura Sachenko</span></a>
 </div>
 </div>
-<p class="gv-byline">Yura Sachenko · AI visuals for fashion and e-commerce · All images in this article are generated; the brand took no part in the work.</p>
+<div class="gv-byline">Yura Sachenko · AI visuals for fashion and e-commerce · All images in this article are generated; the brand took no part in the work.</div>
 </section>
 </div>
 </div>

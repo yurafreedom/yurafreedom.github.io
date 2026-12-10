@@ -8,8 +8,8 @@
 .world-shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .world-card:hover .world-shot img{transform:scale(1.035)}
 .world-info{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:16px 20px 19px;border-top:1px solid #ffffff14}
-.world-idx{grid-column:1;grid-row:1;margin-bottom:12px;font:12px/1.3 var(--mono);letter-spacing:.08em;color:#a19cab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.world-info h3{grid-column:1/-1;margin:0 0 9px;font:800 27px/.95 var(--display);letter-spacing:-.06em;color:var(--ink);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.world-idx{grid-column:1;grid-row:1;margin-bottom:12px;font:12px/1.3 var(--mono);letter-spacing:.08em;color:#a19cab}
+.world-info h3{grid-column:1/-1;margin:0 0 9px;font:800 27px/.95 var(--display);letter-spacing:-.06em;color:var(--ink);text-transform:uppercase}
 .world-info p{grid-column:1/-1;margin:0;font:12px/1.3 var(--mono);letter-spacing:.1em;color:#cbc5d1}
 .world-go{grid-column:2;grid-row:1;align-self:start;font:12px/1.3 var(--mono);letter-spacing:.06em;color:var(--acid);white-space:nowrap}
 .worlds-note{margin-top:22px}

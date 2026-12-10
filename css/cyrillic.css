@@ -236,6 +236,13 @@
    overlines and side notes are Inter Tight (Space Grotesk on EN), the Linked Worlds note is JetBrains Mono (DM Mono on EN). */
 .overline:lang(ru), .overline:lang(uk), .small-note:lang(ru), .small-note:lang(uk) {--font:'Inter Tight',Arial,sans-serif;font-family:'Inter Tight',Arial,sans-serif}
 .worlds-note:lang(ru), .worlds-note:lang(uk) {font-family:var(--mono)}
+/* The footer is an English island (lang="en"): its translated tag and back-to-top link inherit the DM Mono computed there,
+   which has no Cyrillic. They take the RU/UK mono stack themselves. */
+.footer > :lang(ru), .footer > :lang(uk) {font-family:var(--mono)}
+/* Case dialog: the gallery note is a mono label on EN (not running text), and a gallery button whose label stays English
+   (lang="en") still shows its translated counter in the RU/UK mono stack. */
+.case-gallery-note:lang(ru), .case-gallery-note:lang(uk),
+.case-gallery button > span:lang(ru), .case-gallery button > span:lang(uk) {font-family:var(--mono)}
 
 /* Case headings that used to stay English (featured cards, journey tiles, the case dialog): once translated they take
    the Inter Tight heading treatment. Same px steps as EN: Inter Tight's cap (0.728 em) is 114% of Syne's (0.640 em),

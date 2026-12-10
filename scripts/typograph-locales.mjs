@@ -51,4 +51,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     fs.writeFileSync(cases, JSON.stringify(typographDeep(JSON.parse(fs.readFileSync(cases, 'utf8')), lang), null, 2) + '\n');
     console.log(`typographed ${cases}`);
   }
+  // Piano Timeline labels (scripts/timeline-ui.json) and career periods (content/career.json): the RU and UK blocks.
+  for (const [rel, pick] of [['scripts/timeline-ui.json', d => d], ['content/career.json', d => d.text]]) {
+    const file = path.join(root, rel);
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    for (const lang of ['ru', 'uk']) if (pick(data)[lang]) pick(data)[lang] = typographDeep(pick(data)[lang], lang);
+    fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
+    console.log(`typographed ${file}`);
+  }
 }

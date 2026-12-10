@@ -1,0 +1,494 @@
+{
+  "note": "Career periods drawn under the Piano Timeline axis (scripts/build.mjs timelineData, timeline.js). Lanes keep overlapping periods apart. Sources: Yurii's resumes from October and November 2026 and the Blue Zebra report.",
+  "bands": [
+    {
+      "id": "college",
+      "from": 2015,
+      "to": 2019,
+      "lane": 0,
+      "tone": "cream",
+      "category": "education",
+      "glyph": "COLLEGE",
+      "period": true
+    },
+    {
+      "id": "schools",
+      "from": 2021,
+      "to": 2024,
+      "lane": 0,
+      "tone": "violet",
+      "category": "education",
+      "glyph": "EDTECH / PM"
+    },
+    {
+      "id": "ai-visual",
+      "from": 2026,
+      "to": 2026,
+      "lane": 0,
+      "tone": "lime",
+      "category": "visual",
+      "glyph": "AI / VISUAL",
+      "ongoing": true
+    },
+    {
+      "id": "web",
+      "from": 2018,
+      "to": 2021,
+      "lane": 1,
+      "tone": "blue",
+      "category": "web",
+      "glyph": "WEB / LAYOUT"
+    },
+    {
+      "id": "ai-automation",
+      "from": 2024,
+      "to": 2026,
+      "lane": 1,
+      "tone": "magenta",
+      "category": "automation",
+      "glyph": "AI / AGENTS",
+      "ongoing": true
+    },
+    {
+      "id": "traffic",
+      "from": 2019,
+      "to": 2026,
+      "lane": 2,
+      "tone": "lime",
+      "category": "growth",
+      "glyph": "META ADS",
+      "ongoing": true
+    }
+  ],
+  "text": {
+    "en": {
+      "college": {
+        "title": "Optical-Mechanical College",
+        "eyebrow": "EDUCATION · PERIOD",
+        "yearLabel": "2015–2019",
+        "stage": "Specialty: Software Development",
+        "summary": "Four years of the Software Development specialty, the start of the path.",
+        "band": "College · Software Development",
+        "short": "College · Software Dev",
+        "bandShort": "College",
+        "bandMob": "Study"
+      },
+      "web": {
+        "title": "Freelance web layout",
+        "eyebrow": "WEB · FREELANCE",
+        "yearLabel": "2018–2021",
+        "stage": "25+ projects",
+        "summary": "Responsive layouts from client designs: valid, cross-browser HTML and CSS with jQuery components. Professional HTML and CSS courses at HTML Academy in 2018.",
+        "approach": [
+          "A clinic site for FeminaMed, the engineering company Avangard, the casting platform Cinarta, the UpSkill landing page, the coLease SaaS dashboard and the Forsa blockchain platform.",
+          "Grids, adaptive breakpoints and BEM naming, built with Gulp and Pug."
+        ],
+        "stack": [
+          "HTML5",
+          "CSS3",
+          "SCSS",
+          "jQuery",
+          "Gulp",
+          "Pug",
+          "Bootstrap 4",
+          "Git",
+          "BEM"
+        ],
+        "band": "Web layout · 25+ projects",
+        "bandShort": "Web layout",
+        "bandMob": "Web"
+      },
+      "traffic": {
+        "title": "Paid traffic and launches",
+        "eyebrow": "META ADS · FREELANCE + AGENCY",
+        "yearLabel": "Since 2019",
+        "stage": "Freelance media buyer",
+        "summary": "Meta Ads campaigns with the economics counted: ROAS, cost per lead and subscriber, funnel conversion and profit after ad spend.",
+        "approach": [
+          "A furniture company, 7 months: $10,426 in ad spend returned $59,332 in revenue, ROAS 5.68.",
+          "Bro.group agency, January to May 2022: client campaigns and strategy, creatives and ad copy, briefs to designers in English, daily and weekly reports.",
+          "Movector course launch, 2019: Tilda webinar pages, GetResponse emails and Meta ads; 4 sales at a $150 average check from cold sign-ups.",
+          "Ad budgets of up to about $1,500 a month run on my own and 25+ creative briefs for designers and video editors."
+        ],
+        "stack": [
+          "Meta Ads Manager",
+          "GA4",
+          "Google Tag Manager",
+          "Meta Pixel",
+          "Google Sheets"
+        ],
+        "band": "Paid traffic · Meta Ads",
+        "bandShort": "Paid traffic",
+        "bandMob": "Meta Ads"
+      },
+      "schools": {
+        "title": "Online schools and experts",
+        "eyebrow": "EDTECH · TECH SPECIALIST & PM",
+        "yearLabel": "2021–2024",
+        "stage": "20+ projects",
+        "summary": "Webinar funnels, chat bots, CRM integrations and course platforms for online schools and experts, from setup to the live broadcast.",
+        "approach": [
+          "Voltik, a free coding platform for children aged 6–12 backed by the Ministry of Digital Transformation, January to March 2021: registration site, a three-step Telegram funnel on SmartSender, Meta ads and two launches in two months.",
+          "Blue Zebra, admission to European universities, May to June 2023: course structure in Miro and Kwiga, briefs for a designer and two copywriters, SMS and Viber reminders through SendPulse to 809 contacts and 142 landing-page sign-ups.",
+          "Freelance work for schools and experts: SmartSender and ManyChat bots, leads passed from SmartSender to Bitrix24 through Zapier, Kajabi and Kwiga courses, Webinar Stars and StreamYard broadcasts, GA4 and GTM events for a four-step payment form.",
+          "Producer of Oksana Duda-Ilchuk's course launch, May 2024: $557 in ads, 2,000 target followers and 8 sales for UAH 60,000."
+        ],
+        "stack": [
+          "SmartSender",
+          "ManyChat",
+          "SendPulse",
+          "Zapier",
+          "Bitrix24",
+          "Kwiga",
+          "Kajabi",
+          "Webinar Stars",
+          "GA4",
+          "GTM"
+        ],
+        "band": "Online schools · tech & PM",
+        "bandShort": "Online schools",
+        "bandMob": "Schools"
+      },
+      "ai-automation": {
+        "title": "AI automation through coding agents",
+        "eyebrow": "PYTHON · AI · FREELANCE",
+        "yearLabel": "Since 2024",
+        "stage": "Upwork, Freelancehunt and direct clients",
+        "summary": "I build Python and AI systems through Claude Code and Codex: I break the task down, write the spec, check the results and tests and hand over a working system.",
+        "approach": [
+          "Document extraction for a US property management company: invoices and inspection reports in PDF, scans and handwriting become validated fields with a review screen.",
+          "A confidential Python SaaS: unattended background jobs, extraction through several AI providers with retries, scheduled exports and per-task cost tracking.",
+          "Magento 1.9 recovery, a Telegram → SendPulse pipeline, Google Business Profile OAuth and a Xamarin field app brought back to an iOS build.",
+          "A Weblium → Google Sheets lead receiver on Apps Script that replaced a $240-a-month Make scenario."
+        ],
+        "stack": [
+          "Claude Code",
+          "Codex",
+          "Python",
+          "FastAPI",
+          "PostgreSQL",
+          "Redis",
+          "Docker",
+          "OCR",
+          "LLM"
+        ],
+        "band": "AI automation · Python via agents",
+        "bandShort": "AI automation",
+        "bandMob": "AI automation"
+      },
+      "ai-visual": {
+        "title": "AI visual and video",
+        "eyebrow": "AI VISUAL · UPWORK",
+        "yearLabel": "2026",
+        "stage": "Top Rated on Upwork, 100% Job Success",
+        "summary": "Short AI videos and ad visuals for products: references, keyframes, generation in Higgsfield, Kling and Veo, editing in Remotion and frame-by-frame checks of shape, lettering and character.",
+        "approach": [
+          "VÉLOR: a bottle turn in which the label stays readable.",
+          "A 12-second CH24 chair video that opens on details and ends on the whole object.",
+          "Studio and lifestyle visuals for supplements and bracelets built from brand photos, with logos, small print and texture kept.",
+          "A consistent character: a 34-frame dataset trained into a Soul ID in Higgsfield and a 59-take storyboard for a music video."
+        ],
+        "stack": [
+          "Higgsfield",
+          "Seedream",
+          "Soul ID",
+          "Kling",
+          "Veo",
+          "Midjourney",
+          "Nano Banana",
+          "Remotion",
+          "FFmpeg"
+        ],
+        "band": "AI visual & video",
+        "bandShort": "AI visual",
+        "bandMob": "AI visual"
+      }
+    },
+    "ru": {
+      "college": {
+        "title": "Оптико-механический колледж",
+        "eyebrow": "ОБРАЗОВАНИЕ · ПЕРИОД",
+        "yearLabel": "2015–2019",
+        "stage": "Специальность: разработка программного обеспечения",
+        "summary": "Четыре года специальности «Разработка программного обеспечения», начало пути.",
+        "band": "Колледж · Разработка ПО",
+        "short": "Колледж · Разработка ПО",
+        "bandShort": "Колледж",
+        "bandMob": "Учёба"
+      },
+      "web": {
+        "title": "Фриланс-вёрстка",
+        "eyebrow": "ВЕБ · ФРИЛАНС",
+        "yearLabel": "2018–2021",
+        "stage": "25+ проектов",
+        "summary": "Адаптивная вёрстка по макетам заказчиков: валидный кроссбраузерный HTML и CSS, компоненты на jQuery. В 2018 году прошёл профессиональные курсы HTML и CSS в HTML Academy.",
+        "approach": [
+          "Сайт клиники FeminaMed, инженерной компании Avangard, кастинг-платформа Cinarta, лендинг UpSkill, панель SaaS coLease и блокчейн-платформа Forsa.",
+          "Сетки, адаптивные брейкпоинты и именование по БЭМ, сборка на Gulp и Pug."
+        ],
+        "stack": [
+          "HTML5",
+          "CSS3",
+          "SCSS",
+          "jQuery",
+          "Gulp",
+          "Pug",
+          "Bootstrap 4",
+          "Git",
+          "БЭМ"
+        ],
+        "band": "Вёрстка · 25+ проектов",
+        "bandShort": "Вёрстка",
+        "bandMob": "Сайты"
+      },
+      "traffic": {
+        "title": "Платный трафик и запуски",
+        "eyebrow": "META ADS · ФРИЛАНС И АГЕНТСТВО",
+        "yearLabel": "С 2019",
+        "stage": "Таргетолог на фрилансе",
+        "summary": "Кампании в Meta Ads с расчётом экономики: ROAS, стоимость лида и подписчика, конверсия воронки и прибыль после рекламы.",
+        "approach": [
+          "Мебельная компания, 7 месяцев: $10 426 расходов на рекламу дали $59 332 выручки, ROAS 5,68.",
+          "Агентство Bro.group, январь — май 2022: кампании и стратегия для клиентов, креативы и тексты, ТЗ дизайнеру на английском, ежедневные и еженедельные отчёты.",
+          "Запуск курса Movector, 2019: страницы вебинара на Tilda, письма в GetResponse и реклама в Meta; 4 продажи со средним чеком $150 с холодных регистраций.",
+          "Самостоятельно вёл бюджеты до ~$1 500 в месяц и написал больше 25 ТЗ на креативы для дизайнеров и монтажёров."
+        ],
+        "stack": [
+          "Meta Ads Manager",
+          "GA4",
+          "Google Tag Manager",
+          "Meta Pixel",
+          "Google Sheets"
+        ],
+        "band": "Платный трафик · Meta Ads",
+        "bandShort": "Платный трафик",
+        "bandMob": "Meta Ads"
+      },
+      "schools": {
+        "title": "Онлайн-школы и эксперты",
+        "eyebrow": "EDTECH · ТЕХСПЕЦИАЛИСТ И PM",
+        "yearLabel": "2021–2024",
+        "stage": "20+ проектов",
+        "summary": "Вебинарные воронки, чат-боты, интеграции с CRM и учебные платформы для онлайн-школ и экспертов, от настройки до прямого эфира.",
+        "approach": [
+          "«Вольтик», бесплатная платформа программирования для детей 6–12 лет при поддержке Минцифры, январь — март 2021: сайт регистрации, трёхэтапная воронка в Telegram на SmartSender, реклама в Meta и два запуска за два месяца.",
+          "Blue Zebra, поступление в европейские вузы, май — июнь 2023: структура курса в Miro и Kwiga, ТЗ дизайнеру и двум копирайтерам, SMS- и Viber-напоминания через SendPulse по 809 контактам и 142 регистрациям с лендинга.",
+          "Фриланс для школ и экспертов: боты на SmartSender и ManyChat, передача лидов из SmartSender в Bitrix24 через Zapier, курсы в Kajabi и Kwiga, эфиры в Webinar Stars и StreamYard, события GA4 и GTM для четырёхшаговой формы оплаты.",
+          "Продюсер запуска курса Оксаны Дуды-Ильчук, май 2024: $557 рекламы, 2 000 целевых подписчиков и 8 продаж на 60 000 грн."
+        ],
+        "stack": [
+          "SmartSender",
+          "ManyChat",
+          "SendPulse",
+          "Zapier",
+          "Bitrix24",
+          "Kwiga",
+          "Kajabi",
+          "Webinar Stars",
+          "GA4",
+          "GTM"
+        ],
+        "band": "Онлайн-школы · техспециалист и PM",
+        "bandShort": "Онлайн-школы",
+        "bandMob": "Школы"
+      },
+      "ai-automation": {
+        "title": "AI-автоматизация через агентов",
+        "eyebrow": "PYTHON · AI · ФРИЛАНС",
+        "yearLabel": "С 2024",
+        "stage": "Upwork, Freelancehunt и прямые клиенты",
+        "summary": "Строю Python- и AI-системы через Claude Code и Codex: раскладываю задачу, пишу спецификацию, проверяю результат и тесты и передаю клиенту рабочую систему.",
+        "approach": [
+          "Извлечение данных из документов для управляющей компании недвижимостью в США: счета и отчёты инспекций в PDF, сканах и от руки превращаются в проверенные поля с экраном проверки.",
+          "Конфиденциальный Python SaaS: фоновые задачи без участия человека, извлечение через несколько AI-провайдеров с повторами, плановые выгрузки и учёт стоимости каждой задачи.",
+          "Восстановление Magento 1.9, конвейер Telegram → SendPulse, OAuth для Google Business Profile и полевое приложение на Xamarin, возвращённое к сборке под iOS.",
+          "Приёмник заявок Weblium → Google Sheets на Apps Script вместо сценария Make за $240 в месяц."
+        ],
+        "stack": [
+          "Claude Code",
+          "Codex",
+          "Python",
+          "FastAPI",
+          "PostgreSQL",
+          "Redis",
+          "Docker",
+          "OCR",
+          "LLM"
+        ],
+        "band": "AI-автоматизация · Python через агентов",
+        "bandShort": "AI-автоматизация",
+        "bandMob": "AI-автоматизация"
+      },
+      "ai-visual": {
+        "title": "AI-визуал и видео",
+        "eyebrow": "AI-ВИЗУАЛ · UPWORK",
+        "yearLabel": "2026",
+        "stage": "Top Rated на Upwork, 100% Job Success",
+        "summary": "Короткие AI-ролики и рекламные визуалы для продуктов: референсы, стартовые кадры, генерация в Higgsfield, Kling и Veo, монтаж в Remotion и покадровая проверка формы, надписей и персонажа.",
+        "approach": [
+          "VÉLOR: поворот флакона, при котором этикетка остаётся читаемой.",
+          "12-секундный ролик со стулом CH24: сначала детали, потом предмет целиком.",
+          "Студийные и lifestyle-кадры для добавок и браслетов по фото бренда, с сохранёнными логотипами, мелким текстом и фактурой.",
+          "Постоянный персонаж: датасет из 34 кадров, обученный как Soul ID в Higgsfield, и раскадровка клипа на 59 дублей."
+        ],
+        "stack": [
+          "Higgsfield",
+          "Seedream",
+          "Soul ID",
+          "Kling",
+          "Veo",
+          "Midjourney",
+          "Nano Banana",
+          "Remotion",
+          "FFmpeg"
+        ],
+        "band": "AI-визуал и видео",
+        "bandShort": "AI-визуал",
+        "bandMob": "AI-визуал"
+      }
+    },
+    "uk": {
+      "college": {
+        "title": "Оптико-механічний коледж",
+        "eyebrow": "ОСВІТА · ПЕРІОД",
+        "yearLabel": "2015–2019",
+        "stage": "Спеціальність: розробка програмного забезпечення",
+        "summary": "Чотири роки спеціальності «Розробка програмного забезпечення», початок шляху.",
+        "band": "Коледж · Розробка ПЗ",
+        "short": "Коледж · Розробка ПЗ",
+        "bandShort": "Коледж",
+        "bandMob": "Коледж"
+      },
+      "web": {
+        "title": "Фриланс-верстка",
+        "eyebrow": "ВЕБ · ФРИЛАНС",
+        "yearLabel": "2018–2021",
+        "stage": "25+ проєктів",
+        "summary": "Адаптивна верстка за макетами замовників: валідний кросбраузерний HTML і CSS, компоненти на jQuery. У 2018 році пройшов професійні курси HTML і CSS в HTML Academy.",
+        "approach": [
+          "Сайт клініки FeminaMed, інженерної компанії Avangard, кастинг-платформа Cinarta, лендинг UpSkill, панель SaaS coLease і блокчейн-платформа Forsa.",
+          "Сітки, адаптивні брейкпоінти й іменування за БЕМ, збирання на Gulp і Pug."
+        ],
+        "stack": [
+          "HTML5",
+          "CSS3",
+          "SCSS",
+          "jQuery",
+          "Gulp",
+          "Pug",
+          "Bootstrap 4",
+          "Git",
+          "БЕМ"
+        ],
+        "band": "Верстка · 25+ проєктів",
+        "bandShort": "Верстка",
+        "bandMob": "Сайти"
+      },
+      "traffic": {
+        "title": "Платний трафік і запуски",
+        "eyebrow": "META ADS · ФРИЛАНС І АГЕНЦІЯ",
+        "yearLabel": "З 2019",
+        "stage": "Таргетолог на фрилансі",
+        "summary": "Кампанії в Meta Ads з розрахунком економіки: ROAS, вартість ліда й підписника, конверсія воронки та прибуток після реклами.",
+        "approach": [
+          "Меблева компанія, 7 місяців: $10 426 витрат на рекламу дали $59 332 виторгу, ROAS 5,68.",
+          "Агенція Bro.group, січень — травень 2022: кампанії та стратегія для клієнтів, креативи й тексти, ТЗ дизайнеру англійською, щоденні й щотижневі звіти.",
+          "Запуск курсу Movector, 2019: сторінки вебінару на Tilda, листи в GetResponse і реклама в Meta; 4 продажі із середнім чеком $150 з холодних реєстрацій.",
+          "Самостійно вів бюджети до ~$1 500 на місяць і написав понад 25 ТЗ на креативи для дизайнерів і монтажерів."
+        ],
+        "stack": [
+          "Meta Ads Manager",
+          "GA4",
+          "Google Tag Manager",
+          "Meta Pixel",
+          "Google Sheets"
+        ],
+        "band": "Платний трафік · Meta Ads",
+        "bandShort": "Платний трафік",
+        "bandMob": "Meta Ads"
+      },
+      "schools": {
+        "title": "Онлайн-школи та експерти",
+        "eyebrow": "EDTECH · ТЕХСПЕЦІАЛІСТ І PM",
+        "yearLabel": "2021–2024",
+        "stage": "20+ проєктів",
+        "summary": "Вебінарні воронки, чат-боти, інтеграції з CRM і навчальні платформи для онлайн-шкіл та експертів, від налаштування до прямого ефіру.",
+        "approach": [
+          "«Вольтік», безкоштовна платформа програмування для дітей 6–12 років за підтримки Мінцифри, січень — березень 2021: сайт реєстрації, триетапна воронка в Telegram на SmartSender, реклама в Meta і два запуски за два місяці.",
+          "Blue Zebra, вступ до європейських університетів, травень — червень 2023: структура курсу в Miro і Kwiga, ТЗ дизайнеру та двом копірайтерам, SMS- і Viber-нагадування через SendPulse для 809 контактів і 142 реєстрацій з лендингу.",
+          "Фриланс для шкіл та експертів: боти на SmartSender і ManyChat, передавання лідів зі SmartSender у Bitrix24 через Zapier, курси в Kajabi та Kwiga, ефіри у Webinar Stars і StreamYard, події GA4 та GTM для чотирикрокової форми оплати.",
+          "Продюсер запуску курсу Оксани Дуди-Ільчук, травень 2024: $557 реклами, 2 000 цільових підписників і 8 продажів на 60 000 грн."
+        ],
+        "stack": [
+          "SmartSender",
+          "ManyChat",
+          "SendPulse",
+          "Zapier",
+          "Bitrix24",
+          "Kwiga",
+          "Kajabi",
+          "Webinar Stars",
+          "GA4",
+          "GTM"
+        ],
+        "band": "Онлайн-школи · техспеціаліст і PM",
+        "bandShort": "Онлайн-школи",
+        "bandMob": "Школи"
+      },
+      "ai-automation": {
+        "title": "ШІ-автоматизація через агентів",
+        "eyebrow": "PYTHON · ШІ · ФРИЛАНС",
+        "yearLabel": "З 2024",
+        "stage": "Upwork, Freelancehunt і прямі клієнти",
+        "summary": "Будую Python- і ШІ-системи через Claude Code і Codex: розкладаю задачу, пишу специфікацію, перевіряю результат і тести та передаю клієнтові робочу систему.",
+        "approach": [
+          "Вилучення даних із документів для керуючої компанії нерухомістю в США: рахунки та звіти інспекцій у PDF, сканах і від руки перетворюються на перевірені поля з екраном перевірки.",
+          "Конфіденційний Python SaaS: фонові задачі без участі людини, вилучення через кількох ШІ-провайдерів із повторами, планові вивантаження й облік вартості кожної задачі.",
+          "Відновлення Magento 1.9, конвеєр Telegram → SendPulse, OAuth для Google Business Profile і польовий застосунок на Xamarin, повернутий до збирання під iOS.",
+          "Приймач заявок Weblium → Google Sheets на Apps Script замість сценарію Make за $240 на місяць."
+        ],
+        "stack": [
+          "Claude Code",
+          "Codex",
+          "Python",
+          "FastAPI",
+          "PostgreSQL",
+          "Redis",
+          "Docker",
+          "OCR",
+          "LLM"
+        ],
+        "band": "ШІ-автоматизація · Python через агентів",
+        "bandShort": "ШІ-автоматизація",
+        "bandMob": "ШІ-автоматизація"
+      },
+      "ai-visual": {
+        "title": "ШІ-візуал і відео",
+        "eyebrow": "ШІ-ВІЗУАЛ · UPWORK",
+        "yearLabel": "2026",
+        "stage": "Top Rated на Upwork, 100% Job Success",
+        "summary": "Короткі ШІ-ролики й рекламні візуали для продуктів: референси, стартові кадри, генерація в Higgsfield, Kling і Veo, монтаж у Remotion та покадрова перевірка форми, написів і персонажа.",
+        "approach": [
+          "VÉLOR: поворот флакона, під час якого етикетка лишається читабельною.",
+          "12-секундний ролик зі стільцем CH24: спершу деталі, потім увесь предмет.",
+          "Студійні й lifestyle-кадри для добавок і браслетів за фото бренду, зі збереженими логотипами, дрібним текстом і фактурою.",
+          "Сталий персонаж: датасет із 34 кадрів, навчений як Soul ID у Higgsfield, і розкадровка кліпу на 59 дублів."
+        ],
+        "stack": [
+          "Higgsfield",
+          "Seedream",
+          "Soul ID",
+          "Kling",
+          "Veo",
+          "Midjourney",
+          "Nano Banana",
+          "Remotion",
+          "FFmpeg"
+        ],
+        "band": "ШІ-візуал і відео",
+        "bandShort": "ШІ-візуал",
+        "bandMob": "ШІ-візуал"
+      }
+    }
+  }
+}

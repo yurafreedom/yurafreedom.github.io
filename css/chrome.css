@@ -27,7 +27,7 @@
 .lang-menu__list li{margin:0}
 .lang-menu__list a{display:flex;align-items:center;gap:14px;padding:11px 12px 10px;border-radius:2px;color:#cfccd6;text-decoration:none;font:400 15px/1.2 'Space Grotesk',Arial,sans-serif;transition:background-color .15s ease,color .15s ease}
 .lang-menu__list a:lang(ru),.lang-menu__list a:lang(uk){font-family:'Inter Tight','Space Grotesk',Arial,sans-serif}
-.lang-menu__list a b{width:22px;flex:none;font:500 11px/1 'DM Mono',ui-monospace,monospace;letter-spacing:.08em;color:#73717e}
+.lang-menu__list a b{width:22px;flex:none;font:500 12px/1 'DM Mono',ui-monospace,monospace;letter-spacing:.08em;color:#73717e}
 .lang-menu__list a:hover,.lang-menu__list a:focus-visible{background:#1e1c26;color:#f4f3f7;outline:none}
 .lang-menu__list a:hover b,.lang-menu__list a:focus-visible b{color:#d9ff29}
 .lang-menu__list a[aria-current]{color:#d9ff29}
@@ -39,14 +39,22 @@
 @media (max-width:374px){.brand-word .brand-rest{display:none}}
 @media (prefers-reduced-motion:reduce){.lang-menu[open] .lang-menu__list{animation:none}.lang-menu__chev{transition:none}}
 
+/* Home header from 801 px: six nav links, the language menu, the wordmark and "Let's build" need about 1,350 px in German
+   (1,250 in English), so the button shows from 1,440 px (it is also in the hero and the contact block) and the wordmark's
+   " / PORTFOLIO" from 1,100 px. On phones the language menu sits next to the menu button, so its list opens on screen. */
+@media (max-width:1439px){.header .header-action{display:none}}
+@media (min-width:801px) and (max-width:1099px){.header .brand-word .brand-rest{display:none}}
+@media (max-width:800px){.header-inner>.lang-menu{margin-inline-start:auto}}
+
 /* Cursor glow: soft lime→violet light that follows a fine pointer */
 .cursor-glow{position:fixed;left:0;top:0;z-index:95;width:620px;height:620px;pointer-events:none;opacity:0;transition:opacity .5s ease;mix-blend-mode:screen;will-change:transform;
   background:radial-gradient(closest-side at 38% 38%,rgba(217,255,41,.55),rgba(217,255,41,.14) 45%,rgba(217,255,41,0) 70%),radial-gradient(closest-side at 50% 50%,rgba(63,224,201,.16),rgba(63,224,201,0) 75%),radial-gradient(closest-side at 62% 62%,rgba(135,89,242,.7),rgba(135,89,242,.2) 50%,rgba(135,89,242,0));filter:blur(28px)}
 .cursor-glow.on{opacity:.42}
 @media (max-width:920px),(hover:none),(prefers-reduced-motion:reduce){.cursor-glow{display:none}}
 
-/* Case and editorial pages on phones: logo and language menu share the first row, the section nav runs below. */
-@media (max-width:550px){
+/* Case and editorial pages on phones: logo and language menu share the first row, the section nav runs below.
+   Up to 600 px: from 551 the header wraps (detail.css) and the menu fell to the left edge, its right-aligned list off screen. */
+@media (max-width:600px){
   .top,.ok .top{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand lang" "nav nav";align-items:center;row-gap:12px;column-gap:12px}
   .top>.brand{grid-area:brand;justify-self:start}
   .top>nav{grid-area:nav;min-width:0}

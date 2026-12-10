@@ -1,8 +1,9 @@
 /* Launch case page (oksana-launch.html): hero portrait, numbers, process, and four galleries
    (stories mosaic, reels, reel covers, post designs). Every image keeps its native aspect ratio; nothing is cropped.
    px sizes only (CLAUDE.md rule 3). Ukrainian quotes carry lang="uk" and take the RU/UK families. */
-.ok [lang="uk"] {font-family:var(--font)}
-.ok .ok-metrics [lang="uk"],.ok .ok-tag[lang="uk"] {font-family:var(--mono)}
+/* Only inside a page in another language: on the Ukrainian page this rule took the mono nav and footer labels to Inter Tight. */
+html:not([lang="uk"]) .ok [lang="uk"] {font-family:var(--font)}
+html .ok .ok-metrics [lang="uk"],html .ok .ok-tag[lang="uk"] {font-family:var(--mono)}
 
 /* Hero */
 .ok .lede a {color:var(--lime);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:color .2s ease}

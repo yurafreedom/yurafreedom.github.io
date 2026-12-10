@@ -275,3 +275,5 @@ footer { padding-block: 28px 20px; border-top: 1px solid var(--line); color: var
   .nav a, .lang a, .btn, .card, .copy { transition: none; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Own design system (CLAUDE.md rule 2 exception): the shared wordmark is drawn in Inter Tight here, not Syne. */
+a.brand.brand-word { font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 700; }

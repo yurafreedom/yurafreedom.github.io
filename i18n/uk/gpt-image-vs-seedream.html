@@ -12,7 +12,7 @@
 <header class="hero">
 <div class="col">
 <div class="eyebrow">Кейс · ШІ-фото товару · грудень 2026</div>
-<h1>Чотири кадри одягу на ШІ-моделі, звірені з фото бренду за цифрами</h1>
+<h1>Чотири кадри одягу на <span class="nw">ШІ-моделі,</span> звірені з фото бренду за цифрами</h1>
 <p class="lede">Я зробив набір фото для картки товару на одній постійній ШІ-моделі й порівняв на ньому Seedream 5.5 і GPT Image 2.6. Переміг GPT. Seedream програв не через роздільність: він затемнює коричневий, а поруч з іншими кадрами набору виглядає як інша дівчина. Найсерйознішими виявилися не шви, а колір, який плив від кадру до кадру, і плив він через мій же промпт. Після правок кодом колір тканини відрізняється від фото бренду на ΔE 0,2–1,1, це приблизно поріг, який помічає око. А коли я зібрав зі скриптів автоматичну перевірку, вона знайшла три помилки в моїх власних замірах.</p>
 <div class="meta">
 <span><b>Генерація</b> Higgsfield: GPT Image 2.6, Seedream 5.5</span>
@@ -25,13 +25,13 @@
 </header>
 <div class="gv-main">
 <section class="col">
-<h2><span class="n">01</span>Задача прийшла з Upwork</h2>
+<div class="n" aria-hidden="true">01</div><h2>Задача прийшла з Upwork</h2>
 <p>Бренд одягу для пілатесу шукав виконавця, який робитиме фото товару на моделі зі знімків постачальника. Вимоги жорсткі. Річ має збігатися з оригіналом до швів, бретелей, пояса, оздоблення й кольору. Шкіра жива, без пластику, фон чистий студійний, формат 2:3. Ракурси лише ті, що зняв постачальник.</p>
 <p>До допису клієнт додав п’ять своїх генерацій із Higgsfield, це планка, якої він хотів досягти. Я розібрав їх разом із Claude Opus 5.5. Кадрування і світло там уже працювали. Проби видавали мокрий блиск шкіри на ногах і плечах та тон фону, який змінювався від кадру до кадру. А в кожному кадрі була нова дівчина.</p>
 <p>Окремо ми виписали деталі, на яких генератори зазвичай помиляються: бантик і піко по вирізу ромпера, мереживні фестони, кручені бретелі, відворот пояса, V-шов на шортах. Самих проб я тут не показую.</p>
 </section>
 <section class="col">
-<h2><span class="n">02</span>Шаблон я взяв із сайту бренду, а не з проб</h2>
+<div class="n" aria-hidden="true">02</div><h2>Шаблон я взяв із сайту бренду, а не з проб</h2>
 <p>Проби показують, чого клієнт хоче, а картки на сайті показують, як у нього вже прийнято. Claude завантажив картки товарів і витягнув із них шаблон.</p>
 <dl class="kv">
 <dt>Фон</dt><dd>теплий офвайт, близько #EAE6E3 угорі й #F8F4F1 біля підлоги</dd>
@@ -42,7 +42,7 @@
 <p>Для демо я вибрав найскладніший товар лінійки: топ з халтером і шорти з відворотом у шоколадному кольорі. На топі дві світлі шавлієві строчки йдуть від бретелі через груди донизу. Халтер застібається на шиї маленьким регулятором. На шортах широкий відворот пояса, строчки з боків і два крихітні логотипи. Плюс коричневий, який генератори люблять відводити в червоне або в еспресо.</p>
 </section>
 <section class="col">
-<h2><span class="n">03</span>Модель: чому не моя Iris</h2>
+<div class="n" aria-hidden="true">03</div><h2>Модель: чому не моя Iris</h2>
 <p>У мене є своя натренована модель у Higgsfield, Iris. Claude відрадив її брати, і по ділу. Soul ID працює лише в Soul 2.0 і Soul Cinema, а в Seedream 5.5 і GPT Image 2.6 від нього залишаються просто картинки-референси. Iris бліда, дуже худа, зі строгим обличчям, а в бренду теплі засмаглі моделі з розпущеним волоссям. І якщо демо сподобається, клієнт захоче це обличчя собі, а ексклюзив на персонажа, якого я використовую сам, я продати не можу.</p>
 <p>Нову модель я зібрав з нуля, у нейтральній сірій майці й тих самих балетках:</p>
 <div class="code"><div class="code-head"><span>Промпт · модель, Seedream 5.5 і GPT Image 2.6</span><button aria-label="Копіювати промпт" class="copy" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="lbl">Копіювати</span></button></div><pre>Studio e-commerce photograph for a European pilates activewear brand. A woman in her mid-twenties stands facing the camera at full length, weight evenly on both feet, feet hip-width apart, arms relaxed at her sides with a small gap between arms and waist, hands soft. She has a lean pilates build with long legs and softly toned arms, light golden skin with natural texture, visible pores and a few faint freckles across the nose and shoulders, warm hazel eyes, straight brows and long light-brown hair with soft loose waves falling behind her shoulders. Calm, softly friendly expression, lips closed. She wears a plain heather-grey scoop-neck tank, plain heather-grey bike shorts with no logos and black mesh ballet flats.
@@ -60,7 +60,7 @@ Vertical 2:3, the whole figure centred with a small margin above the head and be
 </figure>
 </div>
 <section class="col">
-<h2><span class="n">04</span>Ключовий кадр: обидві моделі на найкращих налаштуваннях</h2>
+<div class="n" aria-hidden="true">04</div><h2>Ключовий кадр: обидві моделі на найкращих налаштуваннях</h2>
 <p>Помилка в першому товарному кадрі коштує найдорожче, далі він стає референсом. Тому я запустив його в обох моделях з одним промптом. GPT Image 2.6 стояв на максимальній якості Max (28 кредитів за чотири варіанти), Seedream 5.5 на 2K.</p>
 <div class="code"><div class="code-head"><span>Промпт · ключовий кадр спереду · Image 1 модель, Image 2 обличчя, Image 3 товар на чужій моделі</span><button aria-label="Копіювати промпт" class="copy" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="lbl">Копіювати</span></button></div><pre>E-commerce product photograph for an activewear webshop. Dress the woman from Images 1 and 2 in the exact two-piece set from Image 3, keeping her face, hair, skin tone and body. Image 3 shows the garments on another model: use it only for the clothes and the black mesh ballet flats.
 Copy the garments exactly from Image 3. The cropped halter tank is deep chocolate brown with a soft heathered, washed matte surface, a scoop neckline and a thin halter strap that runs from the neckline around the back of the neck. Two pale sage contrast stitch lines start at each underarm, curve inward over the bust and run straight down to the cropped hem. The low-rise shorts have a wide fold-over waistband folded at the hips along a horizontal line, a small white BRAND logo print on the wearer's left hip (right side of the frame), twin pale sage stitch lines down each outer side seam and a hem at the upper thigh. Add nothing that is not in Image 3: no extra seams, piping, pockets, drawcords or logos.
@@ -87,7 +87,7 @@ Same seamless warm off-white background and soft frontal light as Image 1: matte
 <p>У вибраному кадрі GPT я кодом зменшив логотип і підтягнув фон до значень сайту кривою, яка не чіпає темні тони. Пізніше логотип на цьому кадрі довелося замінити повністю, про це в розділі 08.</p>
 </section>
 <section class="col">
-<h2><span class="n">05</span>«А якщо дати Seedream 4K?»</h2>
+<div class="n" aria-hidden="true">05</div><h2>«А якщо дати Seedream 4K?»</h2>
 <p>Це питання я поставив першим. Відповідь виявилася «ні». За пікселями в Seedream було навіть більше: 1664×2496 проти 1360×2048 у GPT. А середній тон тканини в дифузійній моделі складається на перших, грубих кроках генерації, коли картинка ще схожа на мозаїку. 4K додає волокна, пори й краї літер, але тон уже не змінює.</p>
 <p>Зате Claude знайшов, де фору GPT дав наш же промпт. У ньому стояло «той самий фон і світло, що на Image 1», а Image 1 був кадром самого Seedream з темним фоном, який темнішав до лівого краю. Seedream скопіював це світло майже один в один, GPT освітлив фон у бік фото товару. Другий винуватець знайшовся в описі кольору: слово deep. Seedream виконує текст буквальніше й додав зайвої темряви.</p>
 <p>Тому наступний кадр, крок у три чверті, я запустив в обох моделях наново, на рівних: Seedream на 4K (10 кредитів за чотири варіанти), GPT на Max, один і той самий виправлений промпт. Слово deep зникло, балетки описані точно, у логотипа з’явилася норма розміру. Заодно виправилася моя помилка з першого промпту: строчки на топі йдуть не всередину, а назовні, як рельєфний шов.</p>
@@ -109,7 +109,7 @@ Vertical 2:3, the whole figure from head to toe with a small margin above the he
 </figure>
 </div>
 <section class="col">
-<h2><span class="n">06</span>Спина, деталь і колір, який плив</h2>
+<div class="n" aria-hidden="true">06</div><h2>Спина, деталь і колір, який плив</h2>
 <p>Кадр спиною GPT зробив чисто в усіх чотирьох варіантах: регулятор на шиї, логотип по центру спини топу, ззаду на поясі логотипа немає, центральний шов на шортах на місці.</p>
 <div class="code"><div class="code-head"><span>Промпт · спина · Image 1 крок, Image 2 фронт, Image 3 кадр бренду без голови</span><button aria-label="Копіювати промпт" class="copy" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span class="lbl">Копіювати</span></button></div><pre>E-commerce product photograph for an activewear webshop, the back view of a product page.
 Images 1 and 2 are approved photos of our model in the set: keep her hair, skin tone and body exactly, and keep the garments, background and light exactly as they look there. Image 3 is the brand's own back view on another model, cropped below the head: use it only for the pose, the camera angle, the full-length framing and the back of the garments. Do not copy that crop: show our model's whole head, and keep her body proportions from Images 1 and 2.
@@ -151,7 +151,7 @@ Garment details, copied from Image 2: the thin halter strap fastens at the back 
 Her long hair falls down on the right of the frame and leaves the nape, the strap and the slider in view. Same seamless bright warm off-white background and soft light as Image 1. Matte skin with natural texture, visible shoulder blades and spine, no oily shine. Vertical 2:3, sharp throughout, 85 mm lens at mid-back height.</pre></div>
 </section>
 <section class="col">
-<h2><span class="n">07</span>Меланж і ремінець: код замість промпту</h2>
+<div class="n" aria-hidden="true">07</div><h2>Меланж і ремінець: код замість промпту</h2>
 <p>Залишилися дві дрібниці. GPT малював тканину з помітними меланжевими смугами, а в бренду вона гладка. Причина знову в моєму промпті, у слові heathered. А на кадрі спини тонкий ремінець на шиї залишився старого, надто червоного кольору: він лежить поруч із волоссям того самого відтінку, і загальна маска одягу його не брала.</p>
 <p>Спочатку я хотів промпт на правку. Claude відрадив: у режимі редагування GPT перемальовує весь кадр. Злетіла б кольорокорекція, могли попливти логотип і строчки, а це чотири кадри за кредити й нова перевірка. Тому знову код.</p>
 <p>Контраст фактури скрипт міряє за перепадами світлоти всередині одягу: у нас він був у 1,4–1,8 раза вищим, ніж у бренду. Послаблюються лише деталі розміром від кількох пікселів до шести, де й живуть смуги. Зерно тканини, шви, край відвороту, строчки й логотип залишаються. Сила підбирається під бренд для кожного кадру: на кроці контраст був 0,79, став 0,45, у бренду 0,45. Ремінець код шукає як темну смугу, у якої і зверху, і знизу шкіра. Волосся так не лягає ніколи, тому їх маска не чіпає.</p>
@@ -166,7 +166,7 @@ Her long hair falls down on the right of the frame and leaves the nape, the stra
 </figure>
 </div>
 <section class="col">
-<h2><span class="n">08</span>Останні правки перед відправкою</h2>
+<div class="n" aria-hidden="true">08</div><h2>Останні правки перед відправкою</h2>
 <p>Фронт був єдиним кадром у 1360×2048. Я збільшив його апскейлом Higgsfield до 4K, це коштувало 2 кредити, і обрізав під кадрування бренду: фігура тепер займає 93% висоти кадру, як на сайті, а було 90%. Після апскейлу тканина потемніла, і колір я повернув тим самим скриптом, ΔE з фото бренду 0,4.</p>
 <p>Логотип на поясі апскейлер зіпсував. В оригіналі напис був шириною 21 піксель, і з цієї плями апскейлер домалював чужі літери. Перемальовувати таке генерацією безглуздо. Я затер зіпсований напис фактурою тканини з того самого відвороту й поставив на його місце справжній логотип із фото бренду спереду, у масштабі за шириною пояса: 7% ширини, як у бренду.</p>
 </section>
@@ -187,7 +187,7 @@ Her long hair falls down on the right of the frame and leaves the nape, the stra
 </figure>
 </div>
 <section class="col">
-<h2><span class="n">09</span>Автоперевірка знайшла три мої помилки</h2>
+<div class="n" aria-hidden="true">09</div><h2>Автоперевірка знайшла три мої помилки</h2>
 <p>Ручна перевірка кожного батчу забирала в мене близько 10 хвилин, тому зі скриптів цього кейсу я замовив у Claude Code окремий інструмент, pqa. Він звіряє кожен варіант із фото бренду за кольором тканини й фону в ΔE, розміром і місцем логотипа, фактурою, кадруванням і форматом, а потім ранжує батч. Завдання я віддав майстер-промптом англійською разом з еталонними замірами за всіма 24 варіантами.</p>
 <p>За 41 хвилину активної роботи Claude Code зібрав ядро. Формулу CIEDE2000 він звірив на 34 тестових парах Sharma, усі зійшлися. Повний кадр перевіряється за 2–4 секунди. На першій версії коду мої найкращі варіанти вийшли першими в усіх батчах. А дорогою він знайшов три помилки в моїх еталонах.</p>
 <p>Перша в масці тканини. Я відсікав тканину за колірним тоном до 53°, щоб не чіпляти волосся. На деталі тканина пішла в жовтий, і маска взяла в сім разів менше тканини, ніж є в кадрі, причому саме ту частину, що схожа на бренд. Звідси мій висновок «колір збігся, правити не треба». З маскою, яка бере всю тканину, вийшло ΔE 3,0. Волосся автомат відсік інакше: воно вдвічі насиченіше за тканину.</p>
@@ -196,7 +196,7 @@ Her long hair falls down on the right of the frame and leaves the nape, the stra
 <p>Усі цифри кольору в цій статті перераховані новою маскою.</p>
 </section>
 <section class="col">
-<h2><span class="n">10</span>Що вийшло і що йде клієнту</h2>
+<div class="n" aria-hidden="true">10</div><h2>Що вийшло і що йде клієнту</h2>
 <p>Чотири кадри в шаблоні бренду на одній моделі, усі у 2:3 і 2336×3504. Колір тканини відрізняється від фото бренду того самого ракурсу на ΔE 0,2–1,1, логотипи стоять на своїх місцях і збігаються з брендом за розміром у межах 6%, шкіра матова.</p>
 </section>
 <div class="wrap">
@@ -224,7 +224,7 @@ Her long hair falls down on the right of the frame and leaves the nape, the stra
 <a class="ct" href="https://www.linkedin.com/in/yura-sachenko-23a4152b0/" rel="noopener noreferrer" target="_blank"><small>LinkedIn</small><span>Yura Sachenko</span></a>
 </div>
 </div>
-<p class="gv-byline">Юра Саченко · ШІ-візуал для fashion і e-commerce · Усі зображення в статті згенеровані, бренд у роботі участі не брав.</p>
+<div class="gv-byline">Юра Саченко · ШІ-візуал для fashion і e-commerce · Усі зображення в статті згенеровані, бренд у роботі участі не брав.</div>
 </section>
 </div>
 </div>

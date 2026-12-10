@@ -52,7 +52,7 @@
  }
  document.addEventListener('change',e=>{if(e.target.matches('[data-language-switch]'))apply(e.target.value,{push:true})});
  window.addEventListener('popstate',()=>apply(pathLocale()));
- window.PORTFOLIO_I18N={t,apply,get lang(){return lang},codes};
+ window.PORTFOLIO_I18N={t,apply,get lang(){return lang},codes,has:key=>Boolean(locales[lang]?.[key])};
  // Defer is run after parse, so available before the project JS initializes.
  apply(lang);
  // Wrap every ↗ inside a link or button in span.arrow-nudge so CSS can nudge it on hover/focus.

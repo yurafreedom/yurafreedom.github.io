@@ -117,6 +117,7 @@ const worldCard=(w,i,lang)=>{
 };
 // Piano Timeline (partials/timeline.html, timeline.js, css/timeline.css): the homepage first screen.
 const timelineUI=JSON.parse(fs.readFileSync(path.join(root,'scripts/timeline-ui.json'),'utf8'));
+const career=JSON.parse(fs.readFileSync(path.join(root,'content/career.json'),'utf8'));
 const timelinePartial=fs.readFileSync(path.join(root,'partials/timeline.html'),'utf8');
 const catKeys=['all','visual','ai','automation','web','creative','product','growth','education'];
 const portraitSmall={'assets/velor-hero.webp':'assets/velor-hero-480.webp','assets/jewelry.webp':'assets/jewelry-480.webp','assets/winter-fashion.webp':'assets/winter-fashion-480.webp'};
@@ -134,10 +135,14 @@ function timelineData(lang){
    stage:t.stage,summary:t.summary,challenge:t.challenge,approach:t.approach,outcome:t.outcome,stack:t.stack,
    links:[{label:ui.case,url:`${cfg.base}/${lang}/work/${p.id}/`},...(t.links||[]).map(l=>({label:l.label,url:linkUrl(l.url,lang)}))],
    banner:banner?asset(banner):null,bannerFit};
- });
- const b=ui.band;
- const bands=[{id:'college',title:b.title,eyebrow:b.eyebrow,yearLabel:'2015–2019',from:2015,to:2019,tone:'cream',category:'education',catLabel:catLabel('education'),glyph:'COLLEGE',stage:b.stage,summary:b.summary,band:b.band,short:b.short,bandShort:b.bandShort}];
- return {projects,bands,iconBase:`${cfg.base}/assets/timeline/`,ui:{open:ui.open,projects:ui.projects,in:ui.in}};
+ }).sort((a,b)=>a.yearAnchor-b.yearAnchor);  // the keys run by year; the phone cards, the counter and the sheet's arrows follow the same order (stable within a year)
+ // Career periods under the axis (content/career.json): one lane per row, so overlapping periods never collide.
+ const ct=career.text[lang],ownBand=!ct;
+ const bands=career.bands.map(b=>{const t=(ct||career.text.en)[b.id]||career.text.en[b.id];
+  return {id:b.id,from:b.from,to:b.to,lane:b.lane||0,tone:b.tone,category:b.category,catLabel:catLabel(b.category),glyph:b.glyph,period:!!b.period,ongoing:!!b.ongoing,
+   title:t.title,eyebrow:t.eyebrow,yearLabel:t.yearLabel,stage:t.stage,summary:t.summary,approach:t.approach||null,stack:t.stack||null,band:t.band,short:t.short||t.bandShort,bandShort:t.bandShort,bandMob:t.bandMob||t.bandShort,
+   ...(ownBand?{lang:'en'}:{})}});
+ return {projects,bands,lanes:1+Math.max(...bands.map(b=>b.lane)),iconBase:`${cfg.base}/assets/timeline/`,ui:{open:ui.open,projects:ui.projects,in:ui.in,did:ui.did}};
 }
 const timelineHTML=lang=>{
  const ui=timelineUI[lang]||timelineUI.en,d=dicts[lang],en=dicts.en,own=timelineUI[lang]?'':' lang="en"';

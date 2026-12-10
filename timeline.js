@@ -41,6 +41,31 @@
   const textHTML = p => `<span class="face-eyebrow">${esc(p.eyebrow)}</span><span class="face-title">${esc(p.title)}</span>`;
   const faceHTML = (p, withText) => `<span class="face">${artHTML(p)}<span class="face-shade"></span>${withText ? textHTML(p) : ''}</span>`;
   const spineText = p => String(p.glyph || p.catLabel).replace(/\s*\/\s*/g, ' / ').trim();
+  // Year labels are monospace digits: one measured advance (letter-spacing included) gives the width of '2024' and '’24'.
+  const yearAdvance = el => { const t = el.textContent; el.textContent = '0000'; const a = el.offsetWidth / 4; el.textContent = t; return a; };
+  // The year thresholds stay as designed; a label that would run into an earlier one gives way, and the focused year never does.
+  function fitYears(list, adv, off) {
+    const taken = [], box = (it, sc) => [it.x0 + off, it.x0 + off + it.label.length * adv * sc + 2];
+    const hit = ([l, r]) => taken.some(([L, R]) => l < R && L < r);
+    for (const it of list) if (it.label && it.focus) taken.push(box(it, it.sc));
+    for (const it of list) { if (!it.label || it.focus) continue; const b = box(it, 1); if (hit(b)) it.label = ''; else taken.push(b); }
+    return list;
+  }
+
+  // Career periods (content/career.json) sit under the axis, one lane per row; a period opens the same sheet as a project.
+  const LANES = DATA.lanes || 1;
+  function bandButton(bd, label) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'band' + (bd.ongoing ? ' ongoing' : '');
+    b.style.setProperty('--tone', tone(bd.tone));
+    b.style.setProperty('--lane', bd.lane || 0);
+    if (bd.lang) b.lang = bd.lang;
+    b.textContent = label;
+    b.title = bd.band;
+    b.addEventListener('click', () => Sheet.openBand(bd, b));
+    return b;
+  }
 
   function buildItems() {
     const out = [];
@@ -218,19 +243,22 @@
 
     const yearEls = {};
     for (const y of YEARS) { const s = document.createElement('span'); s.className = 'yr'; s.textContent = y; yearsEl.appendChild(s); yearEls[y] = s; }
+    bandsEl.style.setProperty('--lanes', LANES);
     const bandEls = BANDS.map(bd => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'band';
-      b.textContent = bd.band;
-      b.addEventListener('click', () => Sheet.openBand(bd, b));
+      const b = bandButton(bd, bd.band);
       bandsEl.appendChild(b);
-      const pm = document.createElement('button');
-      pm.type = 'button'; pm.className = 'period';
-      pm.setAttribute('aria-label', `${bd.title}, ${bd.yearLabel}. ${UI.open || 'Open details'}`);
-      pm.innerHTML = `<img class="period-icon" src="${ICONS}i-${esc(bd.category)}.webp" alt="" decoding="async"><span class="period-label"><b>${esc(bd.yearLabel)}</b>${esc(bd.short)}</span>`;
-      pm.addEventListener('click', () => Sheet.openBand(bd, pm.querySelector('.period-icon')));
-      keysEl.appendChild(pm);
-      return { bd, el: b, pm, x: -1e9, w: -1e9, px: -1e9, s: -1e9 };
+      // Only a period flagged in content/career.json (the college years) also gets the floating icon in the empty years.
+      let pm = null;
+      if (bd.period) {
+        pm = document.createElement('button');
+        pm.type = 'button'; pm.className = 'period';
+        if (bd.lang) pm.lang = bd.lang;
+        pm.setAttribute('aria-label', `${bd.title}, ${bd.yearLabel}. ${UI.open || 'Open details'}`);
+        pm.innerHTML = `<img class="period-icon" src="${ICONS}i-${esc(bd.category)}.webp" alt="" decoding="async"><span class="period-label"><b>${esc(bd.yearLabel)}</b>${esc(bd.short)}</span>`;
+        pm.addEventListener('click', () => Sheet.openBand(bd, pm.querySelector('.period-icon')));
+        keysEl.appendChild(pm);
+      }
+      return { bd, el: b, pm, x: -1e9, w: -1e9, px: -1e9, s: -1e9, fullW: 0, shortW: 0, label: null };
     });
 
     const visible = () => desktopMQ.matches;
@@ -258,6 +286,18 @@
         for (let i = 0; i < n; i++) { Wd[i] = T[i].w; Hd[i] = T[i].h; RY[i] = T[i].ry; X[i] = xx; xx += Wd[i]; }
         st.inited = true;
       }
+      // Full label of each period when it fits its span, the short one otherwise (widths change with the font and the screen).
+      for (const B of bandEls) {
+        const el = B.el, w = el.style.width;
+        el.style.width = 'auto';
+        el.textContent = B.bd.band; B.fullW = el.offsetWidth;
+        el.textContent = B.bd.bandShort || B.bd.short; B.shortW = el.offsetWidth;
+        el.style.width = w; el.textContent = B.label || B.bd.band;
+      }
+      st.yrAdv = yearAdvance(yearEls[YEARS[0]]);
+      // a spine label shows only in a key wide enough for its glyph box (1.34 em of the 12 px mono; under 1 px may overhang each side)
+      const sp = items.find(it => it.spine);
+      st.spineMin = sp ? parseFloat(getComputedStyle(sp.spine).fontSize) * 1.34 - 1.6 : 0;
       kick();
     }
 
@@ -307,6 +347,8 @@
         if (Math.abs(x - L.x) > 0.1) { el.style.left = x.toFixed(2) + 'px'; L.x = x; }
         if (Math.abs(w - L.w) > 0.1) { el.style.width = w.toFixed(2) + 'px'; L.w = w; sized = true; }
         if (Math.abs(h - L.h) > 0.1) { el.style.height = h.toFixed(2) + 'px'; L.h = h; sized = true; }
+        const sv = w >= st.spineMin;
+        if (sv !== L.sv) { it.spine.style.visibility = sv ? '' : 'hidden'; L.sv = sv; }
         const cls = (g > 0.02 ? 1 : 0) | (g > 0.3 ? 2 : 0);
         const lit = cls & 1;
         let fresh = false;
@@ -361,13 +403,14 @@
       drawTicks(ctx, st.W, 38, X, Wd, ranges, lensX, st.active && fg > .2, easeOut(st.intro) * st.W, true, drawFloors);
 
       const fy = fi >= 0 && fg > .2 ? items[fi].year : null;
-      for (const y of YEARS) {
+      const yl = fitYears(YEARS.map(y => {
         const [a, b] = ranges[y];
         const x0 = X[a], span = X[b] + Wd[b] - x0, gy = fy === y ? fg : 0;
-        const label = span >= 40 || gy > .3 ? String(y) : span >= 22 ? '’' + String(y).slice(2) : '';
+        return { y, x0, gy, sc: 1 + gy * .85, focus: gy > .3, label: span >= 40 || gy > .3 ? String(y) : span >= 22 ? '’' + String(y).slice(2) : '' };
+      }), st.yrAdv || 7.7, 2);
+      for (const { y, x0, gy, sc, label } of yl) {
         const el = yearEls[y], s = st.ys[y] || (st.ys[y] = { label: null, x: -1e9, sc: -1e9, f: null, o: null });
         if (s.label !== label) { el.textContent = label; s.label = label; }
-        const sc = 1 + gy * .85;
         if (Math.abs(x0 - s.x) > 0.05 || Math.abs(sc - s.sc) > 0.002) { el.style.transform = `translate3d(${(x0 + 2).toFixed(1)}px,0,0) scale(${sc.toFixed(3)})`; s.x = x0; s.sc = sc; }
         const f = gy > .3;
         if (f !== s.f) { el.classList.toggle('focus', f); s.f = f; }
@@ -380,6 +423,9 @@
         const x0 = X[ranges[bd.from][0]], x1 = X[ranges[bd.to][1]] + Wd[ranges[bd.to][1]];
         if (Math.abs(x0 - B.x) > 0.05) { el.style.transform = `translate3d(${x0.toFixed(1)}px,0,0)`; B.x = x0; }
         if (Math.abs(x1 - x0 - B.w) > 0.05) { el.style.width = (x1 - x0).toFixed(1) + 'px'; B.w = x1 - x0; }
+        const bw = x1 - x0, label = bw >= B.fullW ? bd.band : bw >= B.shortW ? (bd.bandShort || bd.short) : (bd.bandMob || bd.bandShort || bd.short);
+        if (label !== B.label) { el.textContent = label; B.label = label; }
+        if (!pm) continue;
         let ge = ranges[bd.from][0];
         while (ge + 1 < n && items[ge + 1].kind === 'gap' && items[ge + 1].year < bd.to) ge++;
         const gx0 = X[ranges[bd.from][0]], gx1 = X[ge] + Wd[ge];
@@ -461,10 +507,9 @@
     });
     const yearEls = {};
     for (const y of YEARS) { const s = document.createElement('span'); s.className = 'yr'; yearsEl.appendChild(s); yearEls[y] = s; }
+    bandsEl.style.setProperty('--lanes', LANES);
     const bandEls = BANDS.map(bd => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'band'; b.textContent = bd.bandShort || bd.short;
-      b.addEventListener('click', () => Sheet.openBand(bd, b));
+      const b = bandButton(bd, bd.bandMob || bd.bandShort || bd.short);
       bandsEl.appendChild(b);
       return { bd, el: b, x: -1e9, w: -1e9 };
     });
@@ -481,6 +526,13 @@
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       canvas.width = Math.round(st.W * dpr); canvas.height = Math.round(26 * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      st.yrAdv = yearAdvance(yearEls[YEARS[0]]);
+      // a period narrower than its shortest label shows only its colour (the button title still names it)
+      for (const B of bandEls) {
+        const el = B.el, w = el.style.width, t = el.textContent;
+        el.style.width = 'auto'; el.textContent = B.bd.bandMob || B.bd.bandShort || B.bd.short; B.mobW = el.offsetWidth;
+        el.style.width = w; el.textContent = t;
+      }
       if (!st.inited) {
         st.inited = true;
         const lastIdx = P.length - 1;
@@ -582,10 +634,12 @@
       const lensX = ai != null ? X[ai] + Wm[ai] / 2 : -999;
       drawTicks(ctx, st.W, 26, X, Wm, ranges, lensX, true, st.W, false);
       const fy = st.activeIdx >= 0 ? P[st.activeIdx].yearAnchor : null;
-      for (const y of YEARS) {
+      const yl = fitYears(YEARS.map(y => {
         const [a0, b0] = ranges[y];
         const x0 = X[a0], span = X[b0] + Wm[b0] - x0;
-        const label = y === fy || span >= 34 ? String(y) : span >= 15 ? '’' + String(y).slice(2) : '';
+        return { y, x0, sc: 1, focus: y === fy, label: y === fy || span >= 34 ? String(y) : span >= 15 ? '’' + String(y).slice(2) : '' };
+      }), st.yrAdv || 7.2, 1);
+      for (const { y, x0, label } of yl) {
         const el = yearEls[y], s = st.ys[y] || (st.ys[y] = { label: null, x: -1e9, f: null });
         if (s.label !== label) { el.textContent = label; s.label = label; }
         if (Math.abs(x0 - s.x) > 0.05) { el.style.transform = `translate3d(${(x0 + 1).toFixed(1)}px,0,0)`; s.x = x0; }
@@ -596,6 +650,8 @@
         const x0 = X[ranges[B.bd.from][0]], x1 = X[ranges[B.bd.to][1]] + Wm[ranges[B.bd.to][1]];
         if (Math.abs(x0 - B.x) > 0.05) { B.el.style.transform = `translate3d(${x0.toFixed(1)}px,0,0)`; B.x = x0; }
         if (Math.abs(x1 - x0 - B.w) > 0.05) { B.el.style.width = (x1 - x0).toFixed(1) + 'px'; B.w = x1 - x0; }
+        const label = x1 - x0 >= B.mobW ? (B.bd.bandMob || B.bd.bandShort || B.bd.short) : '';
+        if (label !== B.label) { B.el.textContent = label; B.label = label; }
       }
       if (moving) requestAnimationFrame(frame); else { st.running = false; st.lastT = 0; }
     }
@@ -616,8 +672,13 @@
     const media = $('shMedia'), stageEl = $('shStage');
     const win = $('shWin'), icon = $('shIcon'), body = $('shBody');
     let idx = -1, mode = 'desk', band = null, opener = null;
+    // A career period lists what was done there, so its list gets its own heading ("What I did") instead of "Approach".
+    const approachHead = $('shApproachSec').querySelector('h3'), approachLabel = approachHead.textContent;
+    const sheetLang = root.getAttribute('lang');
 
     function fill(item, isBand) {
+      approachHead.textContent = isBand && UI.did ? UI.did : approachLabel;
+      if (item.lang) root.setAttribute('lang', item.lang); else if (sheetLang) root.setAttribute('lang', sheetLang); else root.removeAttribute('lang');
       panel.style.setProperty('--tone', tone(item.tone));
       win.style.setProperty('--tone', tone(item.tone));
       win.innerHTML = faceHTML(item, true) + '<span class="sh-sheen"></span>';

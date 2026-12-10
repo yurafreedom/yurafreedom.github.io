@@ -602,6 +602,47 @@
     }
   },
   {
+    "id": "weblium-lead-receiver",
+    "title": "Weblium → Google Sheets / Lead Receiver",
+    "eyebrow": "CLIENT WORK · AUTOMATION",
+    "category": "automation",
+    "featured": false,
+    "year": "2026",
+    "stage": "Client work · running",
+    "role": "Automation developer: webhook receiver and attribution scripts",
+    "tone": "lime",
+    "glyph": "WEBHOOK / SHEETS",
+    "summary": "A $100 Google Apps Script receiver replaced a Make scenario that cost the client $240 a month. Leads from Weblium forms land in the same Google Sheet with their UTM tags and Meta ad IDs.",
+    "challenge": "The site's Weblium forms sent leads to a Google Sheet through Make, and the client paid $240 a month for one operation: turn a form submission into a row. The sheet already held about 4,000 leads, so the column order had to stay. Attribution had to survive the switch: UTM tags plus the ad, ad set and campaign IDs from Meta.",
+    "approach": [
+      "A script in the site-wide HEAD keeps the UTM tags and Meta ad parameters for the browser tab for up to 24 hours. A visitor who opens the form on the third page still carries the source.",
+      "A second script fills the form's hidden fields from that record. It recognises fields by label, name or placeholder, checks popups as they open and fills once more during submit, before Weblium's own handler sends the webhook.",
+      "The Apps Script web app accepts a request only with the secret key stored in Script Properties, looks fields up by title rather than by Weblium's random IDs and drops submissions with neither email nor phone.",
+      "Each row follows the sheet header A–M: time, email, phone, five UTM tags, ad, ad set and campaign IDs, placement and referrer. Values starting with =, +, - or @ are escaped so form input cannot run as a formula, and a script lock writes simultaneous submissions one at a time.",
+      "A local Python script generates the 384-bit key, which never goes into page code. Console checks confirm field matching on the live popup before Make is switched off, so no lead is written twice."
+    ],
+    "outcome": "The client no longer pays for Make: $240 a month, $2,880 a year, against a one-time $100, so the job paid for itself in under two weeks. The receiver runs on Google Apps Script's free quota and writes to the same sheet as before.",
+    "stack": [
+      "Google Apps Script",
+      "JavaScript",
+      "Weblium webhooks",
+      "Google Sheets",
+      "sessionStorage",
+      "LockService",
+      "Python"
+    ],
+    "repos": [],
+    "links": [],
+    "privacy": "Shown without the client's name, domain or spreadsheet ID.",
+    "gallery": [],
+    "cover": {
+      "src": "assets/covers/weblium-lead-receiver-1200.webp",
+      "srcset": "assets/covers/weblium-lead-receiver-640.webp 640w, assets/covers/weblium-lead-receiver-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
+  },
+  {
     "id": "sendpulse",
     "title": "Telegram → SendPulse / Automation",
     "eyebrow": "AUTOMATION · API INTEGRATION",

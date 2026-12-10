@@ -10,23 +10,30 @@
 /* Running text is Literata (see css/cyrillic.css); interface text and inline RU/UK quotes in English text stay Inter Tight. */
 :where(p, li, figcaption, blockquote, dd):not(:where(nav, header, label, button) *):lang(ru),
 :where(p, li, figcaption, blockquote, dd):not(:where(nav, header, label, button) *):lang(uk) {--font:var(--text);font-family:var(--text)}
+/* Mono labels marked up as list items keep the DM Mono role (JetBrains Mono): the Oksana reel metrics are 12 px mono on EN. */
+.ok-metrics li:lang(ru), .ok-metrics li:lang(uk) {--font:var(--mono);font-family:var(--mono)}
+/* Oksana figures and part headings: Inter Tight needs 1.156 in sentence case ("36 500 грн"); EN keeps 1.15. */
+.ok-fig b:lang(ru), .ok-fig b:lang(uk), .ok-part h3:lang(ru), .ok-part h3:lang(uk) {line-height:1.16}
 /* The untranslated category inside the RU/UK eyebrow keeps the EN mono stack. */
 .eyebrow > [lang="en"] {font-family:var(--mono)}
 /* The header nav inherits the mono font of .top on EN. */
 .top > nav[lang="en"] {font-family:var(--mono)}
 
-/* title: case-page section headings once translated (Inter Tight, sentence case: line-height ≥ 1.156).
-   EN: clamp(1.8rem,4.2vw,4.1rem) Syne 760 (cap ≈ 0.645 em). Steps keep the RU/UK cap height at 90–115%
-   of EN at every width; edges 600 and 851 come from detail.css, 1064 and 1329 are added for the fluid range. */
-.section h2:lang(ru), .section h2:lang(uk) {font-weight:700;font-size:26px;line-height:31px;letter-spacing:0;hyphens:manual}
+/* title: case and editorial section headings once translated (Inter Tight, sentence case: line-height ≥ 1.156).
+   They take the EN px steps of detail.css: Inter Tight's cap (0.728 em) is 114% of Syne's at the same size, inside 90–115%
+   at every width. (The earlier fixed RU steps, 26 px at 320, reached 174% of EN's 17 px on the editorial pages.) */
+.section h2:lang(ru), .section h2:lang(uk) {font-weight:700;line-height:1.16;letter-spacing:0;hyphens:manual}
+/* Editorial tiles: detail.css sets line-height 1.08 for Syne; Inter Tight needs 1.156 in sentence case. */
+.tile h3:lang(ru), .tile h3:lang(uk) {line-height:1.16}
+
+/* Case-page title once translated: Inter Tight, sentence case, so line-height >= 1.156 when it wraps (detail.css sets .99/1.04 for Syne). */
+.mast h1:lang(ru), .mast h1:lang(uk) {line-height:1.16}
+
+/* The footer credit is an English mono label inside RU/UK pages: it keeps the DM Mono stack (mono label floor 12 px). */
+.footer > [lang="en"] {font-family:var(--mono)}
 
 /* Labels and small text: EN px with floors (small 13, mono label 12) */
 .eyebrow:lang(ru), .eyebrow:lang(uk),
 .language-switch:lang(ru), .language-switch:lang(uk) {font-size:12px;line-height:16px}
 .translation-notice:lang(ru), .translation-notice:lang(uk) {font-size:13px;line-height:17px}
 .footer__legal strong:lang(ru), .footer__legal strong:lang(uk) {font-size:13px;font-weight:600}
-
-@media (min-width:600px) {.section h2:lang(ru), .section h2:lang(uk) {font-size:29px;line-height:34px}}
-@media (min-width:851px) {.section h2:lang(ru), .section h2:lang(uk) {font-size:36px;line-height:42px}}
-@media (min-width:1064px) {.section h2:lang(ru), .section h2:lang(uk) {font-size:45px;line-height:53px}}
-@media (min-width:1329px) {.section h2:lang(ru), .section h2:lang(uk) {font-size:57px;line-height:66px}}
