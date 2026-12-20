@@ -147,16 +147,15 @@ function timelineData(lang){
   let banner=null,bannerFit='cover';
   if(loc[p.id]?.cover){banner=t.cover.src;bannerFit='portrait'}
   else if(p.id==='oksana-launch'){banner='assets/timeline/b-oksana.webp';bannerFit='portrait'}
+  // Prefer the original composition where the portrait crop cuts into artwork.
+  else if(p.id!=='english-surfer'&&p.cover?.srcset){banner=p.cover.srcset.split(',')[0].trim().split(' ')[0];bannerFit='landscape'}
   else if(fs.existsSync(path.join(root,`assets/covers/${p.id}-tall.webp`)))banner=`assets/covers/${p.id}-tall.webp`;
-  else if(p.cover)banner=p.cover.srcset.split(',')[0].trim().split(' ')[0];
+  else if(p.cover)banner=p.cover.src;
   else if(p.images&&p.images[0])banner=portraitSmall[p.images[0]]||p.images[0];
-  // The narrow desktop keys use the tall crops. In an open card show the
-  // original composition so titles baked into the edges remain visible.
-  const preview=bannerFit==='cover'&&p.id!=='english-surfer'&&t.cover?.srcset?.split(',')[0].trim().split(' ')[0];
   return {id:p.id,title:t.title,eyebrow:t.eyebrow,category:p.category,catLabel:catLabel(p.category),tone:p.tone,glyph:p.glyph,yearLabel:p.year,yearAnchor:+(String(p.year).match(/\d{4}/)||[2026])[0],
    stage:t.stage,summary:t.summary,challenge:t.challenge,approach:t.approach,outcome:t.outcome,stack:t.stack,note:t.privacy,
    links:[{label:ui.case,url:`${cfg.base}/${lang}/work/${p.id}/`},...(t.links||[]).map(l=>({label:l.label,url:linkUrl(l.url,lang)}))],
-   banner:banner?asset(banner):null,bannerFit,preview:preview?asset(preview):undefined};
+   banner:banner?asset(banner):null,bannerFit};
  }).sort((a,b)=>a.yearAnchor-b.yearAnchor);  // the keys run by year; the phone cards, the counter and the sheet's arrows follow the same order (stable within a year)
  // Career periods under the axis (content/career.json): one lane per row, so overlapping periods never collide.
  const ct=career.text[lang],ownBand=!ct;

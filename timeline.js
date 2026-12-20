@@ -40,10 +40,9 @@
     ? `<img class="face-img${p.bannerFit === 'portrait' ? ' portrait' : ''}" src="${esc(p.banner)}" alt="" decoding="async">`
     : glyphHTML(p);
   const textHTML = p => `<span class="face-eyebrow">${esc(p.eyebrow)}</span><span class="face-title">${esc(p.title)}</span>`;
-  const faceHTML = (p, withText, preview = false) => {
-    const wide = preview && p.preview;
-    const art = wide ? `<img class="face-img" src="${esc(p.preview)}" alt="" decoding="async">` : artHTML(p);
-    return `<span class="face${wide ? ' landscape' : p.banner ? ' has-img' : ''}">${art}<span class="face-shade"></span>${withText ? textHTML(p) : ''}</span>`;
+  const faceHTML = (p, withText) => {
+    const kind = p.bannerFit === 'landscape' ? ' landscape' : p.banner ? ' has-img' : '';
+    return `<span class="face${kind}">${artHTML(p)}<span class="face-shade"></span>${withText ? textHTML(p) : ''}</span>`;
   };
   const spineText = p => String(p.glyph || p.catLabel).replace(/\s*\/\s*/g, ' / ').trim();
   // Year labels are monospace digits: one measured advance (letter-spacing included) gives the width of '2024' and '’24'.
@@ -226,8 +225,8 @@
       b.style.setProperty('--delay', (reduce ? 0 : 160 + i * 11) + 'ms');
       b.setAttribute('aria-label', `${p.title}, ${p.yearLabel}. ${p.eyebrow}. ${UI.open || 'Open details'}`);
       b.innerHTML = `<span class="kbody"><span class="side"></span><span class="glow"></span><span class="win">${faceHTML(p, false)}` +
-        `<span class="ftext">${textHTML(p)}</span><span class="veil"></span><span class="tline"></span><span class="spine">${esc(spineText(p))}</span></span>` +
-        `<img class="kicon" src="${ICONS}i-${esc(p.category)}.webp" alt="" decoding="async"></span>`;
+        `<span class="ftext">${textHTML(p)}</span><span class="veil"></span><span class="tline"></span><span class="spine">${esc(spineText(p))}</span>` +
+        `<img class="kicon" src="${ICONS}i-${esc(p.category)}.webp" alt="" decoding="async"></span></span>`;
       Object.assign(it, { el: b, body: b.querySelector('.kbody'), win: b.querySelector('.win'), side: b.querySelector('.side'),
         veil: b.querySelector('.veil'), tline: b.querySelector('.tline'), spine: b.querySelector('.spine'),
         eb: b.querySelector('.ftext .face-eyebrow'), ti: b.querySelector('.ftext .face-title'),
@@ -269,13 +268,13 @@
     const visible = () => !mobileMQ.matches;
     function measure() {
       if (!visible()) return;
-      const r = keysEl.getBoundingClientRect();
-      st.W = r.width; st.left = r.left; st.bottomPage = r.bottom + window.scrollY;
       const big = innerWidth >= 1280 && innerHeight >= 860;  // short laptop screens get the compact keys, so the axis stays on the first screen
-      const faceW = big ? 232 : 204, faceH = big ? 372 : 326, h0 = big ? 276 : 236, gapW0 = big ? 46 : 36;
+      const faceW = big ? 232 : 204, faceH = big ? 372 : 304, h0 = big ? 276 : 236, gapW0 = big ? 46 : 36;
       st.faceW = faceW;
       document.documentElement.style.setProperty('--face-w', faceW + 'px');
       document.documentElement.style.setProperty('--face-h', faceH + 'px');
+      const r = keysEl.getBoundingClientRect();
+      st.W = r.width; st.left = r.left; st.bottomPage = r.bottom + window.scrollY;
       const nGaps = items.filter(i => i.kind === 'gap').length;
       const keyW0 = (st.W - nGaps * gapW0) / (n - nGaps);
       let x = 0;
@@ -364,14 +363,16 @@
         }
         const zi = lit ? String(20 + Math.round(g * 60)) : '10';
         if (zi !== L.zi) { el.style.zIndex = zi; L.zi = zi; }
-        if (Math.abs(g - L.g) > 0.0015 || fresh) {
+        if (Math.abs(g - L.g) > 0.0015 || fresh || (sized && (cls & 2))) {
           // the approved curves: the veil lifts, the label fades out early, eyebrow and title fade in late
           it.veil.style.opacity = (0.5 - 0.5 * g).toFixed(3);
           it.tline.style.opacity = (0.3 + 0.7 * g).toFixed(3);
           it.spine.style.opacity = clamp(1 - g * 2.4, 0, 1).toFixed(3);
           if (cls & 2) {
-            it.eb.style.opacity = clamp((g - 0.6) * 3.4, 0, 1).toFixed(3);
-            it.ti.style.opacity = clamp((g - 0.68) * 4, 0, 1).toFixed(3);
+            // A neighbouring key can still be narrower than the title block.
+            const room = clamp((w - 160) / 28, 0, 1);
+            it.eb.style.opacity = clamp((g - 0.6) * 3.4, 0, room).toFixed(3);
+            it.ti.style.opacity = clamp((g - 0.68) * 4, 0, room).toFixed(3);
           }
           if (lit) {
             it.glow.style.opacity = Math.pow(g, 1.3).toFixed(3);
@@ -515,7 +516,7 @@
       for (let i = Math.max(0, index - 2); i <= Math.min(cards.length - 1, index + 2); i++) {
         if (mounted.has(i)) continue;
         const p = P[i];
-        cards[i].innerHTML = `<span class="m-body"><span class="win">${faceHTML(p, true, true)}` +
+        cards[i].innerHTML = `<span class="m-body"><span class="win">${faceHTML(p, true)}` +
           `<img class="m-icon" src="${ICONS}i-${esc(p.category)}.webp" alt="" decoding="async"></span></span>`;
         mounted.add(i);
       }
@@ -706,9 +707,10 @@
       if (item.lang) root.setAttribute('lang', item.lang); else if (sheetLang) root.setAttribute('lang', sheetLang); else root.removeAttribute('lang');
       panel.style.setProperty('--tone', tone(item.tone));
       win.style.setProperty('--tone', tone(item.tone));
-      stageEl.classList.toggle('landscape', !!item.preview);
-      win.innerHTML = faceHTML(item, false, true) + '<span class="sh-sheen"></span>';
-      icon.hidden = !!item.preview;
+      const landscape = item.bannerFit === 'landscape';
+      stageEl.classList.toggle('landscape', landscape);
+      win.innerHTML = faceHTML(item, false) + '<span class="sh-sheen"></span>';
+      icon.hidden = landscape;
       icon.src = `${ICONS}i-${item.category}.webp`;
       $('shEyebrow').textContent = item.eyebrow;
       $('shTitle').textContent = item.title;
