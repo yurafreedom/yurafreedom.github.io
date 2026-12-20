@@ -1,10 +1,10 @@
 [
   {
     "id": "hughlings",
-    "head": {"en": "INDEPENDENT BRAND WORLD", "ru": "САМОСТОЯТЕЛЬНЫЙ БРЕНД", "uk": "САМОСТІЙНИЙ БРЕНД"},
+    "head": {"en": "RESEARCH PROJECT", "ru": "ИССЛЕДОВАТЕЛЬСКИЙ ПРОЕКТ", "uk": "ДОСЛІДНИЦЬКИЙ ПРОЄКТ"},
     "title": "HUGHLINGS.",
-    "summary": {"en": "I built a responsive site with custom animation to introduce the studio.", "ru": "Я сверстал сайт студии с фирменной анимацией для телефонов и компьютеров.", "uk": "Я зверстав сайт студії з фірмовою анімацією для телефонів і комп’ютерів."},
-    "meta": {"en": "BRAND / WEB / VISION", "ru": "БРЕНД / САЙТ / ВИДЕНИЕ", "uk": "БРЕНД / САЙТ / БАЧЕННЯ"},
+    "summary": {"en": "I built a responsive site that shows how the Hughlings prototype organises a medication history.", "ru": "Я сверстал адаптивный сайт, где на примере показано, как прототип Hughlings упорядочивает историю приёма лекарств.", "uk": "Я зверстав адаптивний сайт, де на прикладі показано, як прототип Hughlings упорядковує історію приймання ліків."},
+    "meta": {"en": "PRODUCT SITE / FRONTEND", "ru": "САЙТ ПРОДУКТА / ФРОНТЕНД", "uk": "САЙТ ПРОДУКТУ / ФРОНТЕНД"},
     "url": "/hughlings/",
     "host": "sachenkolabs.tech/hughlings",
     "cover": "hughlings",

@@ -901,21 +901,21 @@
   },
   {
     "id": "hughlings",
-    "title": "Hughlings / Studio Website",
+    "title": "Hughlings / Research Project Website",
     "eyebrow": "DIGITAL PRESENCE",
     "category": "web",
     "featured": false,
     "year": "2026",
-    "stage": "Public website source",
+    "stage": "Published website · research prototype",
     "tone": "magenta",
     "glyph": "HUGHLINGS",
-    "summary": "An original web presence with a visual system, interaction code and a dedicated domain.",
-    "challenge": "Bring a cohesive digital identity into a fast, responsive public-facing website.",
+    "summary": "I built the responsive Hughlings site. A worked example shows how the research prototype organises a medication history for review.",
+    "challenge": "Show how the prototype works using a concrete example that visitors can read on a phone or a desktop.",
     "approach": [
       "Built a static HTML/CSS/JavaScript site with branded motion.",
       "Organized responsive components and site assets."
     ],
-    "outcome": "Public repository with a configured custom domain.",
+    "outcome": "The published site walks visitors through the prototype and its research goals.",
     "stack": [
       "HTML",
       "CSS",
@@ -923,6 +923,7 @@
       "Brand UI"
     ],
     "repos": [
+      "hughlings",
       "hughlings-site"
     ],
     "links": [
@@ -942,7 +943,7 @@
         "kind": "video"
       }
     ],
-    "privacy": "Review brand attribution and ownership language.",
+    "privacy": "This case covers the website and its animations. It does not assess the clinical effectiveness of the prototype.",
     "gallery": [
       "Homepage",
       "Typography system",
@@ -953,7 +954,8 @@
       "srcset": "assets/covers/hughlings-640.webp 640w, assets/covers/hughlings-1200.webp 1200w",
       "width": 1200,
       "height": 750
-    }
+    },
+    "role": "Frontend development and animation"
   },
   {
     "id": "realizacje",
