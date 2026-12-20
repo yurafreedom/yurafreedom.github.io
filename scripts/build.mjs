@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const out=path.join(root,'dist');
@@ -16,7 +17,22 @@ const dicts=Object.fromEntries(locales.map(c=>[c,JSON.parse(fs.readFileSync(path
 const escaped=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strip=s=>String(s??'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 const ensure=p=>fs.mkdirSync(path.dirname(p),{recursive:true});
-const write=(p,data)=>{ensure(p);fs.writeFileSync(p,data)};
+// New HTML must load its own styles and scripts even when a visitor has the
+// previous release cached. Keep the URL stable for files that did not change.
+const assetRevisions=new Map();
+function versionAssets(html) {
+ return html.replace(/(<(?:link|script)\b[^>]*?\s(?:href|src)=")(\/[^"?#]+\.(?:css|js))"/g,(tag,prefix,uri)=>{
+  if(!uri.startsWith(cfg.base+'/'))return tag;
+  const relative=uri.slice(cfg.base.length+1);
+  if(!/^[\w./-]+$/.test(relative)||relative.split('/').includes('..'))return tag;
+  if(!assetRevisions.has(relative)){
+   const bytes=fs.readFileSync(path.join(out,relative));
+   assetRevisions.set(relative,createHash('sha256').update(bytes).digest('hex').slice(0,12));
+  }
+  return prefix+uri+'?v='+assetRevisions.get(relative)+'"';
+ });
+}
+const write=(p,data)=>{ensure(p);fs.writeFileSync(p,p.endsWith('.html')?versionAssets(data):data)};
 const url=(route)=>cfg.origin+cfg.base+route;
 const projectTextCache={};
 const projectText=lang=>lang==='en'?{}:(projectTextCache[lang]??=JSON.parse(fs.readFileSync(path.join(root,`locales/${lang}.projects.json`))));
