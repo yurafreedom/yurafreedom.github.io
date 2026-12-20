@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" lang="ru" role="img" aria-labelledby="title desc">
+  <title id="title">Обработка документов</title>
+  <desc id="desc">PDF с текстом или фото и сканы с распознаванием через OCR. Данные из обоих источников приводятся к единому формату и проверяются оператором.</desc>
+  <rect width="800" height="500" fill="#101820"/>
+  <g fill="none" stroke="#87a4b8" stroke-width="3">
+    <path d="M218 183v29h364v-29M400 212v33m0 86v38"/>
+    <path d="m388 229 12 12 12-12m-24 123 12 12 12-12"/>
+  </g>
+  <rect x="48" y="66" width="340" height="117" rx="15" fill="#eff5ff"/>
+  <rect x="412" y="66" width="340" height="117" rx="15" fill="#e2f4ee"/>
+  <rect x="112" y="246" width="576" height="85" rx="14" fill="#23323e" stroke="#87a4b8" stroke-width="2"/>
+  <rect x="112" y="370" width="576" height="85" rx="14" fill="#1a2821" stroke="#d9ff29" stroke-width="3"/>
+  <g font-family="Arial, sans-serif" font-weight="bold" font-size="41" text-anchor="middle" fill="#101820">
+    <text x="218" y="114">PDF</text>
+    <text x="582" y="114">Скан или фото</text>
+    <g font-weight="normal" font-size="39">
+      <text x="218" y="155">Чтение текста</text>
+      <text x="582" y="155">OCR</text>
+    </g>
+    <text x="400" y="301" fill="#eff5ff">Единый формат полей</text>
+    <text x="400" y="425" fill="#d9ff29">Проверка оператором</text>
+  </g>
+</svg>

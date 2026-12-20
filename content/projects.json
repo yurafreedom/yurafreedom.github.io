@@ -91,8 +91,7 @@
     "privacy": "Original fictional product concept; do not imply sponsorship or association with a real fragrance brand.",
     "gallery": [
       "VÉLOR hero",
-      "Bottle details",
-      "Campaign variations"
+      "Bottle details"
     ],
     "images": [
       "assets/velor-hero.webp",
@@ -661,7 +660,7 @@
       "Deployed the Python process on RunPod for continuous execution.",
       "Added logging, process-state visibility and operating instructions for restarts, token updates and log inspection."
     ],
-    "outcome": "Manual transfer of Telegram contacts into the email-marketing system was replaced with a repeatable automated workflow that runs continuously on the server and is operated with documented procedures.",
+    "outcome": "During the 2025–2026 project I deployed the service on RunPod for continuous operation and documented maintenance and recovery. Current uptime has not been verified.",
     "stack": [
       "Python",
       "Telethon",

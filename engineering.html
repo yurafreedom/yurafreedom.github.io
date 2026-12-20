@@ -85,8 +85,8 @@
     </a>
     <a class="card" href="#iris">
       <span class="name">IRIS</span>
-      <span class="what"><span class="en">Local-first voice assistant: recognition, synthesis and memory on an 8 GB M1, cloud models as workers.</span><span class="uk" lang="uk">Локальний голосовий асистент: розпізнавання, синтез і пам’ять на M1 з 8 ГБ, хмарні моделі як виконавці.</span><span class="ru" lang="ru">Локальный голосовой ассистент: распознавание, синтез и память на M1 с 8 ГБ, облачные модели как исполнители.</span></span>
-      <span class="pill"><span class="en">Private · in progress</span><span class="uk" lang="uk">Приватний · у розробці</span><span class="ru" lang="ru">Приватный · в разработке</span></span>
+      <span class="what"><span class="en">Local-first voice assistant: recognition, synthesis and memory on an 8 GB M1, cloud models as workers.</span><span class="uk" lang="uk">Локальний голосовий асистент: розпізнавання, синтез і пам’ять на M1 з 8 ГБ, хмарні моделі як виконавці.</span><span class="ru" lang="ru">Голосовой ассистент распознаёт речь, хранит диалог и озвучивает ответы на M1 с 8 ГБ памяти.</span></span>
+      <span class="pill"><span class="en">Private · in progress</span><span class="uk" lang="uk">Приватний · у розробці</span><span class="ru" lang="ru">Приватный · в разработке · v0.1 с заглушкой</span></span>
     </a>
     <a class="card" href="#cortexmd">
       <span class="name">CortexMD</span>
@@ -106,7 +106,7 @@
   <div class="case-head">
     <p class="kicker"><span class="en">Backend · web · native macOS</span><span class="uk" lang="uk">Бекенд · веб · нативний macOS</span><span class="ru" lang="ru">Бэкенд · веб · нативный macOS</span></p>
     <h2 id="copislice-title">COPISLICE</h2>
-    <p class="prose"><span class="en">A personal evidence ledger: tasks, calendar, finances, documents and a versioned history of what I measured, expected and decided. It shows comparisons and never computes a single “life score”.</span><span class="uk" lang="uk">Особистий реєстр фактів: задачі, календар, фінанси, документи та історія версій того, що я виміряв, очікував і вирішив. Він показує порівняння і ніколи не рахує єдиний «бал життя».</span><span class="ru" lang="ru">Личный реестр фактов: задачи, календарь, финансы, документы и история версий того, что я измерил, ожидал и решил. Он показывает сравнения и никогда не считает единый «балл жизни».</span></p>
+    <p class="prose"><span class="en">A personal evidence ledger: tasks, calendar, finances, documents and a versioned history of what I measured, expected and decided. It shows comparisons and never computes a single “life score”.</span><span class="uk" lang="uk">Особистий реєстр фактів: задачі, календар, фінанси, документи та історія версій того, що я виміряв, очікував і вирішив. Він показує порівняння і ніколи не рахує єдиний «бал життя».</span><span class="ru" lang="ru">Я спроектировал личный реестр задач, финансов и документов, чтобы сверять ожидания с результатами. История версий сохраняет, что я знал и какие решения принимал на каждую дату. Сравнения можно смотреть по отдельным показателям.</span></p>
   </div>
   <dl class="meta">
     <dt><span class="en">Role</span><span class="uk" lang="uk">Роль</span><span class="ru" lang="ru">Роль</span></dt><dd><span class="en">Solo: architecture, specs, review</span><span class="uk" lang="uk">Сам: архітектура, специфікації, рев’ю</span><span class="ru" lang="ru">Сам: архитектура, спецификации, ревью</span></dd>
@@ -121,7 +121,7 @@
     <div class="stat"><span class="num">216</span><span class="lbl"><span class="en">commits to the web app and API</span><span class="uk" lang="uk">комітів у веб-застосунок і API</span><span class="ru" lang="ru">коммитов в веб-приложение и API</span></span></div>
   </div>
   <figure>
-    <div class="dg-wrap">
+    <div class="dg-wrap" tabindex="0" role="group" aria-labelledby="diagram-1">
       <svg class="dg" viewBox="0 0 859.13 443.13" role="img" aria-label="COPISLICE architecture: an offline-first web client, one FastAPI service and PostgreSQL">
         <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs>
         <rect class="box" x="9.04" y="9.04" width="841.04" height="63.3" rx="9.04"/>
@@ -154,7 +154,7 @@
         <text class="b" x="27.13" y="422.78">versioned expectations, forecasts and metric policies; deletion and retention with receipts</text>
       </svg>
     </div>
-    <figcaption><span class="en">One FastAPI service behind an offline-first web client. History is stored as versions instead of being overwritten.</span><span class="uk" lang="uk">Один сервіс на FastAPI за клієнтом, що працює без мережі. Історія зберігається версіями, а не перезаписується.</span><span class="ru" lang="ru">Один сервис на FastAPI за клиентом, который работает без сети. История хранится версиями, а не перезаписывается.</span></figcaption>
+    <figcaption id="diagram-1"><span class="en">One FastAPI service behind an offline-first web client. History is stored as versions instead of being overwritten.</span><span class="uk" lang="uk">Один сервіс на FastAPI за клієнтом, що працює без мережі. Історія зберігається версіями, а не перезаписується.</span><span class="ru" lang="ru">Один сервис на FastAPI за клиентом, который работает без сети. История хранится версиями, а не перезаписывается.</span></figcaption>
   </figure>
   <p class="subhead"><span class="en">Three decisions and their cost</span><span class="uk" lang="uk">Три рішення і їхня ціна</span><span class="ru" lang="ru">Три решения и их цена</span></p>
   <div class="decisions">
@@ -175,7 +175,7 @@
     <h3><span class="en">The same domain, native on macOS</span><span class="uk" lang="uk">Той самий домен, нативно на macOS</span><span class="ru" lang="ru">Тот же домен, нативно на macOS</span></h3>
     <p class="prose"><span class="en">A native port in 15 Swift packages: about 47k lines of code and 12k lines of tests in 65 files. The web app, the API and their tests serve as the executable specification. Features never import each other; everything connects through Core, and a script stops the commit if a module imports what it shouldn’t.</span><span class="uk" lang="uk">Нативний порт у 15 Swift-пакетах: близько 47 тис. рядків коду і 12 тис. рядків тестів у 65 файлах. Веб-застосунок, API та їхні тести слугують виконуваною специфікацією. Фічі не імпортують одна одну, усе з’єднується через Core, а скрипт зупиняє коміт, якщо модуль імпортує зайве.</span><span class="ru" lang="ru">Нативный порт в 15 Swift-пакетах: около 47 тыс. строк кода и 12 тыс. строк тестов в 65 файлах. Веб-приложение, API и их тесты служат исполняемой спецификацией. Фичи не импортируют друг друга, всё соединяется через Core, а скрипт останавливает коммит, если модуль импортирует лишнее.</span></p>
     <figure>
-      <div class="dg-wrap">
+      <div class="dg-wrap" tabindex="0" role="group" aria-labelledby="diagram-2">
         <svg class="dg" viewBox="0 0 859.13 470.26" role="img" aria-label="Swift package boundaries: features see only Core and DesignSystem; adapters plug into Core">
           <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs>
           <path class="ln" d="M284.87 72.35V108.52" marker-end="url(#m2)"/>
@@ -221,7 +221,7 @@
           <text class="b" x="429.57" y="442" text-anchor="middle">check-boundaries.sh runs in pre-commit and in Apple CI on macOS 27: a wrong import fails the check</text>
         </svg>
       </div>
-      <figcaption><span class="en">An arrow is an allowed import. Any other import fails the pre-commit hook and CI.</span><span class="uk" lang="uk">Стрілка — дозволений імпорт. Будь-який інший імпорт зупиняє pre-commit і CI.</span><span class="ru" lang="ru">Стрелка — разрешённый импорт. Любой другой импорт останавливает pre-commit и CI.</span></figcaption>
+      <figcaption id="diagram-2"><span class="en">An arrow is an allowed import. Any other import fails the pre-commit hook and CI.</span><span class="uk" lang="uk">Стрілка — дозволений імпорт. Будь-який інший імпорт зупиняє pre-commit і CI.</span><span class="ru" lang="ru">Стрелка — разрешённый импорт. Любой другой импорт останавливает pre-commit и CI.</span></figcaption>
     </figure>
   </div>
   <div class="sub">
@@ -240,7 +240,7 @@
   <div class="case-head">
     <p class="kicker"><span class="en">LLM pipeline · Python</span><span class="uk" lang="uk">LLM-конвеєр · Python</span><span class="ru" lang="ru">LLM-конвейер · Python</span></p>
     <h2 id="safetymap-title">SafetyMap</h2>
-    <p class="prose"><span class="en">A research prototype that turns local news into map facts. Each fact is one incident with a type, a date, a place and verbatim quotes from every source that reported it. There is no safety score, and a person confirms every fact.</span><span class="uk" lang="uk">Дослідницький прототип, що перетворює місцеві новини на факти на мапі. Кожен факт — одна подія з типом, датою, місцем і дослівними цитатами з усіх джерел, що про неї писали. Рейтингу безпеки немає, кожен факт підтверджує людина.</span><span class="ru" lang="ru">Исследовательский прототип, который превращает местные новости в факты на карте. Каждый факт — одно событие с типом, датой, местом и дословными цитатами из всех источников, которые о нём писали. Рейтинга безопасности нет, каждый факт подтверждает человек.</span></p>
+    <p class="prose"><span class="en">A research prototype that turns local news into map facts. Each fact is one incident with a type, a date, a place and verbatim quotes from every source that reported it. There is no safety score, and a person confirms every fact.</span><span class="uk" lang="uk">Дослідницький прототип, що перетворює місцеві новини на факти на мапі. Кожен факт — одна подія з типом, датою, місцем і дослівними цитатами з усіх джерел, що про неї писали. Рейтингу безпеки немає, кожен факт підтверджує людина.</span><span class="ru" lang="ru">Я собрал исследовательский прототип, который связывает сообщения местных СМИ с точками на карте. Для каждого события видны дата, место, тип и цитаты из источников. Факты подтверждает человек. Рейтинга безопасности нет.</span></p>
   </div>
   <dl class="meta">
     <dt><span class="en">Role</span><span class="uk" lang="uk">Роль</span><span class="ru" lang="ru">Роль</span></dt><dd><span class="en">Solo</span><span class="uk" lang="uk">Сам</span><span class="ru" lang="ru">Сам</span></dd>
@@ -255,7 +255,7 @@
     <div class="stat"><span class="num">7</span><span class="lbl"><span class="en">versioned prompt and schema releases</span><span class="uk" lang="uk">версій промпту і схеми</span><span class="ru" lang="ru">версий промпта и схемы</span></span></div>
   </div>
   <figure>
-    <div class="dg-wrap">
+    <div class="dg-wrap" tabindex="0" role="group" aria-labelledby="diagram-3">
       <svg class="dg" viewBox="0 0 859.13 334.61" role="img" aria-label="SafetyMap pipeline: sources, ingest, extraction, rules, verifier, human review, map">
         <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs>
         <path class="ln" d="M271.3 49.74H298.43" marker-end="url(#m3)"/>
@@ -297,7 +297,7 @@
         <text class="b" x="429.57" y="299.57" text-anchor="middle">8–12% errors against a 5% target, so the target is not met yet</text>
       </svg>
     </div>
-    <figcaption><span class="en">The model only proposes facts. Rules and a person decide, and human decisions are applied last.</span><span class="uk" lang="uk">Модель лише пропонує факти. Вирішують правила й людина, а рішення людини застосовуються останніми.</span><span class="ru" lang="ru">Модель только предлагает факты. Решают правила и человек, а решения человека применяются последними.</span></figcaption>
+    <figcaption id="diagram-3"><span class="en">The model only proposes facts. Rules and a person decide, and human decisions are applied last.</span><span class="uk" lang="uk">Модель лише пропонує факти. Вирішують правила й людина, а рішення людини застосовуються останніми.</span><span class="ru" lang="ru">Модель только предлагает факты. Решают правила и человек, а решения человека применяются последними.</span></figcaption>
   </figure>
   <p class="subhead"><span class="en">Three decisions and their cost</span><span class="uk" lang="uk">Три рішення і їхня ціна</span><span class="ru" lang="ru">Три решения и их цена</span></p>
   <div class="decisions">
@@ -334,8 +334,9 @@
   <div class="case-head">
     <p class="kicker"><span class="en">Local-first agent · Python</span><span class="uk" lang="uk">Локальний агент · Python</span><span class="ru" lang="ru">Локальный агент · Python</span></p>
     <h2 id="iris-title">IRIS</h2>
-    <p class="prose"><span class="en">A voice-first assistant in progress. Wake word, voice detection, speech recognition, speech synthesis and memory run on the laptop; cloud models are interchangeable workers behind one interface. Iris owns the conversation, and models never speak to the user directly.</span><span class="uk" lang="uk">Голосовий асистент у розробці. Слово активації, виявлення голосу, розпізнавання і синтез мовлення та пам’ять працюють на ноутбуці; хмарні моделі — змінні виконавці за одним інтерфейсом. Розмову веде Iris, і моделі ніколи не говорять з користувачем напряму.</span><span class="ru" lang="ru">Голосовой ассистент в разработке. Слово активации, обнаружение голоса, распознавание и синтез речи и память работают на ноутбуке; облачные модели — сменные исполнители за одним интерфейсом. Разговор ведёт Iris, и модели никогда не говорят с пользователем напрямую.</span></p>
+    <p class="prose"><span class="en">A voice-first assistant in progress. Wake word, voice detection, speech recognition, speech synthesis and memory run on the laptop; cloud models are interchangeable workers behind one interface. Iris owns the conversation, and models never speak to the user directly.</span><span class="uk" lang="uk">Голосовий асистент у розробці. Слово активації, виявлення голосу, розпізнавання і синтез мовлення та пам’ять працюють на ноутбуці; хмарні моделі — змінні виконавці за одним інтерфейсом. Розмову веде Iris, і моделі ніколи не говорять з користувачем напряму.</span><span class="ru" lang="ru">Я собрал прототип голосового ассистента для ноутбука. Он распознаёт и синтезирует речь локально, хранит историю разговора и передаёт текст модели через единый интерфейс.</span></p>
   </div>
+  <p class="iris-status ru" lang="ru"><strong>Статус v0.1</strong> В тесте на записанном разговоре языковую модель заменяла заглушка. Работу с живым микрофоном и реальными облачными моделями ещё предстоит подтвердить.</p>
   <dl class="meta">
     <dt><span class="en">Role</span><span class="uk" lang="uk">Роль</span><span class="ru" lang="ru">Роль</span></dt><dd><span class="en">Solo</span><span class="uk" lang="uk">Сам</span><span class="ru" lang="ru">Сам</span></dd>
     <dt><span class="en">Period</span><span class="uk" lang="uk">Період</span><span class="ru" lang="ru">Период</span></dt><dd><span class="en">September–November 2026, in progress</span><span class="uk" lang="uk">вересень–листопад 2026, триває</span><span class="ru" lang="ru">сентябрь–ноябрь 2026, продолжается</span></dd>
@@ -350,7 +351,7 @@
     <div class="stat"><span class="num">28 · 6</span><span class="lbl"><span class="en">test files · architecture decision records</span><span class="uk" lang="uk">файлів тестів · записів архітектурних рішень</span><span class="ru" lang="ru">файлов тестов · записей архитектурных решений</span></span></div>
   </div>
   <figure>
-    <div class="dg-wrap">
+    <div class="dg-wrap" tabindex="0" role="group" aria-labelledby="diagram-4">
       <svg class="dg" viewBox="0 0 859.13 375.3" role="img" aria-label="IRIS: hearing, memory and speech run on the laptop; cloud models are interchangeable workers">
         <defs>
           <marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10z"/></marker>
@@ -405,7 +406,7 @@
         <text class="b" x="429.57" y="330.09">llama.cpp or MLX</text>
       </svg>
     </div>
-    <figcaption><span class="en">Everything that hears, remembers and speaks runs on the laptop. Only reasoning goes to the cloud, and in v0.1 a mock stands in for it.</span><span class="uk" lang="uk">Усе, що чує, пам’ятає і говорить, працює на ноутбуці. У хмару йде лише міркування, і у v0.1 його заміняє заглушка.</span><span class="ru" lang="ru">Всё, что слышит, помнит и говорит, работает на ноутбуке. В облако идёт только рассуждение, и в v0.1 его заменяет заглушка.</span></figcaption>
+    <figcaption id="diagram-4"><span class="en">Everything that hears, remembers and speaks runs on the laptop. Only reasoning goes to the cloud, and in v0.1 a mock stands in for it.</span><span class="uk" lang="uk">Усе, що чує, пам’ятає і говорить, працює на ноутбуці. У хмару йде лише міркування, і у v0.1 його заміняє заглушка.</span><span class="ru" lang="ru">Всё, что слышит, помнит и говорит, работает на ноутбуке. В облако идёт только рассуждение, и в v0.1 его заменяет заглушка.</span></figcaption>
   </figure>
   <p class="subhead"><span class="en">Three decisions and their cost</span><span class="uk" lang="uk">Три рішення і їхня ціна</span><span class="ru" lang="ru">Три решения и их цена</span></p>
   <div class="decisions">
@@ -442,7 +443,7 @@
   <div class="case-head">
     <p class="kicker"><span class="en">Full-stack · TypeScript</span><span class="uk" lang="uk">Full-stack · TypeScript</span><span class="ru" lang="ru">Full-stack · TypeScript</span></p>
     <h2 id="cortexmd-title">CortexMD</h2>
-    <p class="prose"><span class="en">A research tool that models drug–receptor relationships with an evidence layer, a chat assistant and a 3D brain view. It is a research instrument, not medical advice.</span><span class="uk" lang="uk">Дослідницький інструмент, що моделює зв’язки ліків і рецепторів із шаром доказів, чат-асистентом і 3D-моделлю мозку. Це інструмент для дослідження, а не медична порада.</span><span class="ru" lang="ru">Исследовательский инструмент, который моделирует связи лекарств и рецепторов со слоем доказательств, чат-ассистентом и 3D-моделью мозга. Это инструмент для исследования, а не медицинский совет.</span></p>
+    <p class="prose"><span class="en">A research tool that models drug–receptor relationships with an evidence layer, a chat assistant and a 3D brain view. It is a research instrument, not medical advice.</span><span class="uk" lang="uk">Дослідницький інструмент, що моделює зв’язки ліків і рецепторів із шаром доказів, чат-асистентом і 3D-моделлю мозку. Це інструмент для дослідження, а не медична порада.</span><span class="ru" lang="ru">Я разработал исследовательский инструмент для изучения связей между препаратами и рецепторами. В нём есть ссылки на источники, чат и 3D-модель мозга. Приложение не даёт медицинских рекомендаций.</span></p>
   </div>
   <dl class="meta">
     <dt><span class="en">Role</span><span class="uk" lang="uk">Роль</span><span class="ru" lang="ru">Роль</span></dt><dd><span class="en">Solo</span><span class="uk" lang="uk">Сам</span><span class="ru" lang="ru">Сам</span></dd>
@@ -457,7 +458,7 @@
     <div class="stat"><span class="num">47</span><span class="lbl"><span class="en">commits</span><span class="uk" lang="uk">комітів</span><span class="ru" lang="ru">коммитов</span></span></div>
   </div>
   <figure>
-    <div class="dg-wrap">
+    <div class="dg-wrap" tabindex="0" role="group" aria-labelledby="diagram-5">
       <svg class="dg" viewBox="0 0 859.13 492.87" role="img" aria-label="CortexMD: a new domain module grows beside the current application and reaches it through one adapter">
         <defs><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk-acc" d="M0 0L10 5L0 10z"/></marker></defs>
         <rect class="grp" x="27.13" y="9.04" width="370.78" height="393.39" rx="9.04"/>
@@ -495,7 +496,7 @@
         <text class="b" x="429.57" y="466.87" text-anchor="middle">validation only through zod, and no outside consumers until a separate switch-over</text>
       </svg>
     </div>
-    <figcaption><span class="en">The new domain grows beside the old code and reaches it through one adapter; tests keep it that way.</span><span class="uk" lang="uk">Новий домен росте поруч зі старим кодом і звертається до нього через один адаптер; тести тримають це правило.</span><span class="ru" lang="ru">Новый домен растёт рядом со старым кодом и обращается к нему через один адаптер; тесты держат это правило.</span></figcaption>
+    <figcaption id="diagram-5"><span class="en">The new domain grows beside the old code and reaches it through one adapter; tests keep it that way.</span><span class="uk" lang="uk">Новий домен росте поруч зі старим кодом і звертається до нього через один адаптер; тести тримають це правило.</span><span class="ru" lang="ru">Новый домен растёт рядом со старым кодом и обращается к нему через один адаптер; тесты держат это правило.</span></figcaption>
   </figure>
   <p class="subhead"><span class="en">Three decisions and their cost</span><span class="uk" lang="uk">Три рішення і їхня ціна</span><span class="ru" lang="ru">Три решения и их цена</span></p>
   <div class="decisions">
@@ -634,7 +635,7 @@
   <span>© 2026 Yurii Sachenko</span>
   <span><span class="en">Figures come from the projects’ own git history, benchmarks and logs, December 2026.</span><span class="uk" lang="uk">Цифри взято з історії git, бенчмарків і журналів самих проєктів, грудень 2026.</span><span class="ru" lang="ru">Цифры взяты из истории git, бенчмарков и журналов самих проектов, декабрь 2026.</span></span>
 </footer>
-<div class="footer__legal"><strong data-i18n="legal.label">Legal information</strong><address lang="en">Hughlings OÜ · Estonian registry code 17603435 · Padriku tee 12/3-4, 11912 Tallinn, Estonia</address><p lang="en">Sachenko Labs is a public-facing brand, not the legal entity. Contact: <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>.</p><a href="privacy.html" lang="en">Privacy / site usage</a></div>
+<div class="footer__legal"><strong data-i18n="legal.label">Legal information</strong><address data-i18n="legal.address" lang="en">Hughlings OÜ · Estonian registry code 17603435 · Padriku tee 12/3-4, 11912 Tallinn, Estonia</address><p data-i18n-html="legal.brand" lang="en">Sachenko Labs is a public-facing brand, not the legal entity. Contact: <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>.</p><a href="privacy.html" data-i18n="case.privacy" lang="en">Privacy / site usage</a></div>
 
 </main>
 

@@ -51,7 +51,8 @@
    document.dispatchEvent(new CustomEvent('portfolio:language',{detail:{lang}}));
  }
  document.addEventListener('change',e=>{if(e.target.matches('[data-language-switch]'))apply(e.target.value,{push:true})});
- window.addEventListener('popstate',()=>apply(pathLocale()));
+ // Same-locale case history must keep the archive nodes and the card that opened the dialog.
+ window.addEventListener('popstate',()=>{const next=pathLocale();if(next!==lang)apply(next)});
  window.PORTFOLIO_I18N={t,apply,get lang(){return lang},codes,has:key=>Boolean(locales[lang]?.[key])};
  // Defer is run after parse, so available before the project JS initializes.
  apply(lang);

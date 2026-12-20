@@ -40,10 +40,11 @@ body {min-width:0;overflow-x:visible}
 .chapter-copy h2 {line-height:1.01;letter-spacing:-.055em;max-width:100%}
 .chapter-gallery {min-width:0}
 .contact-actions {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:770px;margin:30px auto}
-.contact-actions .button {justify-content:center;text-align:center;min-height:54px}
-.contact-hint {text-align:center;color:var(--mute);font-size:13px;line-height:1.6}
-.footer__legal {border-top:1px solid var(--line);margin-top:22px;padding-block:18px 32px;color:#b5b0be;font:13px/1.8 var(--font)}
+.contact-actions .button {justify-content:center;text-align:center;min-height:54px;padding-block:12px;overflow-wrap:anywhere}
+.contact-hint {text-align:center;color:var(--mute);font-size:16px;line-height:1.6}
+.footer__legal {border-top:1px solid var(--line);margin-top:22px;padding-block:18px 32px;color:#d6d2df;font:16px/1.65 var(--font)}
 .footer__legal strong {color:var(--ink)}
+.footer__legal a {color:var(--acid);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .footer__legal address {font-style:normal}
 @media (min-width:600px) {
   .hero__grid {padding-block:46px 58px}
@@ -83,8 +84,9 @@ body {min-width:0;overflow-x:visible}
    card's bottom edge. The card itself is a flex column so the link fills its min-height and still grows with long text. */
 .project-card {display:flex;flex-direction:column}
 .project-card>a {flex:1;display:flex;flex-direction:column;color:inherit;text-decoration:none}
-/* Featured cards: the link is the full-card flex column again, so .featured-bottom (margin-top:auto) sits on the .featured-media::after gradient. */
-.featured-card>a {position:absolute;inset:0;display:flex;flex-direction:column;color:inherit;text-decoration:none}
+/* The image and caption are siblings in normal flow. Longer translations grow the card. */
+.featured-card {display:flex;flex-direction:column}
+.featured-card>a {flex:1;display:flex;flex-direction:column;color:inherit;text-decoration:none;min-width:0}
  .project-card>a:focus-visible,.featured-card>a:focus-visible {outline:2px solid var(--acid);outline-offset:3px}
  .project-card>a:hover .card-corner,.featured-card>a:hover .round-arrow {color:var(--acid)} .footer__legal {width:min(var(--content-width),calc(100% - 2*var(--gutter)));margin-inline:auto}
 
@@ -1127,8 +1129,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {o
 .contact-section .button-lime:active {background:#3a4114}
 .contact-section .contact-hint {color:#2c310f}
 
-/* Featured-card top labels: a dark chip keeps them readable over bright images. */
-.featured-top > span {background:#07070bc7;padding:4px 7px;border-radius:3px;backdrop-filter:blur(6px)}
+.featured-top > span:last-child {flex:none}
 
 
 /* Modal header: the close button stays whole (EN/RU/UK labels); the eyebrow wraps instead. */

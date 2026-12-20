@@ -33,7 +33,7 @@
 .footer > [lang="en"] {font-family:var(--mono)}
 
 /* Labels and small text: EN px with floors (small 13, mono label 12) */
-.eyebrow:lang(ru), .eyebrow:lang(uk),
+.eyebrow:lang(ru), .eyebrow:lang(uk) {font-size:14px;line-height:21px}
 .language-switch:lang(ru), .language-switch:lang(uk) {font-size:12px;line-height:16px}
 .translation-notice:lang(ru), .translation-notice:lang(uk) {font-size:13px;line-height:17px}
-.footer__legal strong:lang(ru), .footer__legal strong:lang(uk) {font-size:13px;font-weight:600}
+.footer__legal strong:lang(ru), .footer__legal strong:lang(uk) {font-size:16px;font-weight:600}

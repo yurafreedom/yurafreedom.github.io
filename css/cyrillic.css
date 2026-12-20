@@ -43,21 +43,19 @@
 /* ---------- Text and labels: EN px with floors (paragraph 15, small 13, mono label 12) ----------
    x-height: Literata 0.507 em and Inter Tight 0.546 vs Space Grotesk 0.489; JetBrains Mono 0.550 vs DM Mono 0.496. */
 .hero__statement:lang(ru), .hero__statement:lang(uk) {font-size:15px}
-.section-description:lang(ru), .section-description:lang(uk) {font-size:15px}
-.contact-hint:lang(ru), .contact-hint:lang(uk) {font-size:13px}
+.section-description:lang(ru), .section-description:lang(uk) {font-size:17px}
+.contact-hint:lang(ru), .contact-hint:lang(uk) {font-size:16px}
 .translation-notice:lang(ru), .translation-notice:lang(uk) {font-size:13px}
-.footer__legal strong:lang(ru), .footer__legal strong:lang(uk) {font-size:13px;font-weight:600}
+.footer__legal strong:lang(ru), .footer__legal strong:lang(uk) {font-size:16px;font-weight:600}
 /* EN line-height "normal" is kept as px: Space Grotesk 1.276, DM Mono 1.302 */
 .archive-index:lang(ru), .archive-index:lang(uk) {font-size:16px;line-height:21px}
-.search-wrap input:lang(ru), .search-wrap input:lang(uk) {font-size:13px;line-height:17px}
+.search-wrap input:lang(ru), .search-wrap input:lang(uk) {font-size:16px;line-height:21px}
 .empty-state p:lang(ru), .empty-state p:lang(uk),
 .empty-state button:lang(ru), .empty-state button:lang(uk) {font-size:16px;line-height:21px}
 .nav a:lang(ru), .nav a:lang(uk),
-.button:lang(ru), .button:lang(uk),
-.filter:lang(ru), .filter:lang(uk),
 .language-switch:lang(ru), .language-switch:lang(uk) {font-size:12px;line-height:16px}
 .filter small:lang(ru), .filter small:lang(uk),
-.search-wrap kbd:lang(ru), .search-wrap kbd:lang(uk) {font-size:12px}
+.search-wrap kbd:lang(ru), .search-wrap kbd:lang(uk) {font-size:14px}
 /* The RU/UK count label is longer than EN's; keep it whole instead of letting flex squeeze it. */
 .archive-index:lang(ru), .archive-index:lang(uk) {flex-shrink:0}
 
@@ -241,7 +239,6 @@
 .footer > :lang(ru), .footer > :lang(uk) {font-family:var(--mono)}
 /* Case dialog: the gallery note is a mono label on EN (not running text), and a gallery button whose label stays English
    (lang="en") still shows its translated counter in the RU/UK mono stack. */
-.case-gallery-note:lang(ru), .case-gallery-note:lang(uk),
 .case-gallery button > span:lang(ru), .case-gallery button > span:lang(uk) {font-family:var(--mono)}
 
 /* Case headings that used to stay English (featured cards, journey tiles, the case dialog): once translated they take

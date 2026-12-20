@@ -696,6 +696,8 @@
       $('shNote').hidden = !item.note; $('shNote').textContent = item.note || '';
       $('shNav').hidden = !!isBand;
       $('shCount').textContent = isBand ? '' : `${idx + 1} / ${P.length}`;
+      // On mobile the outer panel scrolls, on desktop only the text column does.
+      panel.scrollTop = 0;
       body.scrollTop = 0;
     }
     function flip(fromEl, reverse, done) {
@@ -715,6 +717,7 @@
       opener = document.activeElement;
       root.hidden = false;
       document.documentElement.classList.add('sheet-open');
+      panel.scrollTop = body.scrollTop = 0;
       flip(fromEl, false);
       panel.focus({ preventScroll: true });
     }
