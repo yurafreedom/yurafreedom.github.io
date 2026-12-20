@@ -1,13 +1,14 @@
 <section aria-labelledby="heroTitle" class="tl-hero" id="path">
 <div class="tl" id="tl-tl">
 <header class="head">
-<p class="eyebrow">{{meta}}</p>
-<h1 class="tl-title" id="heroTitle">{{title}}</h1>
+<div class="tl-heading">
+<h1 class="eyebrow" id="heroTitle">{{meta}}</h1>
+<div class="tl-actions"><a class="button button-lime" href="#work">{{cta1}}</a><a class="button button-outline" href="#contact">{{cta2}}</a></div>
+</div>
 <div class="intro">
 <p class="lede">{{statement}}</p>
 <p class="hint"><b>2015—2026</b> · <span class="desk">{{hintDesk}}</span><span class="mob">{{hintMob}}</span></p>
 </div>
-<div class="tl-actions"><a class="button button-lime" href="#work">{{cta1}}</a><a class="button button-outline" href="#contact">{{cta2}}</a></div>
 </header>
 <div class="stage" id="tl-stage" role="group" aria-label="{{label}}">
 <div class="keys" id="tl-keys"><canvas class="ambient" id="tl-ambient" width="160" height="160"></canvas><div class="hud" id="tl-hud" aria-hidden="true"><span class="hud-year" id="tl-hudYear">2026</span><span class="hud-meta" id="tl-hudMeta"></span></div></div>
@@ -34,7 +35,16 @@
 <div class="sheet" id="tl-sheet" hidden>
 <div class="scrim" data-close></div>
 <article class="panel" role="dialog" aria-modal="true" aria-labelledby="tl-shTitle" tabindex="-1">
+<div class="sh-toolbar">
+<a class="sh-case" id="tl-shCase"></a>
+<nav class="sh-nav" id="tl-shNav" aria-label="{{browse}}">
+<button type="button" id="tl-shPrev" aria-label="{{prev}}"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span class="sh-count" id="tl-shCount"></span>
+<button type="button" id="tl-shNext" aria-label="{{next}}"><svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
 <button type="button" class="sh-close" data-close aria-label="{{close}}"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div class="sh-scroll" id="tl-shScroll" tabindex="0" role="region" aria-labelledby="tl-shTitle">
 <div class="sh-media" id="tl-shMedia">
 <div class="sh-stage" id="tl-shStage"><span class="win" id="tl-shWin"></span><img class="sh-icon" id="tl-shIcon" alt=""></div>
 </div>
@@ -46,14 +56,12 @@
 <div class="sh-sec" id="tl-shChallengeSec"><h3>{{challenge}}</h3><p id="tl-shChallenge"></p></div>
 <div class="sh-sec" id="tl-shApproachSec"><h3>{{approach}}</h3><ul id="tl-shApproach"></ul></div>
 <div class="sh-sec" id="tl-shOutcomeSec"><h3>{{outcome}}</h3><p id="tl-shOutcome"></p></div>
+<p class="sh-note" id="tl-shNote" hidden></p>
+</div>
+<div class="sh-extras">
 <div class="sh-chips" id="tl-shStack"></div>
 <div class="sh-links" id="tl-shLinks"></div>
-<p class="sh-note" id="tl-shNote" hidden></p>
-<nav class="sh-nav" id="tl-shNav" aria-label="{{browse}}">
-<button type="button" id="tl-shPrev" aria-label="{{prev}}"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-<span class="sh-count" id="tl-shCount"></span>
-<button type="button" id="tl-shNext" aria-label="{{next}}"><svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-</nav>
+</div>
 </div>
 </article>
 </div>

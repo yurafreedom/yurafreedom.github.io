@@ -150,10 +150,13 @@ function timelineData(lang){
   else if(fs.existsSync(path.join(root,`assets/covers/${p.id}-tall.webp`)))banner=`assets/covers/${p.id}-tall.webp`;
   else if(p.cover)banner=p.cover.srcset.split(',')[0].trim().split(' ')[0];
   else if(p.images&&p.images[0])banner=portraitSmall[p.images[0]]||p.images[0];
+  // The narrow desktop keys use the tall crops. In an open card show the
+  // original composition so titles baked into the edges remain visible.
+  const preview=bannerFit==='cover'&&p.id!=='english-surfer'&&t.cover?.srcset?.split(',')[0].trim().split(' ')[0];
   return {id:p.id,title:t.title,eyebrow:t.eyebrow,category:p.category,catLabel:catLabel(p.category),tone:p.tone,glyph:p.glyph,yearLabel:p.year,yearAnchor:+(String(p.year).match(/\d{4}/)||[2026])[0],
    stage:t.stage,summary:t.summary,challenge:t.challenge,approach:t.approach,outcome:t.outcome,stack:t.stack,note:t.privacy,
    links:[{label:ui.case,url:`${cfg.base}/${lang}/work/${p.id}/`},...(t.links||[]).map(l=>({label:l.label,url:linkUrl(l.url,lang)}))],
-   banner:banner?asset(banner):null,bannerFit};
+   banner:banner?asset(banner):null,bannerFit,preview:preview?asset(preview):undefined};
  }).sort((a,b)=>a.yearAnchor-b.yearAnchor);  // the keys run by year; the phone cards, the counter and the sheet's arrows follow the same order (stable within a year)
  // Career periods under the axis (content/career.json): one lane per row, so overlapping periods never collide.
  const ct=career.text[lang],ownBand=!ct;
@@ -165,8 +168,7 @@ function timelineData(lang){
 }
 const timelineHTML=lang=>{
  const ui=timelineUI[lang]||timelineUI.en,d=dicts[lang],en=dicts.en,own=timelineUI[lang]?'':' lang="en"';
- const title=`<span data-i18n="hero.line1">${escaped(d['hero.line1']||en['hero.line1'])}</span> <span data-i18n="hero.line2">${escaped(d['hero.line2']||en['hero.line2'])}</span><span class="tl-break"></span> <span class="tl-outline" data-i18n-html="hero.line3">${d['hero.line3']||en['hero.line3']}</span>`;
- const fill={title,meta:escaped(d['hero.meta']||en['hero.meta']),statement:d['hero.statement']||en['hero.statement'],cta1:escaped(d['hero.cta1']||en['hero.cta1']),cta2:escaped(d['hero.cta2']||en['hero.cta2']),
+ const fill={meta:escaped(d['hero.meta']||en['hero.meta']),statement:d['hero.statement']||en['hero.statement'],cta1:escaped(d['hero.cta1']||en['hero.cta1']),cta2:escaped(d['hero.cta2']||en['hero.cta2']),
   data:JSON.stringify(timelineData(lang)).replace(/</g,'\\u003c')};
  let h=timelinePartial.replace(/\{\{(\w+)\}\}/g,(m,k)=>k in fill?fill[k]:(typeof ui[k]==='string'?escaped(ui[k]):m));
  if(own)h=h.replace('<p class="hint">','<p class="hint" lang="en">').replace('<div class="sheet"','<div lang="en" class="sheet"');

@@ -14,7 +14,8 @@
   const tone = t => TONE[t] || TONE.blue;
   const YEARS = Array.from({ length: 12 }, (_, i) => 2015 + i);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const desktopMQ = matchMedia('(min-width: 820px)');
+  // A phone in landscape still uses the swipeable timeline.
+  const mobileMQ = matchMedia('(max-width: 819px), (hover: none) and (pointer: coarse)');
   const $ = id => document.getElementById('tl-' + id);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -39,7 +40,11 @@
     ? `<img class="face-img${p.bannerFit === 'portrait' ? ' portrait' : ''}" src="${esc(p.banner)}" alt="" decoding="async">`
     : glyphHTML(p);
   const textHTML = p => `<span class="face-eyebrow">${esc(p.eyebrow)}</span><span class="face-title">${esc(p.title)}</span>`;
-  const faceHTML = (p, withText) => `<span class="face">${artHTML(p)}<span class="face-shade"></span>${withText ? textHTML(p) : ''}</span>`;
+  const faceHTML = (p, withText, preview = false) => {
+    const wide = preview && p.preview;
+    const art = wide ? `<img class="face-img" src="${esc(p.preview)}" alt="" decoding="async">` : artHTML(p);
+    return `<span class="face${wide ? ' landscape' : p.banner ? ' has-img' : ''}">${art}<span class="face-shade"></span>${withText ? textHTML(p) : ''}</span>`;
+  };
   const spineText = p => String(p.glyph || p.catLabel).replace(/\s*\/\s*/g, ' / ').trim();
   // Year labels are monospace digits: one measured advance (letter-spacing included) gives the width of '2024' and '’24'.
   const yearAdvance = el => { const t = el.textContent; el.textContent = '0000'; const a = el.offsetWidth / 4; el.textContent = t; return a; };
@@ -154,7 +159,7 @@
   }
 
   /* ---------------- Desktop: the piano ---------------- */
-  const D = (() => {
+  function createDesktop() {
     const stage = $('stage'), keysEl = $('keys'), amb = $('ambient');
     const canvas = $('ticks'), ctx = canvas.getContext('2d');
     const yearsEl = $('years'), bandsEl = $('bands'), hud = $('hud'), hudYear = $('hudYear'), hudMeta = $('hudMeta');
@@ -227,7 +232,7 @@
         veil: b.querySelector('.veil'), tline: b.querySelector('.tline'), spine: b.querySelector('.spine'),
         eb: b.querySelector('.ftext .face-eyebrow'), ti: b.querySelector('.ftext .face-title'),
         glow: b.querySelector('.glow'), icon: b.querySelector('.kicon') });
-      b.addEventListener('click', () => Sheet.open(it.pi, it.win, 'desk'));
+      b.addEventListener('click', () => Sheet.open(it.pi, it.win));
       b.addEventListener('focus', () => { st.active = true; if (!st.hover) st.ptrX = it.c0; kick(); });
       b.addEventListener('keydown', e => {
         if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
@@ -261,7 +266,7 @@
       return { bd, el: b, pm, x: -1e9, w: -1e9, px: -1e9, s: -1e9, fullW: 0, shortW: 0, label: null };
     });
 
-    const visible = () => desktopMQ.matches;
+    const visible = () => !mobileMQ.matches;
     function measure() {
       if (!visible()) return;
       const r = keysEl.getBoundingClientRect();
@@ -472,10 +477,10 @@
       focusProject: i => { const it = items[keyIndexOfProject[i]]; if (it) it.el.focus({ preventScroll: true }); },
       preview: i => { const it = items[keyIndexOfProject[i]]; if (it && !st.hover) { st.active = true; st.ptrX = it.c0; kick(); } },
     };
-  })();
+  }
 
   /* ---------------- Mobile: cards + a strip of keys to scrub ---------------- */
-  const M = (() => {
+  function createMobile() {
     const wrap = $('mstage'), scroller = $('mcards'), strip = $('mstrip');
     const canvas = $('mticks'), ctx = canvas.getContext('2d');
     const yearsEl = $('myears'), bandsEl = $('mbands'), yearEl = $('myear'), metaEl = $('mmeta');
@@ -488,17 +493,33 @@
     const keyIndexOfProject = {}, yearCount = {};
     items.forEach((it, i) => { if (it.kind === 'key') { keyIndexOfProject[it.pi] = i; yearCount[it.year] = (yearCount[it.year] || 0) + 1; } });
 
+    // Keep the native snap targets and accessible names. Only nearby cards need
+    // decoded images and composited effects, particularly on high-DPR iPhones.
+    const mounted = new Set();
     const cards = P.map((p, i) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'm-card';
       b.style.setProperty('--tone', tone(p.tone));
       b.setAttribute('aria-label', `${p.title}, ${p.yearLabel}. ${p.eyebrow}. ${UI.open || 'Open details'}`);
-      b.innerHTML = `<span class="m-body"><span class="m-glow"></span><span class="win">${faceHTML(p, true)}<span class="m-sheen"></span></span>` +
-        `<img class="m-icon" src="${ICONS}i-${esc(p.category)}.webp" alt="" decoding="async"></span>`;
-      b.addEventListener('click', () => { if (i !== st.activeIdx) { goTo(i); return; } Sheet.open(i, b.querySelector('.win'), 'mob'); });
+      b.dir = document.documentElement.dir || 'ltr';
+      b.addEventListener('click', () => { if (i !== st.activeIdx) { goTo(i); return; } Sheet.open(i, b.querySelector('.win')); });
       scroller.appendChild(b);
-      return { el: b, body: b.querySelector('.m-body'), glow: b.querySelector('.m-glow'), icon: b.querySelector('.m-icon'), c: -1, d: -1e9 };
+      return b;
     });
+    function mountAround(index) {
+      for (const i of mounted) {
+        if (Math.abs(i - index) <= 2) continue;
+        cards[i].replaceChildren();
+        mounted.delete(i);
+      }
+      for (let i = Math.max(0, index - 2); i <= Math.min(cards.length - 1, index + 2); i++) {
+        if (mounted.has(i)) continue;
+        const p = P[i];
+        cards[i].innerHTML = `<span class="m-body"><span class="win">${faceHTML(p, true, true)}` +
+          `<img class="m-icon" src="${ICONS}i-${esc(p.category)}.webp" alt="" decoding="async"></span></span>`;
+        mounted.add(i);
+      }
+    }
     items.forEach(it => {
       if (it.kind !== 'key') return;
       const k = document.createElement('span');
@@ -514,10 +535,16 @@
       return { bd, el: b, x: -1e9, w: -1e9 };
     });
 
-    const visible = () => !desktopMQ.matches;
+    const visible = () => mobileMQ.matches;
     function measure() {
       if (!visible()) return;
-      st.W = strip.getBoundingClientRect().width;
+      const width = strip.getBoundingClientRect().width;
+      if (!width) return;
+      const resize = st.W !== width || st.viewportWidth !== scroller.clientWidth;
+      st.W = width;
+      st.viewportWidth = scroller.clientWidth;
+      st.stride = cards[1].offsetLeft - cards[0].offsetLeft;
+      st.origin = cards[0].offsetLeft + (cards[0].offsetWidth - scroller.clientWidth) / 2;
       const gapW0 = 12, nGaps = items.filter(i => i.kind === 'gap').length;
       const keyW0 = (st.W - nGaps * gapW0) / (n - nGaps);
       let x = 0;
@@ -525,7 +552,7 @@
       st.Q = { h0: 24, hMax: 62, K: Math.max(1, 26 / keyW0 - 1), sigma: keyW0 * 1.7, minKey: 1.5, minGap: 6, shrink: .15, fan: 0, rest: 0, lift: 0 };
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       canvas.width = Math.round(st.W * dpr); canvas.height = Math.round(26 * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
       st.yrAdv = yearAdvance(yearEls[YEARS[0]]);
       // a period narrower than its shortest label shows only its colour (the button title still names it)
       for (const B of bandEls) {
@@ -540,13 +567,17 @@
         lensTargets(items, st.W, st.px, true, st.Q, T);
         let xx = 0;
         for (let i = 0; i < n; i++) { Wm[i] = T[i].w; Hm[i] = T[i].h; X[i] = xx; xx += Wm[i]; }
-        requestAnimationFrame(() => { scroller.scrollLeft = scroller.scrollWidth; onScroll(); setActive(lastIdx, true); });
-      } else if (st.activeIdx >= 0) st.px = items[keyIndexOfProject[st.activeIdx]].c0;
+        goTo(lastIdx, true);
+      } else if (st.activeIdx >= 0) {
+        st.px = items[keyIndexOfProject[st.activeIdx]].c0;
+        if (resize) goTo(st.activeIdx, true);
+      }
       kick();
     }
 
-    function setActive(i, force) {
-      if (i === st.activeIdx && !force) return;
+    function setActive(i) {
+      if (i === st.activeIdx) return;
+      mountAround(i);
       st.activeIdx = i;
       const p = P[i];
       if (yearEl.textContent !== String(p.yearAnchor)) {
@@ -558,25 +589,19 @@
       kick();
     }
     function goTo(i, instant) {
-      const c = cards[clamp(i, 0, cards.length - 1)].el;
-      scroller.scrollTo({ left: c.offsetLeft - (scroller.clientWidth - c.offsetWidth) / 2, behavior: instant || reduce ? 'auto' : 'smooth' });
+      const target = clamp(i, 0, cards.length - 1);
+      scroller.scrollTo({ left: st.origin + target * st.stride, behavior: instant || reduce ? 'auto' : 'smooth' });
+      if (instant || reduce) onScroll();
     }
     function onScroll() {
-      const center = scroller.scrollLeft + scroller.clientWidth / 2;
-      let best = 0, bd = Infinity;
-      for (let i = 0; i < cards.length; i++) {
-        const C = cards[i], el = C.el, cc = el.offsetLeft + el.offsetWidth / 2, d = (cc - center) / (el.offsetWidth + 14), ad = Math.abs(d);
-        if (ad < bd) { bd = ad; best = i; }
-        if (ad > 3 && C.c === 0) continue;
-        const c = clamp(1 - ad, 0, 1), dd = clamp(d, -1.6, 1.6);
-        if (Math.abs(dd - C.d) < 0.002 && Math.abs(c - C.c) < 0.002) continue;
-        C.body.style.transform = `perspective(900px) rotateY(${(-26 * dd).toFixed(2)}deg) scale(${(0.86 + 0.14 * c).toFixed(3)})`;
-        C.glow.style.opacity = c.toFixed(3);
-        C.icon.style.transform = `translateZ(40px) scale(${(0.6 + 0.4 * c).toFixed(3)})`;
-        C.icon.style.opacity = (0.25 + 0.75 * c).toFixed(3);
-        C.d = dd; C.c = c;
+      // Ignore browser snap adjustments until the new card sizes are measured.
+      if (!visible() || !st.stride || st.viewportWidth !== scroller.clientWidth) return;
+      const pos = (scroller.scrollLeft - st.origin) / st.stride;
+      setActive(clamp(Math.round(pos), 0, cards.length - 1));
+      if (!reduce) for (const i of mounted) {
+        const scale = 1 - .08 * Math.min(1, Math.abs(i - pos));
+        cards[i].firstElementChild.style.transform = `scale(${scale.toFixed(3)})`;
       }
-      setActive(best);
     }
     scroller.addEventListener('scroll', () => {
       if (st.sched) return;
@@ -624,7 +649,7 @@
         const it = items[i];
         if (it.kind !== 'key') continue;
         const L = last[i];
-        if (Math.abs(X[i] - L.x) > 0.03) { it.el.style.transform = `translate3d(${(X[i] + .5).toFixed(2)}px,0,0)`; L.x = X[i]; }
+        if (Math.abs(X[i] - L.x) > 0.03) { it.el.style.transform = `translate(${(X[i] + .5).toFixed(2)}px,0)`; L.x = X[i]; }
         if (Math.abs(Wm[i] - L.w) > 0.03) { it.el.style.width = Math.max(1, Wm[i] - 1).toFixed(2) + 'px'; L.w = Wm[i]; }
         if (Math.abs(Hm[i] - L.h) > 0.03) { it.el.style.height = Hm[i].toFixed(2) + 'px'; L.h = Hm[i]; }
         const on = it.pi === st.activeIdx;
@@ -632,7 +657,7 @@
       }
       const ai = keyIndexOfProject[st.activeIdx];
       const lensX = ai != null ? X[ai] + Wm[ai] / 2 : -999;
-      drawTicks(ctx, st.W, 26, X, Wm, ranges, lensX, true, st.W, false);
+      if (ctx) drawTicks(ctx, st.W, 26, X, Wm, ranges, lensX, true, st.W, false);
       const fy = st.activeIdx >= 0 ? P[st.activeIdx].yearAnchor : null;
       const yl = fitYears(YEARS.map(y => {
         const [a0, b0] = ranges[y];
@@ -642,13 +667,13 @@
       for (const { y, x0, label } of yl) {
         const el = yearEls[y], s = st.ys[y] || (st.ys[y] = { label: null, x: -1e9, f: null });
         if (s.label !== label) { el.textContent = label; s.label = label; }
-        if (Math.abs(x0 - s.x) > 0.05) { el.style.transform = `translate3d(${(x0 + 1).toFixed(1)}px,0,0)`; s.x = x0; }
+        if (Math.abs(x0 - s.x) > 0.05) { el.style.transform = `translate(${(x0 + 1).toFixed(1)}px,0)`; s.x = x0; }
         const f = y === fy;
         if (f !== s.f) { el.classList.toggle('focus', f); s.f = f; }
       }
       for (const B of bandEls) {
         const x0 = X[ranges[B.bd.from][0]], x1 = X[ranges[B.bd.to][1]] + Wm[ranges[B.bd.to][1]];
-        if (Math.abs(x0 - B.x) > 0.05) { B.el.style.transform = `translate3d(${x0.toFixed(1)}px,0,0)`; B.x = x0; }
+        if (Math.abs(x0 - B.x) > 0.05) { B.el.style.transform = `translate(${x0.toFixed(1)}px,0)`; B.x = x0; }
         if (Math.abs(x1 - x0 - B.w) > 0.05) { B.el.style.width = (x1 - x0).toFixed(1) + 'px'; B.w = x1 - x0; }
         const label = x1 - x0 >= B.mobW ? (B.bd.bandMob || B.bd.bandShort || B.bd.short) : '';
         if (label !== B.label) { B.el.textContent = label; B.label = label; }
@@ -659,11 +684,10 @@
 
     return {
       measure, kick,
-      winFor: i => cards[i] && cards[i].el.querySelector('.win'),
       goTo: (i, instant) => goTo(i, instant),
-      focusCard: i => { if (cards[i]) cards[i].el.focus({ preventScroll: true }); },
+      focusCard: i => cards[i]?.focus({ preventScroll: true }),
     };
-  })();
+  }
 
   /* ---------------- Detail sheet ---------------- */
   const Sheet = (() => {
@@ -671,7 +695,8 @@
     const panel = root.querySelector('.panel');
     const media = $('shMedia'), stageEl = $('shStage');
     const win = $('shWin'), icon = $('shIcon'), body = $('shBody');
-    let idx = -1, mode = 'desk', band = null, opener = null;
+    const scroll = $('shScroll'), primary = $('shCase');
+    let idx = -1, band = null, opener = null;
     // A career period lists what was done there, so its list gets its own heading ("What I did") instead of "Approach".
     const approachHead = $('shApproachSec').querySelector('h3'), approachLabel = approachHead.textContent;
     const sheetLang = root.getAttribute('lang');
@@ -681,7 +706,9 @@
       if (item.lang) root.setAttribute('lang', item.lang); else if (sheetLang) root.setAttribute('lang', sheetLang); else root.removeAttribute('lang');
       panel.style.setProperty('--tone', tone(item.tone));
       win.style.setProperty('--tone', tone(item.tone));
-      win.innerHTML = faceHTML(item, true) + '<span class="sh-sheen"></span>';
+      stageEl.classList.toggle('landscape', !!item.preview);
+      win.innerHTML = faceHTML(item, false, true) + '<span class="sh-sheen"></span>';
+      icon.hidden = !!item.preview;
       icon.src = `${ICONS}i-${item.category}.webp`;
       $('shEyebrow').textContent = item.eyebrow;
       $('shTitle').textContent = item.title;
@@ -692,46 +719,48 @@
       $('shApproach').innerHTML = (item.approach || []).map(a => `<li>${esc(a)}</li>`).join(''); sec('shApproach', item.approach);
       $('shOutcome').textContent = item.outcome || ''; sec('shOutcome', item.outcome);
       $('shStack').innerHTML = (item.stack || []).map(s => `<span>${esc(s)}</span>`).join('');
-      $('shLinks').innerHTML = (item.links || []).map(l => `<a href="${esc(l.url)}"${isExternal(l.url) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(l.label)} ${isExternal(l.url) ? '↗' : '→'}</a>`).join('');
+      const [main, ...links] = item.links || [];
+      primary.hidden = !main;
+      if (main) {
+        primary.href = main.url;
+        primary.textContent = main.label + ' →';
+      }
+      $('shLinks').innerHTML = links.map(l => `<a href="${esc(l.url)}"${isExternal(l.url) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(l.label)} ${isExternal(l.url) ? '↗' : '→'}</a>`).join('');
       $('shNote').hidden = !item.note; $('shNote').textContent = item.note || '';
       $('shNav').hidden = !!isBand;
       $('shCount').textContent = isBand ? '' : `${idx + 1} / ${P.length}`;
-      // On mobile the outer panel scrolls, on desktop only the text column does.
-      panel.scrollTop = 0;
-      body.scrollTop = 0;
+      scroll.scrollTop = 0;
     }
     function flip(fromEl, reverse, done) {
-      if (!fromEl || reduce || !panel.animate) { if (done) done(); return; }
+      if (!fromEl || reduce || mobileMQ.matches || !panel.animate) { if (done) done(); return; }
       const r0 = fromEl.getBoundingClientRect(), r1 = panel.getBoundingClientRect();
       if (!r0.width || !r1.width) { if (done) done(); return; }
       const from = { transform: `translate(${r0.left - r1.left}px, ${r0.top - r1.top}px) scale(${r0.width / r1.width}, ${r0.height / r1.height})`, opacity: .5 };
       const to = { transform: 'none', opacity: 1 };
       panel.style.transformOrigin = '0 0';
-      const anim = panel.animate(reverse ? [to, from] : [from, to], { duration: reverse ? 460 : 680, easing: 'cubic-bezier(.22,.9,.24,1)' });
-      root.querySelector('.scrim').animate(reverse ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 1 }], { duration: reverse ? 380 : 440, easing: 'ease-out', fill: 'forwards' });
-      if (!reverse) [...body.children].forEach((el, k) => el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
-        { duration: 460, delay: 220 + k * 30, easing: 'cubic-bezier(.22,.9,.24,1)', fill: 'backwards' }));
+      const anim = panel.animate(reverse ? [to, from] : [from, to], { duration: reverse ? 180 : 300, easing: 'cubic-bezier(.22,.9,.24,1)' });
+      root.querySelector('.scrim').animate(reverse ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
       anim.onfinish = () => { if (done) done(); };
     }
     function show(fromEl) {
       opener = document.activeElement;
       root.hidden = false;
       document.documentElement.classList.add('sheet-open');
-      panel.scrollTop = body.scrollTop = 0;
+      scroll.scrollTop = 0;
       flip(fromEl, false);
-      panel.focus({ preventScroll: true });
+      scroll.focus({ preventScroll: true });
     }
-    function open(i, fromEl, m) { idx = i; mode = m; band = null; fill(P[i], false); show(fromEl); }
-    function openBand(bd, fromEl) { band = bd; mode = 'band'; fill(bd, true); show(fromEl); }
+    function open(i, fromEl) { idx = i; band = null; fill(P[i], false); show(fromEl); }
+    function openBand(bd, fromEl) { band = bd; fill(bd, true); show(fromEl); }
     function close() {
       if (root.hidden) return;
-      const target = band ? null : mode === 'desk' ? D.winFor(idx) : M.winFor(idx);
+      const target = band || mobileMQ.matches ? null : D.winFor(idx);
       const finish = () => {
         root.hidden = true;
         document.documentElement.classList.remove('sheet-open');
         root.querySelector('.scrim').getAnimations().forEach(a => a.cancel());
-        if (!band && mode === 'desk') D.focusProject(idx);
-        else if (!band && mode === 'mob') M.focusCard(idx);
+        if (!band && !mobileMQ.matches) D.focusProject(idx);
+        else if (!band) { M.goTo(idx, true); M.focusCard(idx); }
         else if (opener && opener.focus) opener.focus({ preventScroll: true });
       };
       flip(target, true, finish);
@@ -739,11 +768,11 @@
     function step(d) {
       if (band) return;
       idx = (idx + d + P.length) % P.length;
-      if (!reduce && panel.animate) {
+      if (!reduce && !mobileMQ.matches && panel.animate) {
         [win, body].forEach(el => el.animate([{ opacity: .15, transform: `translateX(${d * 20}px)` }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.22,.9,.24,1)' }));
       }
       fill(P[idx], false);
-      if (mode === 'desk') D.preview(idx); else M.goTo(idx, true);
+      if (mobileMQ.matches) M.goTo(idx, true); else D.preview(idx);
     }
     root.addEventListener('click', e => { if (e.target.closest('[data-close]')) close(); });
     $('shPrev').addEventListener('click', () => step(-1));
@@ -753,7 +782,7 @@
       else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
       else if (e.key === 'Tab') {
-        const f = [...panel.querySelectorAll('button:not([hidden]), a[href]')].filter(el => el.offsetParent !== null);
+        const f = [...panel.querySelectorAll('button:not([hidden]), a[href], [tabindex="0"]')].filter(el => el.offsetParent !== null);
         if (!f.length) return;
         const first = f[0], last = f[f.length - 1];
         if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus(); }
@@ -768,7 +797,7 @@
       stageEl.style.setProperty('--ry', ((u - .5) * 16).toFixed(2) + 'deg');
       stageEl.style.setProperty('--rx', ((.5 - v) * 12).toFixed(2) + 'deg');
       const sh = win.querySelector('.sh-sheen');
-      if (sh) sh.style.transform = `translate3d(${((u - .5) * ww).toFixed(1)}px,${((v - .2) * wh).toFixed(1)}px,0)`;
+      if (sh) sh.style.transform = `translate(${((u - .5) * ww).toFixed(1)}px,${((v - .2) * wh).toFixed(1)}px)`;
     });
     media.addEventListener('pointerleave', () => {
       ['--rx', '--ry'].forEach(k => stageEl.style.removeProperty(k));
@@ -778,10 +807,21 @@
     return { open, openBand, close };
   })();
 
-  function measureAll() { D.measure(); M.measure(); }
+  // Don't build the hidden desktop keyboard (including every cover) on phones.
+  let D, M;
+  function measureAll() {
+    if (mobileMQ.matches) (M ??= createMobile()).measure();
+    else (D ??= createDesktop()).measure();
+  }
   let rz = 0;
-  addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(measureAll); });
-  if (desktopMQ.addEventListener) desktopMQ.addEventListener('change', measureAll);
+  let lastWidth = innerWidth;
+  addEventListener('resize', () => {
+    // The address bar slides up and down while scrolling in iOS webviews.
+    if (mobileMQ.matches && innerWidth === lastWidth) return;
+    lastWidth = innerWidth;
+    cancelAnimationFrame(rz); rz = requestAnimationFrame(measureAll);
+  });
+  mobileMQ.addEventListener?.('change', measureAll);
   measureAll();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureAll);
 })();

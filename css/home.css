@@ -1,3 +1,33 @@
+/* Archive and featured cards use the same native dialog. Keep the title bar
+   outside the scroll region, including when the mobile address bar changes. */
+html:has(.case-dialog[open]) {overflow:hidden;overscroll-behavior:none}
+.case-dialog[open] {display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr);max-height:min(94vh,1000px);
+  max-height:min(calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),1000px)}
+.case-dialog .dialog-scroll {min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;scroll-padding-block:18px;scrollbar-color:#787284 #191820}
+.case-dialog .dialog-scroll:focus-visible {outline-offset:-3px}
+.case-dialog .modal-topline {position:static;padding:10px 20px;font-size:12px;background:#151319;backdrop-filter:none}
+.case-dialog .case-hero {gap:16px}
+.case-dialog .case-hero h2 {font-size:30px;line-height:1.14;letter-spacing:-.02em;margin:12px 0;overflow-wrap:anywhere}
+.case-dialog .case-hero p {font-size:14px;line-height:1.55;max-width:86ch}
+.case-dialog .case-hero-visual {width:100%;max-width:480px;margin-inline:auto;align-self:start}
+.case-dialog .case-hero-visual:has(.case-photo) {max-width:100%}
+.case-dialog .case-photo {height:auto;max-height:60dvh}
+.case-dialog .case-meta span,.case-dialog .case-phase {font-size:12px;color:#c2becd}
+.case-dialog .case-detail-grid :is(ul,p) {color:#f6f5fb}
+.case-dialog .case-detail-grid h3 {font-size:22px;margin:8px 0 12px}
+.case-dialog .case-detail-grid {padding-top:22px;margin-top:20px}
+.case-dialog .case-layout,.case-dialog .case-hero-content,.case-dialog .case-hero-content>* {min-width:0;overflow-wrap:anywhere}
+.case-dialog .case-links a {max-width:100%;white-space:normal;gap:8px}
+@media (max-width:767px) {
+  .case-dialog .ad-videos {display:grid;grid-template-columns:minmax(0,280px);justify-content:center;gap:24px;margin:0;padding:0;overflow:visible}
+}
+@media (max-width:600px) {
+  .case-dialog[open] {max-height:95vh;max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  .case-dialog .case-hero h2 {font-size:24px}
+  .case-dialog .modal-topline {padding-inline:12px}
+  .case-dialog .case-layout {padding-bottom:24px}
+}
+
 /* Homepage additions (Dec 2026): compact linked worlds with previews. Fixed px sizes, as in the rest of the site. */
 .worlds-section{padding:110px 0 104px}
 /* Rule 3f: from 768 px a card title is at least 40 px. At 40 px the longest title (ENGINEERING.) is 468 px wide, which

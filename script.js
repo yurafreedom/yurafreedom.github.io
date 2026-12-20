@@ -56,7 +56,7 @@
     // The pane survives a dialog.close(). Reset only on entry, never on a gallery change.
     scrollPane.scrollTop=0;
     dialog.scrollTop=0;
-    $('caseClose').focus({preventScroll:true});
+    scrollPane.focus({preventScroll:true});
     if(push)history.pushState({case:id,fromPortfolio:true},'',caseUrl(p));
   }
   // Players for video cases (markup shared with the static case page, see scripts/build.mjs videoRow); ad-video.js runs them.

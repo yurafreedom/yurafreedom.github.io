@@ -14,7 +14,7 @@
     "did": "What I did",
     "browse": "Browse projects",
     "open": "Open details",
-    "case": "Open the case page",
+    "case": "View case",
     "projects": {
       "one": "project",
       "other": "projects"
@@ -46,7 +46,7 @@
     "did": "Что делал",
     "browse": "Листать проекты",
     "open": "Открыть подробности",
-    "case": "Открыть страницу кейса",
+    "case": "Открыть кейс",
     "projects": {
       "one": "проект",
       "few": "проекта",
@@ -80,7 +80,7 @@
     "did": "Що робив",
     "browse": "Гортати проєкти",
     "open": "Відкрити деталі",
-    "case": "Відкрити сторінку кейсу",
+    "case": "Відкрити кейс",
     "projects": {
       "one": "проєкт",
       "few": "проєкти",
