@@ -214,7 +214,7 @@ function russianEngineering(source) {
    .replace(/aria-label="([^"]+)"/g,(_,label)=>`aria-label="${translate(label)}"`)
    .replace('<title>Engineering Case Studies — Yurii Sachenko</title>','<title>Инженерные проекты — Юрий Саченко</title>');
 }
-const caseFiles=['gpt-image-vs-seedream.html','engineering.html','postmortem.html','ai-visual-production.html','allegro-case.html','hughlings-gnb.html','oksana-launch.html','sitebrain-case.html','synology-service.html','learning.html','privacy.html'];
+const caseFiles=['ai-jacket-catalogue.html','gpt-image-vs-seedream.html','engineering.html','postmortem.html','ai-visual-production.html','allegro-case.html','hughlings-gnb.html','oksana-launch.html','sitebrain-case.html','synology-service.html','learning.html','privacy.html'];
 const siteIndex=fs.readFileSync(path.join(root,'index.html'),'utf8');
 // The homepage counts as translated when the dictionary covers every key it uses and every case is translated.
 const homeKeys=[...new Set([...siteIndex.matchAll(/data-i18n(?:-html)?="([^"]+)"/g)].map(m=>m[1]))];

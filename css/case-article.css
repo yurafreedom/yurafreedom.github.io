@@ -84,3 +84,37 @@
 }
 @media (max-width:520px){.gv .grid2{grid-template-columns:1fr}.gv .pair{grid-template-columns:1fr 1fr}.gv .kv{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.gv *{transition:none!important}}
+/* ai-jacket-catalogue.html: hero strip, zoomable frames, original/result pairs, colour switcher, steps. */
+.gv .hero-fig{margin:34px 0 26px}
+.gv .shot a{display:block}
+.gv .shot a img{transition:opacity .2s ease}
+.gv .shot a:hover img{opacity:.88}
+.gv .cap-gap{margin-top:14px}
+.gv .cap-t{display:block!important;font:14px/1.45 var(--f-body)!important;letter-spacing:0!important}
+.gv .duos{display:grid;grid-template-columns:1fr 1fr;gap:24px 20px}
+.gv .duo{min-width:0}
+.gv .duo p{margin:10px 2px 0;font-size:15px;line-height:1.5;color:var(--muted)}
+.gv .duo p b{color:var(--fg);font-weight:600}
+.gv .duo-tag{padding:2px 4px;font:12px/1.3 var(--f-mono);color:var(--muted)}
+.gv .more{margin:0 0 28px}
+.gv .more summary{display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font:13.5px/1.35 var(--f-mono);color:var(--fg);cursor:pointer;transition:border-color .2s ease,color .2s ease}
+.gv .more summary:hover{border-color:var(--acid);color:var(--acid)}
+.gv .more summary:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
+.gv .clr{min-width:0;margin:0;padding:0;border:0}
+.gv .clr legend{margin-bottom:10px;padding:0;font:12px/1.3 var(--f-mono);letter-spacing:.06em;color:var(--muted)}
+.gv .clr-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.gv .clr-lab{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin:0 8px 14px 0;padding:6px 14px 6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font:13.5px/1.2 var(--f-mono);color:var(--fg);cursor:pointer;transition:border-color .2s ease}
+.gv .clr-lab i{display:block;width:28px;height:28px;border:1px solid #ffffff33;border-radius:5px}
+.gv .clr-lab:hover,.gv .clr-in:checked+.clr-lab{border-color:var(--acid)}
+.gv .clr-in:focus-visible+.clr-lab{outline:2px solid var(--acid);outline-offset:3px}
+.gv .clr-shot{display:grid}
+.gv .clr-shot img{grid-area:1/1;visibility:hidden}
+#clr-camel:checked~.clr-grid .clr-camel,#clr-burgundy:checked~.clr-grid .clr-burgundy,#clr-black:checked~.clr-grid .clr-black{visibility:visible}
+.gv .steps{margin:0 0 8px;padding-left:24px}
+.gv .steps li{margin-bottom:12px;padding-left:4px}
+.gv .steps li::marker{font:500 14px/1 var(--f-mono);color:var(--acid)}
+.gv .tbl:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
+@media (max-width:760px){.gv .duos{grid-template-columns:1fr}.gv .hero-fig .grid3{grid-template-columns:repeat(3,1fr);gap:6px}}
+/* On phones the comparisons stay side by side and the cost tables fit the screen without a swipe. */
+@media (max-width:760px){.gv .two-up{grid-template-columns:1fr 1fr;gap:8px}.gv .two-up .cap{padding:8px 9px;gap:3px 8px}.gv .two-up .cap-t{font-size:13px!important}
+  .gv .tbl-fit table{min-width:0;font-size:14px}.gv .tbl-fit :is(th,td){padding:10px 8px;overflow-wrap:break-word}.gv .tbl-fit th{letter-spacing:.02em}.gv .tbl-fit td.num{white-space:nowrap}}

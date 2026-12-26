@@ -1,0 +1,737 @@
+{
+ "eyebrow": {
+  "en": "Case study · AI clothing catalogue · December 2026",
+  "ru": "Кейс · AI-каталог одежды · декабрь 2026",
+  "uk": "Кейс · ШІ-каталог одягу · грудень 2026"
+ },
+ "h1": {
+  "en": "A down jacket on an AI model: six angles, three colours and the bill for 390 photos",
+  "ru": "Пуховик на AI-модели: шесть ракурсов, три цвета и смета на 390 кадров",
+  "uk": "Пуховик на ШІ-моделі: шість ракурсів, три кольори й кошторис на 390 кадрів"
+ },
+ "lede": {
+  "en": "I took photos of the Moncler Maire down jacket and put it on Iris, my virtual model. The result is six angles in which both the woman and the jacket match. The burgundy and black versions were made in code, with no new generations. The whole test took 40 images and UAH 685, about $15. Below are the source photos, the prompts, the rejects and the arithmetic showing why a catalogue of 390 such photos can’t be made for UAH 17,000 (about $378).",
+  "ru": "Я взял фото пуховика Moncler Maire и надел его на свою виртуальную модель Iris. Получилось шесть ракурсов, где совпадают и девушка, и куртка. Бордовую и чёрную версии я сделал кодом, без новых генераций. На всё ушло 40 кадров и 685 грн. Ниже исходники, промпты, брак и расчёт, почему каталог из 390 таких фото не собрать за 17 000 грн.",
+  "uk": "Я взяв фото пуховика Moncler Maire і вдягнув його на свою віртуальну модель Iris. Вийшло шість ракурсів, де збігаються і дівчина, і куртка. Бордову й чорну версії я зробив кодом, без нових генерацій. На все пішло 40 кадрів і 685 грн. Нижче вихідні фото, промпти, брак і розрахунок, чому каталог із 390 таких фото не зібрати за 17 000 грн."
+ },
+ "m.gen": {
+  "en": "Generation",
+  "ru": "Генерация",
+  "uk": "Генерація"
+ },
+ "m.prompt": {
+  "en": "Prompts",
+  "ru": "Промпты",
+  "uk": "Промпти"
+ },
+ "m.check": {
+  "en": "Selection and measurements",
+  "ru": "Отбор и замеры",
+  "uk": "Відбір і заміри"
+ },
+ "m.color": {
+  "en": "Colour",
+  "ru": "Цвет",
+  "uk": "Колір"
+ },
+ "note": {
+  "en": "<b>An independent AI test based on Moncler Maire reference photos.</b> Moncler did not commission this work and took no part in it. The product photo and the crops marked “original” were shot by the brand; the rights to them and to the trademark belong to Moncler. Iris does not exist: she is my AI character.",
+  "ru": "<b>Самостоятельный AI-тест по референсам Moncler Maire.</b> Moncler эту работу не заказывал и в ней не участвовал. Фото товара и фрагменты с пометкой «оригинал» сняты брендом, права на них и на товарный знак принадлежат Moncler. Iris не существует, это мой AI-персонаж.",
+  "uk": "<b>Самостійний ШІ-тест за референсами Moncler Maire.</b> Moncler цю роботу не замовляв і участі в ній не брав. Фото товару й фрагменти з позначкою «оригінал» зняті брендом, права на них і на торговельну марку належать Moncler. Iris не існує, це мій ШІ-персонаж."
+ },
+ "1.h": {
+  "en": "What the client asked for",
+  "ru": "Что просил заказчик",
+  "uk": "Що просив замовник"
+ },
+ "1.a": {
+  "en": "A client on a freelance marketplace was looking for someone to produce a jacket catalogue: 20 styles in 65 colourways, six photos each, 390 images in 4K on a white studio background. The client supplies jacket photos from several sides, close-ups of the details, 15 approved virtual models and 33 outfits with a table of who wears what.",
+  "ru": "На фриланс-бирже искали исполнителя на каталог курток. В нём 20 моделей и 65 расцветок, по шесть фото на каждую, итого 390 кадров в 4K на белом студийном фоне. Заказчик даёт фото курток с нескольких сторон, крупные планы деталей, 15 утверждённых виртуальных девушек и 33 образа с таблицей, кто что носит.",
+  "uk": "На фриланс-біржі шукали виконавця на каталог курток. У ньому 20 моделей і 65 забарвлень, по шість фото на кожне, разом 390 кадрів у 4K на білому студійному тлі. Замовник дає фото курток із кількох боків, великі плани деталей, 15 затверджених віртуальних дівчат і 33 образи з таблицею, хто що носить."
+ },
+ "1.b": {
+  "en": "The accuracy requirements are strict. Cut, colour, topstitching, pockets, hardware and fabric texture must match the real garment, and the woman must stay the same across the angles. The client offered to start with a paid test. The budget in the post was UAH 17,000.",
+  "ru": "К точности требования жёсткие. Крой, цвет, прострочка, карманы, фурнитура и фактура ткани должны быть как у реальной вещи, а девушка одна и та же во всех ракурсах. Начать предлагали с платного теста. Бюджет в объявлении 17 000 грн.",
+  "uk": "До точності вимоги жорсткі. Крій, колір, прострочка, кишені, фурнітура й фактура тканини мають бути як у реальної речі, а дівчина та сама в усіх ракурсах. Почати пропонували з платного тесту. Бюджет в оголошенні 17 000 грн."
+ },
+ "1.c": {
+  "en": "I went through the whole process with one jacket. The numbers below come from the generation history and from measurements of the finished files.",
+  "ru": "Я прошёл этот путь на одной куртке. Цифры ниже взяты из истории генераций и из замеров готовых файлов.",
+  "uk": "Я пройшов цей шлях на одній куртці. Цифри нижче взято з історії генерацій і із замірів готових файлів."
+ },
+ "2.h": {
+  "en": "Source material",
+  "ru": "Исходники",
+  "uk": "Вихідні матеріали"
+ },
+ "2.a": {
+  "en": "The Maire is a hard garment for a generator. Glossy nylon collects long highlights, and fine puckering runs along every seam. The left sleeve carries a pocket with a flap, an engraved snap and a small embroidered badge.",
+  "ru": "Maire трудная вещь для генератора. Глянцевый нейлон собирает длинные блики, вдоль каждого шва идут мелкие складки. На левом рукаве стоит карман с клапаном, кнопкой с гравировкой и маленькой вышитой нашивкой.",
+  "uk": "Maire складна річ для генератора. Глянцевий нейлон збирає довгі відблиски, уздовж кожного шва йдуть дрібні складки. На лівому рукаві є кишеня з клапаном, кнопкою з гравіюванням і маленькою вишитою нашивкою."
+ },
+ "2.k1": {
+  "en": "Jacket",
+  "ru": "Куртка",
+  "uk": "Куртка"
+ },
+ "2.v1": {
+  "en": "front product photo, the source for cut, colour and hardware",
+  "ru": "предметное фото спереди, источник кроя, цвета и фурнитуры",
+  "uk": "предметне фото спереду, джерело крою, кольору й фурнітури"
+ },
+ "2.k2": {
+  "en": "Angles",
+  "ru": "Ракурсы",
+  "uk": "Ракурси"
+ },
+ "2.v2": {
+  "en": "five brand photos on a model. I take the pose, the fit and the framing from them, never the face",
+  "ru": "пять фото бренда на модели. Из них беру позу, посадку и кадр, лицо не беру",
+  "uk": "п’ять фото бренду на моделі. З них беру позу, посадку й кадр, обличчя не беру"
+ },
+ "2.k3": {
+  "en": "Woman",
+  "ru": "Девушка",
+  "uk": "Дівчина"
+ },
+ "2.v3": {
+  "en": "Iris, added in Higgsfield by tag. The face, hair and proportions are hers",
+  "ru": "Iris, подключена в Higgsfield тегом. Лицо, волосы и пропорции её",
+  "uk": "Iris, під’єднана в Higgsfield тегом. Обличчя, волосся й пропорції її"
+ },
+ "2.k4": {
+  "en": "Output",
+  "ru": "Результат",
+  "uk": "Результат"
+ },
+ "2.v4": {
+  "en": "vertical 2:3, 2336×3504, white studio",
+  "ru": "вертикаль 2:3, 2336×3504, белая студия",
+  "uk": "вертикаль 2:3, 2336×3504, біла студія"
+ },
+ "2.c1": {
+  "en": "Moncler Maire",
+  "ru": "Moncler Maire",
+  "uk": "Moncler Maire"
+ },
+ "2.c1s": {
+  "en": "original, brand photo",
+  "ru": "оригинал, фото бренда",
+  "uk": "оригінал, фото бренду"
+ },
+ "2.c2": {
+  "en": "Iris",
+  "ru": "Iris",
+  "uk": "Iris"
+ },
+ "2.c2s": {
+  "en": "my AI character",
+  "ru": "мой AI-персонаж",
+  "uk": "мій ШІ-персонаж"
+ },
+ "a.product": {
+  "en": "Front product photo of the camel Moncler Maire down jacket",
+  "ru": "Предметное фото бежевого пуховика Moncler Maire спереди",
+  "uk": "Предметне фото бежевого пуховика Moncler Maire спереду"
+ },
+ "a.iris": {
+  "en": "Portrait of Iris: dark hair in a low ponytail, grey-blue eyes, a mole on her cheek",
+  "ru": "Портрет Iris: тёмные волосы собраны в низкий хвост, серо-голубые глаза, родинка на щеке",
+  "uk": "Портрет Iris: темне волосся зібране в низький хвіст, сіро-блакитні очі, родимка на щоці"
+ },
+ "3.h": {
+  "en": "One frame first",
+  "ru": "Сначала один кадр",
+  "uk": "Спочатку один кадр"
+ },
+ "3.a": {
+  "en": "The first photo holds the whole series together. I started with a three-quarter front view: hood down, zip closed. The model takes the jacket from the product photo, and only the fit and the framing from the brand’s shot at the same turn. Max quality, 4K, four variants for 48 credits.",
+  "ru": "Всю серию держит первый снимок. Я начал с трёх четвертей спереди: капюшон опущен, молния закрыта. Из предметного фото модель берёт куртку, из снимка бренда в том же повороте только посадку и кадр. Качество Max, 4K, четыре варианта за 48 кредитов.",
+  "uk": "Усю серію тримає перший знімок. Я почав із трьох чвертей спереду: капюшон опущений, блискавка закрита. З предметного фото модель бере куртку, зі знімка бренду в тому ж повороті лише посадку й кадр. Якість Max, 4K, чотири варіанти за 48 кредитів."
+ },
+ "3.p": {
+  "en": "Prompt 01 · three-quarter view, after the character tag",
+  "ru": "Промпт 01 · три четверти, после тега персонажа",
+  "uk": "Промпт 01 · три чверті, після тегу персонажа"
+ },
+ "3.b": {
+  "en": "One of the four variants stayed. From here on it is the first reference for every angle.",
+  "ru": "Из четырёх вариантов остался один. Дальше он стоит первым референсом в каждом ракурсе.",
+  "uk": "З чотирьох варіантів залишився один. Далі він стоїть першим референсом у кожному ракурсі."
+ },
+ "4.h": {
+  "en": "What happens without it",
+  "ru": "Что будет, если его забыть",
+  "uk": "Що буде, якщо його забути"
+ },
+ "4.a": {
+  "en": "I first ran the back view without the approved frame among the references. The jacket came out right, even the letters on the badge are readable. But the jeans were narrower, the ponytail shorter, and the fabric drifted towards yellow. On its own the image is fine. Next to the first one it is clearly a different shoot, and eight generations in two models went unused.",
+  "ru": "Спину я сначала запустил без утверждённого кадра в референсах. Куртка собралась верно, даже буквы на нашивке читаются. Но джинсы вышли уже, хвост короче, ткань ушла в жёлтый. По отдельности к такому кадру вопросов нет. Рядом с первым видно, что съёмка другая, и восемь генераций в двух моделях не пригодились.",
+  "uk": "Спину я спершу запустив без затвердженого кадру в референсах. Куртка зібралася правильно, навіть літери на нашивці читаються. Але джинси вийшли вужчими, хвіст коротшим, тканина пішла в жовтий. Окремо до такого кадру питань немає. Поруч із першим видно, що зйомка інша, і вісім генерацій у двох моделях не знадобилися."
+ },
+ "4.c1": {
+  "en": "Without the first frame",
+  "ru": "Без первого кадра",
+  "uk": "Без першого кадру"
+ },
+ "4.c1s": {
+  "en": "narrower jeans, yellower tone",
+  "ru": "джинсы уже, тон желтее",
+  "uk": "джинси вужчі, тон жовтіший"
+ },
+ "4.c2": {
+  "en": "With the first frame",
+  "ru": "С первым кадром",
+  "uk": "З першим кадром"
+ },
+ "4.c2s": {
+  "en": "made the series",
+  "ru": "вошёл в серию",
+  "uk": "увійшов у серію"
+ },
+ "a.noref": {
+  "en": "Back view generated without the approved frame: narrow jeans, yellower fabric",
+  "ru": "Спина куртки, сгенерированная без утверждённого кадра: узкие джинсы, ткань желтее",
+  "uk": "Спина куртки, згенерована без затвердженого кадру: вузькі джинси, тканина жовтіша"
+ },
+ "a.ref": {
+  "en": "Back view generated with the approved frame: wide jeans, the tone of the series",
+  "ru": "Спина куртки, сгенерированная с утверждённым кадром: широкие джинсы, тон как в серии",
+  "uk": "Спина куртки, згенерована із затвердженим кадром: широкі джинси, тон як у серії"
+ },
+ "4.b": {
+  "en": "With the right references in place I ran the front view in both models, each with its own prompt. Seedream’s nylon has a calmer sheen, closer to the original. But the face softened, the freckles almost vanished, and the fabric and background went darker. Face-matching software puts the distance to the first frame at 0.27 for Seedream and 0.20 for GPT; lower is closer. The jacket colour differs from the first frame by ΔE 3.0 and 0.8. The eye barely sees a difference below 1. I built the series in GPT.",
+  "ru": "Анфас с правильными референсами я прогнал в двух моделях, у каждой свой промпт. У Seedream блеск нейлона спокойнее и ближе к оригиналу. Зато лицо смягчилось, веснушки почти пропали, ткань и фон потемнели. Программа сравнения лиц даёт расстояние до первого кадра 0,27 у Seedream и 0,20 у GPT, меньше значит ближе. Цвет куртки разошёлся с первым кадром на ΔE 3,0 и 0,8. Разницу до 1 глаз почти не видит. Серию я собрал в GPT.",
+  "uk": "Анфас із правильними референсами я прогнав у двох моделях, у кожної свій промпт. У Seedream блиск нейлону спокійніший і ближчий до оригіналу. Зате обличчя пом’якшало, веснянки майже зникли, тканина й тло потемнішали. Програма порівняння облич дає відстань до першого кадру 0,27 у Seedream і 0,20 у GPT, менше означає ближче. Колір куртки розійшовся з першим кадром на ΔE 3,0 і 0,8. Різницю до 1 око майже не бачить. Серію я зібрав у GPT."
+ },
+ "4.d1s": {
+  "en": "face 0.27 · ΔE 3.0",
+  "ru": "лицо 0,27 · ΔE 3,0",
+  "uk": "обличчя 0,27 · ΔE 3,0"
+ },
+ "4.d2s": {
+  "en": "face 0.20 · ΔE 0.8",
+  "ru": "лицо 0,20 · ΔE 0,8",
+  "uk": "обличчя 0,20 · ΔE 0,8"
+ },
+ "a.sd": {
+  "en": "Front view of Iris from Seedream 5.5, portrait crop: softer features, smoother skin",
+  "ru": "Анфас Iris из Seedream 5.5, портретный фрагмент: черты мягче, кожа ровнее",
+  "uk": "Анфас Iris із Seedream 5.5, портретний фрагмент: риси м’якші, шкіра рівніша"
+ },
+ "a.gpt": {
+  "en": "Front view of Iris from GPT Image 2.6, portrait crop: freckles and brow shape as in the first frame",
+  "ru": "Анфас Iris из GPT Image 2.6, портретный фрагмент: веснушки и форма бровей как в первом кадре",
+  "uk": "Анфас Iris із GPT Image 2.6, портретний фрагмент: веснянки й форма брів як у першому кадрі"
+ },
+ "5.h": {
+  "en": "Six angles",
+  "ru": "Шесть ракурсов",
+  "uk": "Шість ракурсів"
+ },
+ "5.a": {
+  "en": "The other five follow one scheme: the Iris tag, the first frame, a brand photo at the right turn. Every prompt says what to take from each image and what to leave there. Five batches of four variants, one frame from each.",
+  "ru": "Остальные пять сделаны по одной схеме: тег Iris, первый кадр, фото бренда в нужном повороте. В каждом промпте сказано, что брать с картинки и что с неё не брать. Пять пачек по четыре варианта, из каждой один кадр.",
+  "uk": "Решту п’ять зроблено за однією схемою: тег Iris, перший кадр, фото бренду в потрібному повороті. У кожному промпті сказано, що брати з картинки і чого з неї не брати. П’ять пачок по чотири варіанти, з кожної один кадр."
+ },
+ "5.01": {
+  "en": "Three-quarter",
+  "ru": "Три четверти",
+  "uk": "Три чверті"
+ },
+ "5.02": {
+  "en": "Front",
+  "ru": "Анфас",
+  "uk": "Анфас"
+ },
+ "5.03": {
+  "en": "Back",
+  "ru": "Спина",
+  "uk": "Спина"
+ },
+ "5.04": {
+  "en": "Full length",
+  "ru": "Полный рост",
+  "uk": "Повний зріст"
+ },
+ "5.05": {
+  "en": "Sleeve",
+  "ru": "Рукав",
+  "uk": "Рукав"
+ },
+ "5.05h": {
+  "en": "Sleeve, hood on",
+  "ru": "Рукав, капюшон",
+  "uk": "Рукав, капюшон"
+ },
+ "5.first": {
+  "en": "first frame",
+  "ru": "первый кадр",
+  "uk": "перший кадр"
+ },
+ "5.cap": {
+  "en": "Click a frame to open it at 2336×3504. ΔE shows how far the jacket colour moved from the first frame.",
+  "ru": "Нажмите на кадр, он откроется в 2336×3504. ΔE показывает, насколько цвет куртки ушёл от первого кадра.",
+  "uk": "Натисніть на кадр, він відкриється у 2336×3504. ΔE показує, наскільки колір куртки відійшов від першого кадру."
+ },
+ "5.p5": {
+  "en": "Prompt 05 · sleeve in profile",
+  "ru": "Промпт 05 · рукав в профиль",
+  "uk": "Промпт 05 · рукав у профіль"
+ },
+ "5.more": {
+  "en": "Prompts for the other angles",
+  "ru": "Промпты остальных ракурсов",
+  "uk": "Промпти решти ракурсів"
+ },
+ "5.p2": {
+  "en": "Prompt 02 · front",
+  "ru": "Промпт 02 · анфас",
+  "uk": "Промпт 02 · анфас"
+ },
+ "5.p3": {
+  "en": "Prompt 03 · back",
+  "ru": "Промпт 03 · спина",
+  "uk": "Промпт 03 · спина"
+ },
+ "5.p4": {
+  "en": "Prompt 04 · full length",
+  "ru": "Промпт 04 · полный рост",
+  "uk": "Промпт 04 · повний зріст"
+ },
+ "5.p5h": {
+  "en": "Prompt 05 · sleeve, hood on",
+  "ru": "Промпт 05 · рукав с капюшоном",
+  "uk": "Промпт 05 · рукав із капюшоном"
+ },
+ "a.01": {
+  "en": "Iris in the camel down jacket, three-quarter front view",
+  "ru": "Iris в бежевом пуховике, три четверти спереди",
+  "uk": "Iris у бежевому пуховику, три чверті спереду"
+ },
+ "a.02": {
+  "en": "Iris in the camel down jacket, front view",
+  "ru": "Iris в бежевом пуховике, анфас",
+  "uk": "Iris у бежевому пуховику, анфас"
+ },
+ "a.03": {
+  "en": "Iris in the camel down jacket from the back, hood down",
+  "ru": "Iris в бежевом пуховике со спины, капюшон опущен",
+  "uk": "Iris у бежевому пуховику зі спини, капюшон опущений"
+ },
+ "a.04": {
+  "en": "Iris full length: open down jacket, striped polo, wide jeans",
+  "ru": "Iris в полный рост: пуховик расстёгнут, полосатое поло, широкие джинсы",
+  "uk": "Iris на повний зріст: пуховик розстебнутий, смугасте поло, широкі джинси"
+ },
+ "a.05": {
+  "en": "Iris in profile with the sleeve pocket, hood removed",
+  "ru": "Профиль Iris и карман на рукаве, капюшон снят",
+  "uk": "Профіль Iris і кишеня на рукаві, капюшон знятий"
+ },
+ "a.05h": {
+  "en": "Iris in profile with the sleeve pocket, hood attached",
+  "ru": "Профиль Iris и карман на рукаве, капюшон пристёгнут",
+  "uk": "Профіль Iris і кишеня на рукаві, капюшон пристебнутий"
+ },
+ "6.h": {
+  "en": "Original and result up close",
+  "ru": "Оригинал и результат крупно",
+  "uk": "Оригінал і результат великим планом"
+ },
+ "6.a": {
+  "en": "On the left a crop of the brand’s photo, on the right the same area in my series.",
+  "ru": "Слева фрагмент фото бренда, справа тот же участок в моей серии.",
+  "uk": "Ліворуч фрагмент фото бренду, праворуч та сама ділянка в моїй серії."
+ },
+ "6.o": {
+  "en": "Original",
+  "ru": "Оригинал",
+  "uk": "Оригінал"
+ },
+ "6.r": {
+  "en": "AI",
+  "ru": "AI",
+  "uk": "ШІ"
+ },
+ "6.pocket": {
+  "en": "<b>Pocket.</b> Double topstitching, flap, snap and badge are in place. The pocket is about 10% wider than the original.",
+  "ru": "<b>Карман.</b> Двойная строчка, клапан, кнопка и нашивка на месте. Карман примерно на 10% шире оригинала.",
+  "uk": "<b>Кишеня.</b> Подвійна строчка, клапан, кнопка й нашивка на місці. Кишеня приблизно на 10% ширша за оригінал."
+ },
+ "6.collar": {
+  "en": "<b>Collar.</b> The two-snap flap, the cord stoppers and the shoulder seam match. The fabric is shinier.",
+  "ru": "<b>Воротник.</b> Планка на двух кнопках, фиксаторы шнура и плечевой шов совпали. Ткань блестит сильнее.",
+  "uk": "<b>Комір.</b> Планка на двох кнопках, фіксатори шнура й плечовий шов збіглися. Тканина блищить сильніше."
+ },
+ "6.back": {
+  "en": "<b>Back.</b> The quilting rows and the hood seams are the same. The creases along the seams are harder.",
+  "ru": "<b>Спина.</b> Ряды стёжки и швы капюшона те же. Складки вдоль швов жёстче.",
+  "uk": "<b>Спина.</b> Ряди стьобання й шви капюшона ті самі. Складки вздовж швів жорсткіші."
+ },
+ "6.placket": {
+  "en": "<b>Placket.</b> The collar wings, the snaps and the polo are repeated. The stitched placket is narrower than the brand’s.",
+  "ru": "<b>Застёжка.</b> Подворот воротника, кнопки и поло повторены. Простроченная планка уже, чем у бренда.",
+  "uk": "<b>Застібка.</b> Відворот коміра, кнопки й поло повторено. Прострочена планка вужча, ніж у бренду."
+ },
+ "6.b": {
+  "en": "Moncler’s own photos show the same jacket at different lightness, from 61 to 76 on the L scale. So against the brand I compared hue and saturation only, with lightness taken out.",
+  "ru": "У самого Moncler одна и та же куртка на разных фото отличается по светлоте: от 61 до 76 по шкале L. Поэтому с брендом я сверял только оттенок, без светлоты.",
+  "uk": "У самого Moncler та сама куртка на різних фото відрізняється за світлотою: від 61 до 76 за шкалою L. Тому з брендом я звіряв лише відтінок, без світлоти."
+ },
+ "6.t1": {
+  "en": "Frame",
+  "ru": "Кадр",
+  "uk": "Кадр"
+ },
+ "6.t2": {
+  "en": "Colour vs frame 01, ΔE",
+  "ru": "Цвет к кадру 01, ΔE",
+  "uk": "Колір до кадру 01, ΔE"
+ },
+ "6.t3": {
+  "en": "Hue vs brand photo, ΔE",
+  "ru": "Оттенок к фото бренда, ΔE",
+  "uk": "Відтінок до фото бренду, ΔE"
+ },
+ "6.t4": {
+  "en": "Face vs frame 01",
+  "ru": "Лицо к кадру 01",
+  "uk": "Обличчя до кадру 01"
+ },
+ "6.noface": {
+  "en": "not detected",
+  "ru": "не распознано",
+  "uk": "не розпізнано"
+ },
+ "6.c": {
+  "en": "Below 0.6 the software treats two faces as one person. As a control I compared Iris with Moncler’s own model and got 0.78. On profiles this measurement is rougher, and from behind the software found no face.",
+  "ru": "До 0,6 программа считает лица одним человеком. Для проверки я сравнил Iris с моделью Moncler, вышло 0,78. На профилях такой замер грубее, а со спины программа лица не нашла.",
+  "uk": "До 0,6 програма вважає обличчя однією людиною. Для перевірки я порівняв Iris із моделлю Moncler, вийшло 0,78. На профілях такий замір грубіший, а зі спини програма обличчя не знайшла."
+ },
+ "6.d": {
+  "en": "Where the original is better. My nylon is glossier, and the highlights near the seams look like plastic film in places. The engraving on the collar snaps is unreadable. In the first frame the badge is seen edge-on, and up close its letters can’t be made out. The profile is not strictly side-on: the lashes of the far eye are visible.",
+  "ru": "Где оригинал лучше. Нейлон у меня глянцевее, и блики у швов местами похожи на плёнку. Гравировка на кнопках воротника не читается. В первом кадре нашивка повёрнута ребром, вблизи буквы на ней не разобрать. Профиль не строго боковой, видны ресницы второго глаза.",
+  "uk": "Де оригінал кращий. Нейлон у мене глянцевіший, і відблиски біля швів місцями схожі на плівку. Гравіювання на кнопках коміра не читається. У першому кадрі нашивка повернута ребром, зблизька літер на ній не розібрати. Профіль не строго боковий, видно вії другого ока."
+ },
+ "7.h": {
+  "en": "Why 15 frames went in the bin",
+  "ru": "Почему 15 кадров ушли в корзину",
+  "uk": "Чому 15 кадрів пішли в кошик"
+ },
+ "7.a": {
+  "en": "Five frames survived from the five batches, and I deleted fifteen. As previews, almost all of them look good.",
+  "ru": "Из пяти пачек остались пять кадров, пятнадцать я удалил. На превью почти все они хороши.",
+  "uk": "З п’яти пачок залишилося п’ять кадрів, п’ятнадцять я видалив. На прев’ю майже всі вони гарні."
+ },
+ "7.1": {
+  "en": "Random letters instead of MONCLER. Three backs out of four are spoiled this way",
+  "ru": "Вместо MONCLER набор букв. Так испорчены три спины из четырёх",
+  "uk": "Замість MONCLER набір літер. Так зіпсовано три спини з чотирьох"
+ },
+ "7.2": {
+  "en": "No brand name on the badge",
+  "ru": "На нашивке нет названия бренда",
+  "uk": "На нашивці немає назви бренду"
+ },
+ "7.3": {
+  "en": "Two zip pulls on one pocket",
+  "ru": "Два бегунка на одном кармане",
+  "uk": "Два бігунки на одній кишені"
+ },
+ "7.4": {
+  "en": "The stitched placket along the zip is gone",
+  "ru": "Пропала простроченная планка вдоль молнии",
+  "uk": "Зникла прострочена планка вздовж блискавки"
+ },
+ "7.5": {
+  "en": "The snaps look rusty",
+  "ru": "Кнопки как будто проржавели",
+  "uk": "Кнопки ніби проіржавіли"
+ },
+ "7.6": {
+  "en": "The side snap of the collar is missing",
+  "ru": "Нет боковой кнопки воротника",
+  "uk": "Немає бічної кнопки коміра"
+ },
+ "7.b": {
+  "en": "You only see this at full size, and every single frame has to be opened. In the estimate this is the longest line.",
+  "ru": "Такое видно только в полном размере, и открывать приходится каждый кадр. В смете это самая длинная строка.",
+  "uk": "Таке видно лише в повному розмірі, і відкривати доводиться кожен кадр. У кошторисі це найдовший рядок."
+ },
+ "8.h": {
+  "en": "Three colours from one photo",
+  "ru": "Три цвета из одной фотографии",
+  "uk": "Три кольори з однієї фотографії"
+ },
+ "8.a": {
+  "en": "Recolouring the jacket with a new generation would change the pose, the folds and the face along with the colour. I did it in code. The script finds the jacket in the frame, separates the fabric colour from light and highlights, and puts in another one. I compared the files pixel by pixel: nothing changed outside the jacket.",
+  "ru": "Если перекрашивать куртку новой генерацией, вместе с цветом сменятся поза, складки и лицо. Я сделал это кодом. Скрипт находит куртку в кадре, отделяет цвет ткани от света и бликов и подставляет другой. Файлы я сравнил попиксельно: за границей куртки не изменилось ничего.",
+  "uk": "Якщо перефарбовувати куртку новою генерацією, разом із кольором зміняться поза, складки й обличчя. Я зробив це кодом. Скрипт знаходить куртку в кадрі, відокремлює колір тканини від світла й відблисків і підставляє інший. Файли я порівняв попіксельно: за межею куртки не змінилося нічого."
+ },
+ "8.legend": {
+  "en": "Jacket colour",
+  "ru": "Цвет куртки",
+  "uk": "Колір куртки"
+ },
+ "8.camel": {
+  "en": "Camel",
+  "ru": "Бежевый",
+  "uk": "Бежевий"
+ },
+ "8.burgundy": {
+  "en": "Burgundy",
+  "ru": "Бордовый",
+  "uk": "Бордовий"
+ },
+ "8.black": {
+  "en": "Black",
+  "ru": "Чёрный",
+  "uk": "Чорний"
+ },
+ "8.cap": {
+  "en": "Switch the colour: the composition stays the same. Camel is the generation, burgundy and black were made in code.",
+  "ru": "Переключите цвет: композиция одна и та же. Бежевый это генерация, бордовый и чёрный сделаны кодом.",
+  "uk": "Перемкніть колір: композиція та сама. Бежевий це генерація, бордовий і чорний зроблено кодом."
+ },
+ "8.b": {
+  "en": "One frame takes about eight seconds and zero credits. Five angles with the closed jacket are recoloured, four of them are shown above. I left the full-length shot alone: with the jacket open the lining is visible and needs its own mask.",
+  "ru": "Кадр занимает около восьми секунд и ноль кредитов. Перекрашены пять ракурсов с закрытой курткой, четыре из них выше. Полный рост с расстёгнутой курткой я не трогал: там видна изнанка, для неё нужна отдельная маска.",
+  "uk": "Кадр забирає близько восьми секунд і нуль кредитів. Перефарбовано п’ять ракурсів із закритою курткою, чотири з них вище. Повний зріст із розстебнутою курткою я не чіпав: там видно виворіт, для нього потрібна окрема маска."
+ },
+ "8.c": {
+  "en": "The burgundy and the black are demo colours and have nothing to do with Moncler’s palette. For a catalogue the colour is taken from a photo of the sample and checked for every colourway.",
+  "ru": "Бордовый и чёрный здесь демонстрационные, к палитре Moncler они не относятся. Для каталога цвет берут с фото образца и сверяют на каждой расцветке.",
+  "uk": "Бордовий і чорний тут демонстраційні, до палітри Moncler вони не належать. Для каталогу колір беруть із фото зразка й звіряють на кожному забарвленні."
+ },
+ "9.h": {
+  "en": "Why UAH 17,000 is not enough",
+  "ru": "Почему 17 000 грн не хватит",
+  "uk": "Чому 17 000 грн не вистачить"
+ },
+ "9.a": {
+  "en": "My Higgsfield plan gives 6,000 credits for $250. At the National Bank of Ukraine rate of 25 December one credit costs UAH 1.87. The whole test came to this:",
+  "ru": "Мой тариф в Higgsfield даёт 6 000 кредитов за $250. По курсу НБУ на 25 декабря один кредит стоит 1,87 грн. Весь тест обошёлся так:",
+  "uk": "Мій тариф у Higgsfield дає 6 000 кредитів за $250. За курсом НБУ на 25 грудня один кредит коштує 1,87 грн. Увесь тест обійшовся так:"
+ },
+ "t.model": {
+  "en": "Model",
+  "ru": "Модель",
+  "uk": "Модель"
+ },
+ "t.frames": {
+  "en": "Images",
+  "ru": "Кадров",
+  "uk": "Кадрів"
+ },
+ "t.credits": {
+  "en": "Credits",
+  "ru": "Кредиты",
+  "uk": "Кредити"
+ },
+ "t.uah": {
+  "en": "UAH",
+  "ru": "Грн",
+  "uk": "Грн"
+ },
+ "t.total": {
+  "en": "Total",
+  "ru": "Итого",
+  "uk": "Разом"
+ },
+ "9.b": {
+  "en": "Each accepted frame cost UAH 114, failed tests included. The catalogue budget leaves UAH 43.6 per photo, and that has to cover generation, selection and fixes.",
+  "ru": "На один принятый кадр пришлось 114 грн вместе с неудачными пробами. В бюджете каталога на фото остаётся 43,6 грн, и туда должны поместиться генерации, отбор и правки.",
+  "uk": "На один прийнятий кадр припало 114 грн разом із невдалими пробами. У бюджеті каталогу на фото лишається 43,6 грн, і туди мають вміститися генерації, відбір і правки."
+ },
+ "9.c": {
+  "en": "Generating each of the 390 photos separately is expensive: the credits alone are twice the budget. It is cheaper to repeat the colour trick, shooting the angles once per outfit and making the colourways in code. There are 33 outfits; at six angles each that is 198 base frames, and the other 192 are recoloured. That is the minimum, and only if the client’s table puts the colourways of one style in one outfit.",
+  "ru": "Делать каждое из 390 фото отдельной генерацией дорого: одни кредиты вдвое больше бюджета. Дешевле повторить приём с цветом, то есть снять ракурсы один раз на образ, а расцветки сделать кодом. Образов 33, по шесть ракурсов это 198 базовых кадров, остальные 192 перекрашиваются. Это минимум, и он возможен, только если таблица заказчика ставит расцветки одной модели в один образ.",
+  "uk": "Робити кожне з 390 фото окремою генерацією дорого: самі кредити вдвічі більші за бюджет. Дешевше повторити прийом із кольором, тобто зняти ракурси один раз на образ, а забарвлення зробити кодом. Образів 33, по шість ракурсів це 198 базових кадрів, решта 192 перефарбовуються. Це мінімум, і він можливий, лише якщо таблиця замовника ставить забарвлення однієї моделі в один образ."
+ },
+ "t.scn": {
+  "en": "What gets generated",
+  "ru": "Что генерируем",
+  "uk": "Що генеруємо"
+ },
+ "9.r1": {
+  "en": "All 390, Max 4K",
+  "ru": "Все 390, Max 4K",
+  "uk": "Усі 390, Max 4K"
+ },
+ "9.r2": {
+  "en": "198 base frames, Max 4K",
+  "ru": "198 базовых, Max 4K",
+  "uk": "198 базових, Max 4K"
+ },
+ "9.r3": {
+  "en": "198 base frames, High 4K",
+  "ru": "198 базовых, High 4K",
+  "uk": "198 базових, High 4K"
+ },
+ "9.r4": {
+  "en": "198 base frames, High 2K, the chosen ones upscaled to 4K",
+  "ru": "198 базовых, High 2K, выбранные с апскейлом до 4K",
+  "uk": "198 базових, High 2K, обрані з апскейлом до 4K"
+ },
+ "9.d": {
+  "en": "Every scenario assumes four variants per frame and one usable image in each four. The test went the same way, not counting the run without the reference. I did not test High quality on this jacket. An upscaler invents small letters: in <a href=\"gpt-image-vs-seedream.html\">the previous case</a> it turned the waistband logo into foreign lettering.",
+  "ru": "Везде по четыре варианта на кадр, и из каждой четвёрки один годный. В тесте вышло так же, не считая пробы без референса. Качество High на этой куртке я не проверял. Апскейл додумывает мелкие буквы: в <a href=\"gpt-image-vs-seedream.html\">прошлом кейсе</a> логотип на поясе после него превратился в чужую надпись.",
+  "uk": "Скрізь по чотири варіанти на кадр, і з кожної четвірки один придатний. У тесті вийшло так само, якщо не рахувати пробу без референсу. Якість High на цій куртці я не перевіряв. Апскейл домислює дрібні літери: у <a href=\"gpt-image-vs-seedream.html\">попередньому кейсі</a> логотип на поясі після нього перетворився на чужий напис."
+ },
+ "9.e": {
+  "en": "A note on 4K. For GPT Image 2.6 at a 2:3 ratio it means 2336×3504, or 8.2 megapixels, almost the same as a 3840×2160 screen. If the client needs 4096 pixels on the long side, add an upscale of all 390 images: 780 credits, UAH 1,461.",
+  "ru": "Отдельно про 4K. У GPT Image 2.6 в пропорции 2:3 это 2336×3504, или 8,2 мегапикселя, почти столько же в экране 3840×2160. Если нужны 4096 пикселей по длинной стороне, добавляется апскейл всех 390 кадров: 780 кредитов, 1 461 грн.",
+  "uk": "Окремо про 4K. У GPT Image 2.6 у пропорції 2:3 це 2336×3504, або 8,2 мегапікселя, майже стільки ж в екрані 3840×2160. Якщо потрібні 4096 пікселів за довгою стороною, додається апскейл усіх 390 кадрів: 780 кредитів, 1 461 грн."
+ },
+ "9.f": {
+  "en": "Credits are the smaller part. The hours below are my estimate from this test and the previous case, not a stopwatch reading.",
+  "ru": "Кредиты это меньшая часть. Часы ниже я оценил по этому тесту и прошлому кейсу, секундомером не замерял.",
+  "uk": "Кредити це менша частина. Години нижче я оцінив за цим тестом і попереднім кейсом, секундоміром не заміряв."
+ },
+ "t.work": {
+  "en": "Work",
+  "ru": "Работа",
+  "uk": "Робота"
+ },
+ "t.calc": {
+  "en": "Basis",
+  "ru": "Расчёт",
+  "uk": "Розрахунок"
+ },
+ "t.hours": {
+  "en": "Hours",
+  "ru": "Часы",
+  "uk": "Години"
+ },
+ "9.w1": {
+  "en": "Preparing references",
+  "ru": "Подготовка референсов",
+  "uk": "Підготовка референсів"
+ },
+ "9.w1c": {
+  "en": "20 styles, 30 minutes each",
+  "ru": "20 моделей по 30 минут",
+  "uk": "20 моделей по 30 хвилин"
+ },
+ "9.w2": {
+  "en": "Running and checking frames",
+  "ru": "Запуск и проверка кадров",
+  "uk": "Запуск і перевірка кадрів"
+ },
+ "9.w2c": {
+  "en": "198 batches, 12 minutes each",
+  "ru": "198 пачек по 12 минут",
+  "uk": "198 пачок по 12 хвилин"
+ },
+ "9.w3": {
+  "en": "Fixing badges, snaps, colour",
+  "ru": "Правки нашивок, кнопок, цвета",
+  "uk": "Правки нашивок, кнопок, кольору"
+ },
+ "9.w3c": {
+  "en": "every third frame, 66 at 10 minutes",
+  "ru": "каждый третий кадр, 66 по 10 минут",
+  "uk": "кожен третій кадр, 66 по 10 хвилин"
+ },
+ "9.w4": {
+  "en": "Checking recoloured frames",
+  "ru": "Проверка перекрашенных",
+  "uk": "Перевірка перефарбованих"
+ },
+ "9.w4c": {
+  "en": "192 frames, 3 minutes each",
+  "ru": "192 кадра по 3 минуты",
+  "uk": "192 кадри по 3 хвилини"
+ },
+ "9.g": {
+  "en": "Client revisions, taxes and marketplace fees are not included. With High 4K, UAH 12,179 is left after credits, which is UAH 173 an hour, less than four dollars. With Max, the setting used for the frames in this article, the budget runs out before the first hour of work. At $10 an hour the labour alone comes to about UAH 31,600.",
+  "ru": "Правок заказчика, налогов и комиссии биржи здесь нет. В варианте High 4K после кредитов остаётся 12 179 грн, это 173 грн в час, меньше четырёх долларов. В Max, на котором сделаны кадры этой статьи, бюджет кончается до первого часа работы. При ставке $10 в час одна работа стоит около 31 600 грн.",
+  "uk": "Правок замовника, податків і комісії біржі тут немає. У варіанті High 4K після кредитів лишається 12 179 грн, це 173 грн на годину, менше чотирьох доларів. У Max, на якому зроблено кадри цієї статті, бюджет закінчується до першої години роботи. За ставки $10 на годину сама робота коштує близько 31 600 грн."
+ },
+ "10.h": {
+  "en": "How I would build this catalogue",
+  "ru": "Как я собирал бы такой каталог",
+  "uk": "Як я збирав би такий каталог"
+ },
+ "10.1": {
+  "en": "One jacket in full: six angles, all of its colourways, a checklist of details. The client suggested a paid test, and that is the right start.",
+  "ru": "Одна куртка целиком: шесть ракурсов, все её расцветки, список деталей на проверку. Заказчик сам предлагал платный тест, и это правильное начало.",
+  "uk": "Одна куртка повністю: шість ракурсів, усі її забарвлення, список деталей на перевірку. Замовник сам пропонував платний тест, і це правильний початок."
+ },
+ "10.2": {
+  "en": "The test shows what accuracy is achievable and how many hours it took. The rest of the catalogue is priced from those hours.",
+  "ru": "По тесту видно, какая точность достижима и сколько часов ушло. Из этих часов считается остальной каталог.",
+  "uk": "За тестом видно, яка точність досяжна і скільки годин пішло. З цих годин рахується решта каталогу."
+ },
+ "10.3": {
+  "en": "If there is less money, I cut angles or outfits. The full-size check stays.",
+  "ru": "Если денег меньше, убираю ракурсы или образы. Проверку в полном размере оставляю.",
+  "uk": "Якщо грошей менше, прибираю ракурси або образи. Перевірку в повному розмірі залишаю."
+ },
+ "cta.h": {
+  "en": "Need a set like this for your product?",
+  "ru": "Нужен такой набор для вашей вещи?",
+  "uk": "Потрібен такий набір для вашої речі?"
+ },
+ "cta.p": {
+  "en": "Send photos of one item from several sides. I’ll tell you what can be matched exactly, what can’t, and what a test would cost.",
+  "ru": "Пришлите фото одной вещи с нескольких сторон. Я отвечу, что удастся повторить точно, что нет, и назову цену теста.",
+  "uk": "Надішліть фото однієї речі з кількох боків. Я відповім, що вдасться повторити точно, що ні, і назву ціну тесту."
+ },
+ "c.mail": {
+  "en": "Email",
+  "ru": "Почта",
+  "uk": "Пошта"
+ },
+ "c.port": {
+  "en": "Portfolio",
+  "ru": "Портфолио",
+  "uk": "Портфоліо"
+ },
+ "c.upw": {
+  "en": "Upwork profile",
+  "ru": "Профиль на Upwork",
+  "uk": "Профіль на Upwork"
+ },
+ "byline": {
+  "en": "Yura Sachenko · AI visuals for fashion and e-commerce · Product photo and “original” crops: Moncler. All other images are generated; the brand took no part in the work.",
+  "ru": "Юра Саченко · AI-визуал для fashion и e-commerce · Фото товара и фрагменты «оригинал»: Moncler. Остальные изображения сгенерированы, бренд в работе не участвовал.",
+  "uk": "Юра Саченко · ШІ-візуал для fashion і e-commerce · Фото товару й фрагменти «оригінал»: Moncler. Решту зображень згенеровано, бренд у роботі участі не брав."
+ },
+ "copy": {
+  "en": "Copy",
+  "ru": "Копировать",
+  "uk": "Копіювати"
+ },
+ "copy.aria": {
+  "en": "Copy prompt",
+  "ru": "Копировать промпт",
+  "uk": "Копіювати промпт"
+ },
+ "copy.mail": {
+  "en": "Copy the email address",
+  "ru": "Скопировать адрес почты",
+  "uk": "Скопіювати адресу пошти"
+ },
+ "copy.done": {
+  "en": "Copied",
+  "ru": "Скопировано",
+  "uk": "Скопійовано"
+ },
+ "copy.fail": {
+  "en": "Selected, press Ctrl+C",
+  "ru": "Выделено, нажмите Ctrl+C",
+  "uk": "Виділено, натисніть Ctrl+C"
+ },
+ "meta.title": {
+  "en": "Down jacket on an AI model: 6 angles, 3 colours, the bill for 390 photos",
+  "ru": "Пуховик на AI-модели: 6 ракурсов, 3 цвета, смета на 390 фото",
+  "uk": "Пуховик на ШІ-моделі: 6 ракурсів, 3 кольори, кошторис на 390 фото"
+ },
+ "meta.desc": {
+  "en": "Case study: a down jacket on one AI model in six angles and three colours. Source photos, prompts, a comparison with the original and the cost of a 390-photo catalogue.",
+  "ru": "Кейс: пуховик на одной AI-модели в шести ракурсах и трёх цветах. Исходники, промпты, сравнение с оригиналом и расчёт каталога на 390 фото.",
+  "uk": "Кейс: пуховик на одній ШІ-моделі в шести ракурсах і трьох кольорах. Вихідні фото, промпти, порівняння з оригіналом і розрахунок каталогу на 390 фото."
+ }
+}

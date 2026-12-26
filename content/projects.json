@@ -1,5 +1,66 @@
 [
   {
+    "id": "ai-jacket-catalogue",
+    "title": "Down Jacket on an AI Model / 6 Angles, 3 Colours",
+    "eyebrow": "AI CLOTHING CATALOGUE · TEST",
+    "category": "visual",
+    "tone": "lime",
+    "glyph": "6 × 3",
+    "year": "2026",
+    "featured": false,
+    "stage": "Independent demo · case study",
+    "role": "AI image production, frame selection, code-based recolouring, cost estimate",
+    "summary": "One down jacket on one AI model in six angles, with burgundy and black versions made in code from the same photos. Includes the source photos, the prompts, the rejects and the cost of a 390-photo catalogue.",
+    "challenge": "A client on a freelance marketplace needed 390 catalogue photos: 65 jacket colourways, six angles each, true to the real garment down to topstitching and hardware, with the same virtual model across the angles.",
+    "approach": [
+      "Approved one three-quarter frame first and used it as a reference for every other angle.",
+      "Ran the front view in GPT Image 2.6 and Seedream 5.5 and compared the face and the jacket colour by measurement.",
+      "Opened every variant at full size and rejected 15 of 20 for broken badge lettering, extra zip pulls and missing snaps.",
+      "Made two more colours in Python: the pose, the folds and the face stay the same, and nothing outside the jacket changes.",
+      "Priced the full catalogue in credits and hours from the test."
+    ],
+    "outcome": "Six accepted frames out of 40 generated, all 2:3 at 2336×3504. Jacket colour stays within ΔE 0.4–2.6 of the first frame. The test cost UAH 685 in credits, and the estimate shows that 390 such photos don’t fit a UAH 17,000 budget.",
+    "stack": [
+      "Higgsfield",
+      "GPT Image 2.6",
+      "Seedream 5.5",
+      "ChatGPT",
+      "Claude",
+      "Python"
+    ],
+    "privacy": "Independent AI test based on Moncler Maire reference photos: Moncler did not commission this work. The product photo and the crops marked “original” belong to the brand.",
+    "links": [
+      {
+        "label": "Read the full case",
+        "url": "ai-jacket-catalogue.html",
+        "kind": "case"
+      }
+    ],
+    "repos": [],
+    "images": [
+      "assets/ai-jacket/three-quarter.webp",
+      "assets/ai-jacket/front.webp",
+      "assets/ai-jacket/back.webp",
+      "assets/ai-jacket/full.webp",
+      "assets/ai-jacket/sleeve.webp",
+      "assets/ai-jacket/sleeve-hood.webp"
+    ],
+    "gallery": [
+      "Three-quarter view, the reference for the series",
+      "Front",
+      "Back",
+      "Full length, jacket open",
+      "Sleeve pocket, hood removed",
+      "Sleeve pocket, hood attached"
+    ],
+    "cover": {
+      "src": "assets/covers/ai-jacket-catalogue-1200.webp",
+      "srcset": "assets/covers/ai-jacket-catalogue-640.webp 640w, assets/covers/ai-jacket-catalogue-1200.webp 1200w",
+      "width": 1200,
+      "height": 750
+    }
+  },
+  {
     "id": "ai-product-photo-test",
     "title": "GPT Image 2.6 vs Seedream 5.5 / Product Photos",
     "eyebrow": "AI PRODUCT PHOTO · TEST",
