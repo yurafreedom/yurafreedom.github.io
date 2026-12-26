@@ -159,7 +159,7 @@
           "Document extraction for a US property management company: invoices and inspection reports in PDF, scans and handwriting become validated fields with a review screen.",
           "A confidential Python SaaS: unattended background jobs, extraction through several AI providers with retries, scheduled exports and per-task cost tracking.",
           "Magento 1.9 recovery, a Telegram → SendPulse pipeline, Google Business Profile OAuth and a Xamarin field app brought back to an iOS build.",
-          "A Weblium → Google Sheets lead receiver on Apps Script that replaced a $240-a-month Make scenario."
+          "A Weblium → Google Sheets lead receiver on Apps Script that replaced a $240-a-year Make scenario."
         ],
         "stack": [
           "Claude Code",
@@ -302,7 +302,7 @@
           "Извлечение данных из документов для управляющей компании недвижимостью в США: счета и отчёты инспекций в PDF, сканах и от руки превращаются в проверенные поля с экраном проверки.",
           "Конфиденциальный Python SaaS: фоновые задачи без участия человека, извлечение через несколько AI-провайдеров с повторами, плановые выгрузки и учёт стоимости каждой задачи.",
           "Восстановление Magento 1.9, конвейер Telegram → SendPulse, OAuth для Google Business Profile и полевое приложение на Xamarin, возвращённое к сборке под iOS.",
-          "Приёмник заявок Weblium → Google Sheets на Apps Script вместо сценария Make за $240 в месяц."
+          "Приёмник заявок Weblium → Google Sheets на Apps Script вместо сценария Make за $240 в год."
         ],
         "stack": [
           "Claude Code",
@@ -445,7 +445,7 @@
           "Вилучення даних із документів для керуючої компанії нерухомістю в США: рахунки та звіти інспекцій у PDF, сканах і від руки перетворюються на перевірені поля з екраном перевірки.",
           "Конфіденційний Python SaaS: фонові задачі без участі людини, вилучення через кількох ШІ-провайдерів із повторами, планові вивантаження й облік вартості кожної задачі.",
           "Відновлення Magento 1.9, конвеєр Telegram → SendPulse, OAuth для Google Business Profile і польовий застосунок на Xamarin, повернутий до збирання під iOS.",
-          "Приймач заявок Weblium → Google Sheets на Apps Script замість сценарію Make за $240 на місяць."
+          "Приймач заявок Weblium → Google Sheets на Apps Script замість сценарію Make за $240 на рік."
         ],
         "stack": [
           "Claude Code",
