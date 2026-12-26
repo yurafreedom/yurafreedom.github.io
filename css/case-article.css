@@ -32,6 +32,8 @@
 .gv .note b{color:var(--fg);font-weight:600}
 .gv figure{margin:28px 0 32px}
 .gv figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted)}
+/* .gv .col sets margin:0 auto and used to cancel the caption's top gap: captions in the reading column sit 24 px below the frames. */
+.gv figcaption.col{margin-top:24px}
 .gv .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gv .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .gv .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -89,7 +91,6 @@
 .gv .shot a{display:block}
 .gv .shot a img{transition:opacity .2s ease}
 .gv .shot a:hover img{opacity:.88}
-.gv .cap-gap{margin-top:14px}
 .gv .cap-t{display:block!important;font:14px/1.45 var(--f-body)!important;letter-spacing:0!important}
 .gv .duos{display:grid;grid-template-columns:1fr 1fr;gap:24px 20px}
 .gv .duo{min-width:0}
