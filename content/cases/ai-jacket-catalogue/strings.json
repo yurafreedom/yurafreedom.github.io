@@ -165,9 +165,9 @@
   "uk": "Що буде, якщо його забути"
  },
  "4.a": {
-  "en": "I first ran the back view without the approved frame among the references. The jacket came out right, even the letters on the badge are readable. But the jeans were narrower, the ponytail shorter, and the fabric drifted towards yellow. On its own the image is fine. Next to the first one it is clearly a different shoot, and eight generations in two models went unused.",
-  "ru": "Спину я сначала запустил без утверждённого кадра в референсах. Куртка собралась верно, даже буквы на нашивке читаются. Но джинсы вышли уже, хвост короче, ткань ушла в жёлтый. По отдельности к такому кадру вопросов нет. Рядом с первым видно, что съёмка другая, и восемь генераций в двух моделях не пригодились.",
-  "uk": "Спину я спершу запустив без затвердженого кадру в референсах. Куртка зібралася правильно, навіть літери на нашивці читаються. Але джинси вийшли вужчими, хвіст коротшим, тканина пішла в жовтий. Окремо до такого кадру питань немає. Поруч із першим видно, що зйомка інша, і вісім генерацій у двох моделях не знадобилися."
+  "en": "I first ran the back view without the approved frame among the references. The jacket came out right. But the jeans were narrower, the ponytail shorter, and the fabric drifted towards yellow. On its own the image is fine. Next to the first one it is clearly a different shoot, and eight generations in two models went unused.",
+  "ru": "Спину я сначала запустил без утверждённого кадра в референсах. Куртка собралась верно. Но джинсы вышли уже, хвост короче, ткань ушла в жёлтый. По отдельности к такому кадру вопросов нет. Рядом с первым видно, что съёмка другая, и восемь генераций в двух моделях не пригодились.",
+  "uk": "Спину я спершу запустив без затвердженого кадру в референсах. Куртка зібралася правильно. Але джинси вийшли вужчими, хвіст коротшим, тканина пішла в жовтий. Окремо до такого кадру питань немає. Поруч із першим видно, що зйомка інша, і вісім генерацій у двох моделях не знадобилися."
  },
  "4.c1": {
   "en": "Without the first frame",
@@ -270,9 +270,9 @@
   "uk": "перший кадр"
  },
  "5.cap": {
-  "en": "Click a frame to open it at 2336×3504. ΔE shows how far the jacket colour moved from the first frame.",
-  "ru": "Нажмите на кадр, он откроется в 2336×3504. ΔE показывает, насколько цвет куртки ушёл от первого кадра.",
-  "uk": "Натисніть на кадр, він відкриється у 2336×3504. ΔE показує, наскільки колір куртки відійшов від першого кадру."
+  "en": "Click a frame to open it at 2336×3504. ΔE shows how far the jacket colour moved from the first frame. The brand badge is blurred here; the next section shows it up close.",
+  "ru": "Нажмите на кадр, он откроется в 2336×3504. ΔE показывает, насколько цвет куртки ушёл от первого кадра. Нашивка бренда здесь размыта, крупно она показана в следующем разделе.",
+  "uk": "Натисніть на кадр, він відкриється у 2336×3504. ΔE показує, наскільки колір куртки відійшов від першого кадру. Нашивку бренду тут розмито, великим планом її показано в наступному розділі."
  },
  "5.p5": {
   "en": "Prompt 05 · sleeve in profile",
