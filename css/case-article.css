@@ -118,3 +118,10 @@
 /* On phones the comparisons stay side by side and the cost tables fit the screen without a swipe. */
 @media (max-width:760px){.gv .two-up{grid-template-columns:1fr 1fr;gap:8px}.gv .two-up .cap{padding:8px 9px;gap:3px 8px}.gv .two-up .cap-t{font-size:13px!important}
   .gv .tbl-fit table{min-width:0;font-size:14px}.gv .tbl-fit :is(th,td){padding:10px 8px;overflow-wrap:break-word}.gv .tbl-fit th{letter-spacing:.02em}.gv .tbl-fit td.num{white-space:nowrap}}
+/* Reference garment as a text card linking to the brand's own page: no brand photo is hosted here. */
+.gv a.ref-link{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:28px 24px;background:radial-gradient(90% 60% at 100% 0%,rgba(199,154,104,.22),transparent 70%),var(--surface);color:var(--fg);text-decoration:none;transition:border-color .2s ease}
+.gv .ref-link b{font:600 25px/1.18 var(--f-head);letter-spacing:-.01em}
+.gv .ref-link span{font:13.5px/1.4 var(--f-mono);color:var(--muted)}
+.gv .ref-link em{margin-top:12px;font:500 14px/1.45 var(--f-mono);font-style:normal;color:var(--acid)}
+.gv a.ref-link:hover{border-color:var(--acid)}
+@media (max-width:760px){.gv a.ref-link{padding:18px 14px}.gv .ref-link b{font-size:20px}.gv .ref-link em{font-size:13px}}

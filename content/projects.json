@@ -10,7 +10,7 @@
     "featured": false,
     "stage": "Independent demo · case study",
     "role": "AI image production, frame selection, code-based recolouring, cost estimate",
-    "summary": "One down jacket on one AI model in six angles, with burgundy and black versions made in code from the same photos. Includes the source photos, the prompts, the rejects and the cost of a 390-photo catalogue.",
+    "summary": "One down jacket on one AI model in six angles, with burgundy and black versions made in code from the same photos. Includes the prompts, the rejects, a close-up comparison with the original and the cost of a 390-photo catalogue.",
     "challenge": "A client on a freelance marketplace needed 390 catalogue photos: 65 jacket colourways, six angles each, true to the real garment down to topstitching and hardware, with the same virtual model across the angles.",
     "approach": [
       "Approved one three-quarter frame first and used it as a reference for every other angle.",
@@ -28,7 +28,7 @@
       "Claude",
       "Python"
     ],
-    "privacy": "Independent AI test based on Moncler Maire reference photos: Moncler did not commission this work. The product photo and the crops marked “original” belong to the brand.",
+    "privacy": "Independent AI test based on Moncler Maire reference photos: Moncler did not commission this work. The crops marked “original” belong to the brand.",
     "links": [
       {
         "label": "Read the full case",

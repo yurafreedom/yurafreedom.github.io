@@ -35,9 +35,9 @@
   "uk": "Колір"
  },
  "note": {
-  "en": "<b>An independent AI test based on Moncler Maire reference photos.</b> Moncler did not commission this work and took no part in it. The product photo and the crops marked “original” were shot by the brand; the rights to them and to the trademark belong to Moncler. Iris does not exist: she is my AI character.",
-  "ru": "<b>Самостоятельный AI-тест по референсам Moncler Maire.</b> Moncler эту работу не заказывал и в ней не участвовал. Фото товара и фрагменты с пометкой «оригинал» сняты брендом, права на них и на товарный знак принадлежат Moncler. Iris не существует, это мой AI-персонаж.",
-  "uk": "<b>Самостійний ШІ-тест за референсами Moncler Maire.</b> Moncler цю роботу не замовляв і участі в ній не брав. Фото товару й фрагменти з позначкою «оригінал» зняті брендом, права на них і на торговельну марку належать Moncler. Iris не існує, це мій ШІ-персонаж."
+  "en": "<b>An independent AI test based on Moncler Maire reference photos.</b> Moncler did not commission this work and took no part in it. The crops marked “original” are taken from the brand’s photos for comparison; the rights to them and to the trademark belong to Moncler. Iris does not exist: she is my AI character.",
+  "ru": "<b>Самостоятельный AI-тест по референсам Moncler Maire.</b> Moncler эту работу не заказывал и в ней не участвовал. Фрагменты с пометкой «оригинал» взяты для сравнения из фото бренда, права на них и на товарный знак принадлежат Moncler. Iris не существует, это мой AI-персонаж.",
+  "uk": "<b>Самостійний ШІ-тест за референсами Moncler Maire.</b> Moncler цю роботу не замовляв і участі в ній не брав. Фрагменти з позначкою «оригінал» взято для порівняння з фото бренду, права на них і на торговельну марку належать Moncler. Iris не існує, це мій ШІ-персонаж."
  },
  "1.h": {
   "en": "What the client asked for",
@@ -114,10 +114,15 @@
   "ru": "Moncler Maire",
   "uk": "Moncler Maire"
  },
+ "2.c1c": {
+  "en": "Camel Beige",
+  "ru": "Camel Beige",
+  "uk": "Camel Beige"
+ },
  "2.c1s": {
-  "en": "original, brand photo",
-  "ru": "оригинал, фото бренда",
-  "uk": "оригінал, фото бренду"
+  "en": "see it on moncler.com ↗",
+  "ru": "смотреть на moncler.com ↗",
+  "uk": "дивитися на moncler.com ↗"
  },
  "2.c2": {
   "en": "Iris",
@@ -128,11 +133,6 @@
   "en": "my AI character",
   "ru": "мой AI-персонаж",
   "uk": "мій ШІ-персонаж"
- },
- "a.product": {
-  "en": "Front product photo of the camel Moncler Maire down jacket",
-  "ru": "Предметное фото бежевого пуховика Moncler Maire спереди",
-  "uk": "Предметне фото бежевого пуховика Moncler Maire спереду"
  },
  "a.iris": {
   "en": "Portrait of Iris: dark hair in a low ponytail, grey-blue eyes, a mole on her cheek",
@@ -695,9 +695,9 @@
   "uk": "Профіль на Upwork"
  },
  "byline": {
-  "en": "Yura Sachenko · AI visuals for fashion and e-commerce · Product photo and “original” crops: Moncler. All other images are generated; the brand took no part in the work.",
-  "ru": "Юра Саченко · AI-визуал для fashion и e-commerce · Фото товара и фрагменты «оригинал»: Moncler. Остальные изображения сгенерированы, бренд в работе не участвовал.",
-  "uk": "Юра Саченко · ШІ-візуал для fashion і e-commerce · Фото товару й фрагменти «оригінал»: Moncler. Решту зображень згенеровано, бренд у роботі участі не брав."
+  "en": "Yura Sachenko · AI visuals for fashion and e-commerce · “Original” crops: Moncler. All other images are generated; the brand took no part in the work.",
+  "ru": "Юра Саченко · AI-визуал для fashion и e-commerce · Фрагменты «оригинал»: Moncler. Остальные изображения сгенерированы, бренд в работе не участвовал.",
+  "uk": "Юра Саченко · ШІ-візуал для fashion і e-commerce · Фрагменти «оригінал»: Moncler. Решту зображень згенеровано, бренд у роботі участі не брав."
  },
  "copy": {
   "en": "Copy",
