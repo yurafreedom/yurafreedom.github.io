@@ -22,6 +22,9 @@
 .gallery-viewer__prev,.gallery-viewer__next {font-size:32px!important;padding:0!important;align-self:center;height:70px}
 .gallery-viewer__scroller {min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;place-items:center;background:#08090e;border:1px solid #272431;border-radius:9px}
 .gallery-viewer__image {display:block;max-width:100%;max-height:100%;height:auto;width:auto;object-fit:contain}
+/* Fit mode: the whole image inside the stage. max-height:100% does not resolve in the scroller's auto grid row. */
+.gallery-viewer:not(.gallery-viewer--zoomed) .gallery-viewer__scroller {position:relative}
+.gallery-viewer:not(.gallery-viewer--zoomed) .gallery-viewer__image {position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
 .gallery-viewer--zoomed .gallery-viewer__scroller {display:block}
 .gallery-viewer--zoomed .gallery-viewer__image {max-width:none;max-height:none;min-width:150%;height:auto;width:150%;cursor:zoom-out}
 .gallery-viewer__bottom {min-height:0}
