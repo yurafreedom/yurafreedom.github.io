@@ -47,7 +47,7 @@ const uiLang=(lang,k)=>lang!=='en'&&dicts[lang][k]===undefined?' lang="en"':'';
 const enAttr=(lang,loc,field)=>lang!=='en'&&!(field&&loc[field]&&(!Array.isArray(loc[field])||loc[field].length))?' lang="en"':'';
 const textFields=['title','eyebrow','summary','stage','role','challenge','approach','outcome','privacy','stack','gallery','links'];
 // Project link URLs: external as is; editorial pages (*.html) and case pages (work/<id>/) move under the locale.
-const linkUrl=(u,lang)=>/^https?:/i.test(u)?u:(u.endsWith('.html')||u.startsWith('work/'))?`${cfg.base}/${lang}/${u}`:u;
+const linkUrl=(u,lang)=>/^https?:/i.test(u)?u:(u.endsWith('.html')||u.startsWith('work/'))?`${cfg.base}/${lang}/${u}`:u.startsWith('demos/')?`${cfg.base}/${u}${['ru','uk'].includes(lang)?`?lang=${lang}`:''}`:u;
 const asset=src=>src.startsWith('assets/')?`${cfg.base}/${src}`:src;
 const coverOf=p=>p.cover?.src||p.images?.[0];
 const coverImg=(p,alt,attrs)=>p.cover?`<img src="${escaped(asset(p.cover.src))}" srcset="${escaped(p.cover.srcset.split(',').map(s=>asset(s.trim())).join(', '))}" sizes="(min-width:1200px) 34vw, (min-width:700px) 47vw, 96vw" alt="${escaped(alt)}" ${attrs} width="${p.cover.width}" height="${p.cover.height}">`:`<img src="${cfg.base}/${escaped(p.images[0])}" alt="${escaped(alt)}" ${attrs} width="1120" height="900">`;
@@ -197,7 +197,7 @@ const detailTemplate=(p,lang)=>{
 };
 // Copy only allowlisted site assets. Do NOT package source plans, IDs, CVs or handoff PDF.
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
-for(const target of ['assets','css'])fs.cpSync(path.join(root,target),path.join(out,target),{recursive:true});
+for(const target of ['assets','css','demos'])fs.cpSync(path.join(root,target),path.join(out,target),{recursive:true});
 for(const f of ['detail.css','script.js','gallery.js','ad-video.js','lightbox.js','locales-data.js','i18n.js','contacts.js','chrome.js','timeline.js'])fs.copyFileSync(path.join(root,f),path.join(out,f));
 fs.copyFileSync(path.join(root,'assets/favicon.ico'),path.join(out,'favicon.ico'));
 write(path.join(out,'site.config.js'),`window.PORTFOLIO_CONFIG=${JSON.stringify({SITE_ORIGIN:cfg.origin,BASE_PATH:cfg.base,CALENDLY_URL:verifiedCalendar,TELEGRAM_URL:'https://t.me/yurii_sachenko',EMAIL:'yura@sachenkolabs.tech'})};`);

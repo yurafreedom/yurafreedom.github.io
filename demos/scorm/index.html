@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#09090d">
+<title>SCORM demo course — Yurii Sachenko</title>
+<link rel="icon" href="/assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&family=Literata:wght@400;500&family=Space+Grotesk:wght@400;500;600&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/demos/scorm/demo.css">
+</head>
+<body>
+<header class="bar"><a class="mark" id="home" href="/en/">YURII<i>.</i> / PORTFOLIO</a><a class="back" id="back" href="/en/work/scorm-courses/">← <span data-t="back">Back to the case</span></a></header>
+<main>
+<h1 data-t="title">Take the course</h1>
+<p class="lead" data-t="lead">A short fictional course on a player written for this demo. Read a lesson, take the test and watch what a learning platform records.</p>
+<div class="grid">
+<section class="stage" aria-label="Demo course" data-l="stage"><iframe id="course" title="Demo course: Fire Safety Basics"></iframe><div class="closed" id="closed" hidden><p data-t="closed">Course closed. The platform kept the place and the answers.</p><button type="button" id="reopen" data-t="reopen">Open again</button></div></section>
+<aside class="lms">
+<h2 data-t="lms">What the platform records</h2>
+<dl>
+<div><dt>cmi.core.lesson_status</dt><dd id="status" aria-live="polite">not attempted</dd></div>
+<div><dt>cmi.core.score.raw</dt><dd id="score">–</dd></div>
+<div><dt>cmi.core.session_time</dt><dd id="time">00:00:00</dd></div>
+<div><dt>cmi.suspend_data</dt><dd id="place">–</dd></div>
+</dl>
+<h3 data-t="log">Last calls</h3>
+<ol id="log"></ol>
+<div class="acts"><button type="button" id="close" data-t="close">Close the course</button><button type="button" class="ghost" id="reset" data-t="reset">Start over</button></div>
+</aside>
+</div>
+</main>
+<script src="/demos/scorm/demo.js"></script>
+</body>
+</html>

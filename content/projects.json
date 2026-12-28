@@ -460,6 +460,78 @@
     }
   },
   {
+    "id": "scorm-courses",
+    "title": "Training Files / SCORM Courses",
+    "eyebrow": "E-LEARNING · DOCUMENT CONVERSION",
+    "category": "automation",
+    "featured": false,
+    "year": "2026",
+    "stage": "Client work · set of 14 courses",
+    "tone": "magenta",
+    "glyph": "PPTX → SCORM",
+    "summary": "Fourteen staff trainings in slides, Word and PDF turned into SCORM courses with tests that grade themselves.",
+    "challenge": "A US care organization kept its staff onboarding as loose files: slide decks, workbooks, PDFs and separate quizzes on 14 topics. The learning platform needed SCORM 1.2 packages that work on a phone, grade the test, pass people at 80% and let them retake it until they pass. The whole set was due in a week.",
+    "approach": [
+      "Started with a pilot: a Word document of about 2,500 words became a course of 9 modules and 15 questions. A platform can't grade open questions, so I rewrote them with answer options around the reference answers in the document.",
+      "Asked eight questions before quoting the set, among them the SCORM version, phones, question types, retakes, branding and the deadline. One source was a single-page handout and I advised against making a course of it. The client wanted one anyway, so I built it on published de-escalation guidance.",
+      "Built one course engine for the set: navigation, the test, resuming on the same page, and sending status, score and time to the platform. A package has four shared files and two of its own, the content and the manifest.",
+      "Kept the client's own test where there was one (9 courses) and wrote questions from the course text for the other 5. One topic came as sign-off forms with no training material, so I drafted that course with Claude Code from federal safety standards and reviewed the text.",
+      "Checked the rules cited in four courses against the official texts. One state reference led to the wrong section and was replaced before it went into a course.",
+      "Put every package through the same checks (manifest, code, an answer for each question) and took one course in SCORM Cloud. Status and score arrived, and the run caught a bug: the test was finished, but progress stood at 80%."
+    ],
+    "outcome": "Delivered 14 packages with 59 modules and 138 questions, each one a zip of 13 to 17 KB ready to upload to the platform.\nThis was the next task from the client of the payroll and P&L cases.\nThe demo course linked here is fictional and shows the same mechanics: resume, grading, retakes and what the platform records.",
+    "stack": [
+      "Claude Code",
+      "SCORM 1.2",
+      "JavaScript",
+      "Python",
+      "SCORM Cloud"
+    ],
+    "repos": [],
+    "links": [
+      {
+        "label": "Take the demo course",
+        "url": "demos/scorm/",
+        "kind": "live"
+      },
+      {
+        "label": "Document automation service",
+        "url": "https://sachenkolabs.tech/ocr-pipelines/",
+        "kind": "live"
+      },
+      {
+        "label": "An earlier task: payroll PDFs → import sheet",
+        "url": "work/payroll-pdf-import/",
+        "kind": "case"
+      },
+      {
+        "label": "An earlier task: three-location P&L",
+        "url": "work/multi-location-pl/",
+        "kind": "case"
+      }
+    ],
+    "privacy": "The client's name and training materials are withheld, and topic names are generalized. The images and the live demo show a fictional course in a player written for this page.",
+    "gallery": [
+      "Slides and a quiz → course page (demo course)",
+      "Open question → graded question, and what one package holds",
+      "The set: 14 courses, 59 modules, 138 questions",
+      "Test run: what the platform receives and the bug it caught"
+    ],
+    "role": "Content conversion, course engine and testing",
+    "images": [
+      "assets/scorm-courses/scorm-courses-01.webp",
+      "assets/scorm-courses/scorm-courses-02.webp",
+      "assets/scorm-courses/scorm-courses-03.webp",
+      "assets/scorm-courses/scorm-courses-04.webp"
+    ],
+    "cover": {
+      "src": "assets/scorm-courses/scorm-courses-cover.webp",
+      "srcset": "assets/scorm-courses/scorm-courses-cover-810.webp 810w, assets/scorm-courses/scorm-courses-cover.webp 1620w",
+      "width": 1620,
+      "height": 960
+    }
+  },
+  {
     "id": "sitebrain",
     "title": "SiteBrain",
     "eyebrow": "DOCUMENTS / KNOWLEDGE",
