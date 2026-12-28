@@ -347,6 +347,119 @@
     }
   },
   {
+    "id": "payroll-pdf-import",
+    "title": "Payroll PDFs / Import Sheet",
+    "eyebrow": "DOCUMENT EXTRACTION · PAYROLL",
+    "category": "automation",
+    "featured": false,
+    "year": "2026",
+    "stage": "Client work · delivered same day",
+    "tone": "lime",
+    "glyph": "PDF → XLSX",
+    "summary": "Three payroll journal PDFs turned into a 34-column import sheet, reconciled to the reports to the cent.",
+    "challenge": "A client needed three US payroll journal reports moved into a 34-column payroll import template before a Friday-morning deadline. The reports print each employee as a multi-column block (earnings, deductions, employee and employer taxes, taxable wages, totals) in which labels and even surnames wrap onto a second line, and several template columns had no counterpart in the reports.",
+    "approach": [
+      "Mapped all 34 template columns to report fields before extracting anything, and settled the gaps with the client first: 401(k) lines have no column and were left out, employees with no pay that period stay as rows of zeros, and the {State} placeholder headers took the state's name.",
+      "Read the figures from the PDFs' text layer. The reports are digital exports, so no OCR was needed and no digit had to be guessed. Each employee block became one row: salary, hourly and overtime pay with hours, net pay, and four employee and four employer tax lines.",
+      "Rejoined what the layout breaks: surnames and labels that wrap onto a second line in the PDF come out whole in the sheet.",
+      "Reconciled the sheet with the reports: all 39 column totals (13 per pay date) and all 30 net-pay figures match to the cent."
+    ],
+    "outcome": "Delivered the day it was assigned: one import-ready sheet with 30 rows across three pay dates (8, 10 and 12 employees). The client came back with another task, the three-location P&L.",
+    "stack": [
+      "Claude",
+      "Python",
+      "openpyxl",
+      "Excel"
+    ],
+    "repos": [],
+    "links": [
+      {
+        "label": "Document automation service",
+        "url": "https://sachenkolabs.tech/ocr-pipelines/",
+        "kind": "live"
+      },
+      {
+        "label": "The client's next task: three-location P&L",
+        "url": "work/multi-location-pl/",
+        "kind": "case"
+      }
+    ],
+    "privacy": "Client, organization and employee details are withheld. The document and spreadsheet images are reconstructions with synthetic names and figures in the original layout.",
+    "gallery": [
+      "Source block → import row (synthetic data)",
+      "34 template columns, mapped before extraction",
+      "Reconciliation against the report totals"
+    ],
+    "role": "Extraction, column mapping and reconciliation",
+    "images": [
+      "assets/payroll-pdf-import/payroll-pdf-import-01.webp",
+      "assets/payroll-pdf-import/payroll-pdf-import-02.webp",
+      "assets/payroll-pdf-import/payroll-pdf-import-03.webp"
+    ],
+    "cover": {
+      "src": "assets/payroll-pdf-import/payroll-pdf-import-cover.webp",
+      "srcset": "assets/payroll-pdf-import/payroll-pdf-import-cover-810.webp 810w, assets/payroll-pdf-import/payroll-pdf-import-cover.webp 1620w",
+      "width": 1620,
+      "height": 960
+    }
+  },
+  {
+    "id": "multi-location-pl",
+    "title": "Restaurant P&L / Three Locations",
+    "eyebrow": "FINANCIAL REPORTING · DATA QA",
+    "category": "automation",
+    "featured": false,
+    "year": "2026",
+    "stage": "Client work · repeat order",
+    "tone": "blue",
+    "glyph": "P&L ×3",
+    "summary": "Three restaurant P&L statements in the client's template, built from a text brief and a raw payroll export.",
+    "challenge": "The inputs were a plain-text brief with sales, taxes and 16–17 expense lines per location, one payroll export covering all three sites, and last year's statements as the format to match. Payroll had to be split by location, and every figure had to land in the client's layout, ready to send.",
+    "approach": [
+      "Split the payroll export by location and removed five duplicate rows, each repeating an employee and pay period with net pay and taxes left blank. Counting them would have overstated wages by $4,661.",
+      "Grouped the lines the way last year's statements do: wages, payroll taxes and kitchen subcontracting under labor; merchant fees with cost of goods sold.",
+      "Compared ratios across the locations before sending. One location's COGS came to about 4% of sales against 55–57% at the other two; I flagged it instead of guessing, the client confirmed a dropped digit, and the statement was corrected before it went out."
+    ],
+    "outcome": "Three statements, one per location, in the client's template, with every figure traceable to the brief or the payroll export. This was another task from the client of the payroll import case.",
+    "stack": [
+      "Claude",
+      "Python",
+      "openpyxl",
+      "Excel"
+    ],
+    "repos": [],
+    "links": [
+      {
+        "label": "Document automation service",
+        "url": "https://sachenkolabs.tech/ocr-pipelines/",
+        "kind": "live"
+      },
+      {
+        "label": "An earlier task: payroll PDFs → import sheet",
+        "url": "work/payroll-pdf-import/",
+        "kind": "case"
+      }
+    ],
+    "privacy": "Client and business names are withheld. The images use synthetic figures in the same layout; the real statements are not published.",
+    "gallery": [
+      "Inputs → statement (synthetic figures)",
+      "Payroll export: duplicate rows removed",
+      "Cross-location check: the COGS outlier"
+    ],
+    "role": "Data cleaning, report assembly and QA",
+    "images": [
+      "assets/multi-location-pl/multi-location-pl-01.webp",
+      "assets/multi-location-pl/multi-location-pl-02.webp",
+      "assets/multi-location-pl/multi-location-pl-03.webp"
+    ],
+    "cover": {
+      "src": "assets/multi-location-pl/multi-location-pl-cover.webp",
+      "srcset": "assets/multi-location-pl/multi-location-pl-cover-810.webp 810w, assets/multi-location-pl/multi-location-pl-cover.webp 1620w",
+      "width": 1620,
+      "height": 960
+    }
+  },
+  {
     "id": "sitebrain",
     "title": "SiteBrain",
     "eyebrow": "DOCUMENTS / KNOWLEDGE",
