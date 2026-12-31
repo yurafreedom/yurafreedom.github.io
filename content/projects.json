@@ -807,44 +807,51 @@
   },
   {
     "id": "sorbium",
-    "title": "Sorbium / Media to Reports",
+    "title": "Sorbium Bot / Media to Notes and PDF",
     "eyebrow": "TELEGRAM AUTOMATION",
     "category": "automation",
     "featured": false,
     "year": "2026",
-    "stage": "Private project",
+    "stage": "Private bot · running",
     "tone": "blue",
     "glyph": "A/V → PDF",
-    "summary": "Telegram-driven transcription workflow converting audio and video inputs into structured PDF reports.",
-    "challenge": "Reduce repetitive transcription and report-assembly work for media inputs.",
+    "summary": "A private Telegram bot that turns video, audio, voice notes and documents into a transcript, notes and a PDF. I built it for my own work, and it has been running on a server since December 2026.",
+    "challenge": "Get from a long recording to usable notes without leaving Telegram. The files are large, a job takes minutes and depends on outside services, so one failed step must not throw away the work already done and paid for.",
     "approach": [
-      "Designed bot and worker separation for long-running processing.",
-      "Connected media transcription to report generation."
+      "The bot takes video and audio files up to 2 GB, voice notes, PDF, DOCX, TXT and subtitles. Documents and subtitles skip transcription and go straight to the writing step.",
+      "FFmpeg extracts the sound and finds the pauses. Long recordings are cut at pauses into parts of about 10 minutes, and the parts are transcribed in parallel.",
+      "Every finished part is cached. After a failure or a server restart the job picks up where it stopped instead of starting over.",
+      "Claude or GPT, chosen in the chat, writes notes, a step-by-step guide or key points with an action plan, or follows a custom prompt. Another format can be made later from the saved transcript.",
+      "One card in the chat shows the progress and, at the end, the cost. The transcript and the documents come back as Markdown and PDF.",
+      "The interface works in English, Ukrainian and Russian. Automated tests run the whole path from message to finished files, with Telegram and the paid APIs replaced by stand-ins."
     ],
-    "outcome": "Code and deployment audit exist; live production availability is not confirmed.",
+    "outcome": "Running on a server since 14 December 2026, for my own use.\nOne real run on 15 December: a 22-minute, 267 MB video became a 3,070-word transcript and notes in about 4 minutes, for about $0.23.\nWritten from scratch: an earlier prototype under the same name was never finished.",
     "stack": [
-      "Telegram",
       "Python",
-      "Transcription",
-      "PDF",
-      "Workers"
+      "aiogram",
+      "FFmpeg",
+      "OpenAI API",
+      "Claude API",
+      "WeasyPrint",
+      "Docker"
     ],
     "repos": [
-      "sorbium"
+      "sorbium-bot"
     ],
     "links": [],
-    "privacy": "Private code and hosting.",
+    "privacy": "Private code; the bot answers only approved accounts. The figures come from my own run, and the recording itself is not shown.",
     "gallery": [
       "Submission",
       "Transcription",
-      "Report output"
+      "Notes and PDF"
     ],
     "cover": {
       "src": "assets/covers/sorbium-1200.webp",
       "srcset": "assets/covers/sorbium-640.webp 640w, assets/covers/sorbium-1200.webp 1200w",
       "width": 1200,
       "height": 750
-    }
+    },
+    "role": "Developer: bot, transcription pipeline and deployment"
   },
   {
     "id": "weblium-lead-receiver",
