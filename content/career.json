@@ -41,7 +41,7 @@
     },
     {
       "id": "ai-automation",
-      "from": 2024,
+      "from": 2025,
       "to": 2026,
       "lane": 1,
       "tone": "magenta",
@@ -152,7 +152,7 @@
       "ai-automation": {
         "title": "AI automation through coding agents",
         "eyebrow": "PYTHON · AI · FREELANCE",
-        "yearLabel": "Since 2024",
+        "yearLabel": "Since 2025",
         "stage": "Upwork, Freelancehunt and direct clients",
         "summary": "I build Python and AI systems through Claude Code and Codex: I break the task down, write the spec, check the results and tests and hand over a working system.",
         "approach": [
@@ -295,7 +295,7 @@
       "ai-automation": {
         "title": "AI-автоматизация через агентов",
         "eyebrow": "PYTHON · AI · ФРИЛАНС",
-        "yearLabel": "С 2024",
+        "yearLabel": "С 2025",
         "stage": "Upwork, Freelancehunt и прямые клиенты",
         "summary": "Строю Python- и AI-системы через Claude Code и Codex: раскладываю задачу, пишу спецификацию, проверяю результат и тесты и передаю клиенту рабочую систему.",
         "approach": [
@@ -438,7 +438,7 @@
       "ai-automation": {
         "title": "ШІ-автоматизація через агентів",
         "eyebrow": "PYTHON · ШІ · ФРИЛАНС",
-        "yearLabel": "З 2024",
+        "yearLabel": "З 2025",
         "stage": "Upwork, Freelancehunt і прямі клієнти",
         "summary": "Будую Python- і ШІ-системи через Claude Code і Codex: розкладаю задачу, пишу специфікацію, перевіряю результат і тести та передаю клієнтові робочу систему.",
         "approach": [
