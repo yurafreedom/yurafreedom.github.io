@@ -46,7 +46,7 @@
       "lane": 1,
       "tone": "magenta",
       "category": "automation",
-      "glyph": "AI / AGENTS",
+      "glyph": "AI / AUTOMATION",
       "ongoing": true
     },
     {
@@ -150,7 +150,7 @@
         "bandMob": "Schools"
       },
       "ai-automation": {
-        "title": "AI automation through coding agents",
+        "title": "AI automation through Claude Code and Codex",
         "eyebrow": "PYTHON · AI · FREELANCE",
         "yearLabel": "Since 2025",
         "stage": "Upwork, Freelancehunt and direct clients",
@@ -172,7 +172,7 @@
           "OCR",
           "LLM"
         ],
-        "band": "AI automation · Python via agents",
+        "band": "AI automation · Python via Claude Code and Codex",
         "bandShort": "AI automation",
         "bandMob": "AI automation"
       },
@@ -293,7 +293,7 @@
         "bandMob": "Школы"
       },
       "ai-automation": {
-        "title": "AI-автоматизация через агентов",
+        "title": "AI-автоматизация через Claude Code и Codex",
         "eyebrow": "PYTHON · AI · ФРИЛАНС",
         "yearLabel": "С 2025",
         "stage": "Upwork, Freelancehunt и прямые клиенты",
@@ -315,7 +315,7 @@
           "OCR",
           "LLM"
         ],
-        "band": "AI-автоматизация · Python через агентов",
+        "band": "AI-автоматизация · Python через Claude Code и Codex",
         "bandShort": "AI-автоматизация",
         "bandMob": "AI-автоматизация"
       },
@@ -436,7 +436,7 @@
         "bandMob": "Школи"
       },
       "ai-automation": {
-        "title": "ШІ-автоматизація через агентів",
+        "title": "ШІ-автоматизація через Claude Code і Codex",
         "eyebrow": "PYTHON · ШІ · ФРИЛАНС",
         "yearLabel": "З 2025",
         "stage": "Upwork, Freelancehunt і прямі клієнти",
@@ -458,7 +458,7 @@
           "OCR",
           "LLM"
         ],
-        "band": "ШІ-автоматизація · Python через агентів",
+        "band": "ШІ-автоматизація · Python через Claude Code і Codex",
         "bandShort": "ШІ-автоматизація",
         "bandMob": "ШІ-автоматизація"
       },
