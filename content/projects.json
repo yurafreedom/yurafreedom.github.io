@@ -1021,7 +1021,7 @@
   },
   {
     "id": "play-photon",
-    "title": "Browser Workflow Agent",
+    "title": "Browser Workflow Bot",
     "eyebrow": "BROWSER AUTOMATION",
     "category": "automation",
     "featured": false,

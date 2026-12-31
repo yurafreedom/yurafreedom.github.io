@@ -15,7 +15,7 @@
     "head": {"en": "ENGINEERING CASE STUDIES", "ru": "ИНЖЕНЕРНЫЕ КЕЙСЫ", "uk": "ІНЖЕНЕРНІ КЕЙСИ"},
     "title": "ENGINEERING.",
     "summary": {"en": "I documented five systems I built, including their architecture, test results and limitations.", "ru": "Я разобрал пять своих разработок и показал схемы, результаты проверок и ограничения.", "uk": "Я розібрав п’ять своїх проєктів і показав схеми, результати перевірок та обмеження."},
-    "meta": {"en": "PYTHON / AI SYSTEMS / AGENTS", "ru": "PYTHON / AI-СИСТЕМЫ / АГЕНТЫ", "uk": "PYTHON / AI-СИСТЕМИ / АГЕНТИ"},
+    "meta": {"en": "PYTHON / AI SYSTEMS / CLAUDE CODE", "ru": "PYTHON / AI-СИСТЕМЫ / CLAUDE CODE", "uk": "PYTHON / AI-СИСТЕМИ / CLAUDE CODE"},
     "url": "engineering.html",
     "host": "sachenkolabs.tech/engineering",
     "cover": "engineering-page",
